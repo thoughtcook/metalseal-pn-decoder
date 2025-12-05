@@ -3,6 +3,9 @@
 .AppleDouble
 .LSOverride
 
+# Icon source files (keep only optimized versions)
+icon-square.png
+
 # Thumbnails
 ._*
 

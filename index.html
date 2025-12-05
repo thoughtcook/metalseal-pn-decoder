@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Metal Seal Part Number Decoder | The Industry Standard Tool</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
     <style>
         :root {
             --dark-bg: #1a1a1a;
@@ -39,6 +45,16 @@
             font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
 
         .logo span { color: #ddd; font-weight: 300; }
@@ -180,7 +196,10 @@
 <body>
 
 <header>
-    <div class="logo">MetalSeal<span>Decoder</span></div>
+    <div class="logo">
+        <img src="icon-192.png" alt="MetalSeal Decoder Icon">
+        MetalSeal<span>Decoder</span>
+    </div>
     <nav>
         <a href="#">Home</a>
         <a href="#">About</a>
