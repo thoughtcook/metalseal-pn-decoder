@@ -241,10 +241,17 @@
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            max-width: 800px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1000px;
             margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
         }
 
         .stat-item h3 {
@@ -423,14 +430,14 @@
                 <small>C-Ring, O-Ring, E-Ring, U-Ring & More</small>
             </div>
             <div class="stat-item">
-                <h3>5</h3>
-                <p>Languages Supported</p>
-                <small>EN | 中文 | RU | FR | ES</small>
-            </div>
-            <div class="stat-item">
                 <h3>⚡ Fast</h3>
                 <p>Instant Results</p>
                 <small>Decode in Seconds</small>
+            </div>
+            <div class="stat-item">
+                <h3>5</h3>
+                <p>Languages Supported</p>
+                <small>EN | 中文 | RU | FR | ES</small>
             </div>
         </div>
     </div>
