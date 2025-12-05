@@ -347,6 +347,38 @@
     <p>The universal tool for engineers to verify dimensions, materials, and performance data.</p>
 </div>
 
+<!-- Brand Selection (Decoder) -->
+<div class="container" id="brand-selection" style="margin-top: -50px;">
+    <div class="brand-grid">
+        <div class="brand-card parker" onclick="loadDecoder('parker')">
+            <div class="brand-logo-area">
+                <span class="brand-parker-text">Parker</span>
+            </div>
+            <h3>Parker Engineered Seals</h3>
+            <p>Decode C-Rings, E-Rings, O-Rings, and U-Rings. Supports English (E) and Metric (M) series.</p>
+            <span class="btn-select">Launch Decoder</span>
+        </div>
+
+        <div class="brand-card htms" onclick="loadDecoder('htms')">
+            <div class="brand-logo-area">
+                <span class="brand-htms-text">HTMS</span>
+            </div>
+            <h3>High Tech Metal Seals</h3>
+            <p>Analyze CI, CE, OVI, JCE and other resilient metal seals. Includes full metric/imperial conversion.</p>
+            <span class="btn-select">Launch Decoder</span>
+        </div>
+
+        <div class="brand-card tech">
+            <div class="brand-logo-area" style="color:#ccc; font-size:1.5rem;">
+                Technetics
+            </div>
+            <h3>Technetics Group</h3>
+            <p>Decoder for HELICOFLEX® and C-Flex seals.</p>
+            <span class="btn-select">Coming Soon</span>
+        </div>
+    </div>
+</div>
+
 <!-- Features Section -->
 <section class="features-section" id="features">
     <div class="container">
@@ -355,7 +387,7 @@
             <div class="feature-card">
                 <div class="feature-icon">⚡</div>
                 <h3>Instant Decoding</h3>
-                <p>一键解读Parker、HTMS等型号的产品构成，实时验证格式</p>
+                <p>One-click decoding of Parker, HTMS and other seal part numbers with real-time format validation</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🔄</div>
@@ -399,37 +431,6 @@
     </div>
 </section>
 
-<div class="container" id="brand-selection">
-    <div class="brand-grid">
-        <div class="brand-card parker" onclick="loadDecoder('parker')">
-            <div class="brand-logo-area">
-                <span class="brand-parker-text">Parker</span>
-            </div>
-            <h3>Parker Engineered Seals</h3>
-            <p>Decode C-Rings, E-Rings, O-Rings, and U-Rings. Supports English (E) and Metric (M) series.</p>
-            <span class="btn-select">Launch Decoder</span>
-        </div>
-
-        <div class="brand-card htms" onclick="loadDecoder('htms')">
-            <div class="brand-logo-area">
-                <span class="brand-htms-text">HTMS</span>
-            </div>
-            <h3>High Tech Metal Seals</h3>
-            <p>Analyze CI, CE, OVI, JCE and other resilient metal seals. Includes full metric/imperial conversion.</p>
-            <span class="btn-select">Launch Decoder</span>
-        </div>
-
-        <div class="brand-card tech">
-            <div class="brand-logo-area" style="color:#ccc; font-size:1.5rem;">
-                Technetics
-            </div>
-            <h3>Technetics Group</h3>
-            <p>Decoder for HELICOFLEX® and C-Flex seals.</p>
-            <span class="btn-select">Coming Soon</span>
-        </div>
-    </div>
-</div>
-
 <div class="container" id="app-container">
     <span class="back-btn" onclick="showHome()">← Back to Manufacturer Selection</span>
     <h2 id="app-title" style="border-bottom: 2px solid #eee; padding-bottom: 10px; color: #444;">Decoder</h2>
@@ -444,8 +445,9 @@
         <h2 class="section-title">About</h2>
         <div class="about-content">
             <p>
-                我是<span class="highlight-text">极端工况密封的专家和产品经理</span>，具有超过10年的从业经验，
-                致力于提供<span class="highlight-text">最优、性价比最高</span>的金属密封方案。
+                I am a <span class="highlight-text">sealing specialist and product manager</span> with over 10 years of experience
+                in extreme condition applications, dedicated to delivering <span class="highlight-text">optimal and cost-effective</span>
+                metal sealing solutions.
             </p>
             <p>
                 This tool was created to help engineers quickly decode and verify metal seal specifications
