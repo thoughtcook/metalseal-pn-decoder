@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parker 金属密封件型号解读器 (Pro v2.3)</title>
+    <title>Parker Metal Seal Part Number Decoder (Pro v2.3)</title>
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -156,32 +156,104 @@
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Language Switcher */
+        #language-switcher {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 400px;
+        }
+
+        .lang-btn {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lang-btn:hover {
+            background: #fff;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .lang-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-dark);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .lang-flag {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            #language-switcher {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+        }
     </style>
 </head>
-<body>
+<body data-translation-file="parker">
+
+<!-- Language Switcher -->
+<div id="language-switcher">
+    <a href="#" class="lang-btn" data-lang="en">
+        <span class="lang-flag">🇬🇧</span> English
+    </a>
+    <a href="#" class="lang-btn" data-lang="zh">
+        <span class="lang-flag">🇨🇳</span> 中文
+    </a>
+    <a href="#" class="lang-btn" data-lang="ru">
+        <span class="lang-flag">🇷🇺</span> Русский
+    </a>
+    <a href="#" class="lang-btn" data-lang="fr">
+        <span class="lang-flag">🇫🇷</span> Français
+    </a>
+    <a href="#" class="lang-btn" data-lang="es">
+        <span class="lang-flag">🇪🇸</span> Español
+    </a>
+</div>
 
 <div class="container">
-    <h1>Parker 金属密封件型号解读器 (Pro v2.3)</h1>
-    <div class="subtitle">Parker Engineered Seals Part Number Decoder</div>
+    <h1 data-i18n="pageTitle">Parker Metal Seal Part Number Decoder (Pro v2.3)</h1>
+    <div class="subtitle" data-i18n="pageSubtitle">Parker Engineered Seals Part Number Decoder</div>
     
     <div class="input-group">
-        <input type="text" id="partNumberInput" placeholder="输入型号 (例如: EOI-002500-05-01-1-CPC)" value="EOI-002500-05-01-1-CPC">
-        <button onclick="decodeParker()">立即解读</button>
+        <input type="text" id="partNumberInput" data-i18n="inputPlaceholder" placeholder="Enter part number (e.g., EOI-002500-05-01-1-CPC)" value="EOI-002500-05-01-1-CPC">
+        <button onclick="decodeParker()" data-i18n="decodeButton">Decode Now</button>
     </div>
     <div class="examples">
-        示例: 
-        <span class="example-link" onclick="fillExample('ECI-003160-12-14-6-CPC')">C-Ring (718)</span>
-        <span class="example-link" onclick="fillExample('EOI-002500-05-01-1-CPC')">O-Ring (Vented)</span>
-        <span class="example-link" onclick="fillExample('EON-002500-05-01-1-CPC')">O-Ring (Non-Vented)</span>
-        <span class="example-link" onclick="fillExample('ESI-003000-11-14-1-X')">Spring C-Ring</span>
+        <span data-i18n="examplesLabel">Examples:</span>
+        <span class="example-link" onclick="fillExample('ECI-003160-12-14-6-CPC')" data-i18n="exampleCRing">C-Ring (718)</span>
+        <span class="example-link" onclick="fillExample('EOI-002500-05-01-1-CPC')" data-i18n="exampleORingVented">O-Ring (Vented)</span>
+        <span class="example-link" onclick="fillExample('EON-002500-05-01-1-CPC')" data-i18n="exampleORingNonVented">O-Ring (Non-Vented)</span>
+        <span class="example-link" onclick="fillExample('ESI-003000-11-14-1-X')" data-i18n="exampleSpringCRing">Spring C-Ring</span>
     </div>
 
     <div id="errorMsg" class="error-msg"></div>
 
     <div id="result" class="result-section">
-        <div class="section-header">1. 密封件类型与尺寸 (Type & Size)</div>
+        <div class="section-header" data-i18n="section1Title">1. Seal Type & Size</div>
         <div class="grid-row">
-            <div class="label">密封件类型</div>
+            <div class="label" data-i18n="labelSealType">Seal Type</div>
             <div class="value">
                 <span id="res_type_code" class="highlight"></span>
                 <span id="res_type_desc" class="desc"></span>
