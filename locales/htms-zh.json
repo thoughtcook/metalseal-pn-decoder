@@ -31,5 +31,17 @@
   "labelJacket": "外壳 (Jacket):",
   "labelAlLayer": "铝层 (Al Layer):",
   "notFoundInTable": "未在标准表中找到，请查阅 Datasheet。",
-  "jceDimension": "JCE 尺寸 %s 未在标准表中找到，请查阅 Datasheet。"
+  "jceDimension": "JCE 尺寸 %s 未在标准表中找到，请查阅 Datasheet。",
+  "unknown": "未知",
+  "custom": "自定义",
+  "customType": "自定义 / 未知类型",
+  "internalPressure": "内压",
+  "externalPressure": "外压",
+  "axialPressure": "轴向",
+  "refSeeDrawing": "参考 (见图纸)",
+  "std": "标准",
+  "unplated": "无涂层",
+  "standard": "标准",
+  "codeNotFound": "代码 '%s' 未在 %smm 截面标准表中找到。",
+  "wallCodeNotFound": "代码 '%s' 未在 %smm 截面标准表中找到。"
 }

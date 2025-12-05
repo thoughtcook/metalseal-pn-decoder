@@ -37,5 +37,17 @@
   "performanceNote": "* 注：性能数据基于 Parker 设计手册标准值。实际应用请咨询 Parker 工程师。",
   "configType": "配置类型",
   "dataSource": "数据来源",
-  "basedOnMaterial": "基于材料组"
+  "basedOnMaterial": "基于材料组",
+  "unknown": "未知",
+  "custom": "自定义",
+  "customType": "自定义/未知类型",
+  "internalPressure": "内压",
+  "externalPressure": "外压",
+  "axialPressure": "轴向",
+  "unplated": "无涂层",
+  "copper": "铜",
+  "silver": "银",
+  "ventedHighPressure": "排气型 (高压)",
+  "nonVentedBlind": "非排气型 (盲孔/平面)",
+  "standard": "标准"
 }

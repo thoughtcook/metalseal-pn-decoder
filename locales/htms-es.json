@@ -31,5 +31,17 @@
   "labelJacket": "Carcasa (Jacket):",
   "labelAlLayer": "Capa de aluminio:",
   "notFoundInTable": "No se encuentra en la tabla estándar, consulte la hoja de datos.",
-  "jceDimension": "Dimensión JCE %s no se encuentra en la tabla estándar, consulte la hoja de datos."
+  "jceDimension": "Dimensión JCE %s no se encuentra en la tabla estándar, consulte la hoja de datos.",
+  "unknown": "Desconocido",
+  "custom": "Personalizado",
+  "customType": "Personalizado / Tipo desconocido",
+  "internalPressure": "Presión interna",
+  "externalPressure": "Presión externa",
+  "axialPressure": "Presión axial",
+  "refSeeDrawing": "Ref (ver dibujo)",
+  "std": "Std",
+  "unplated": "Sin recubrimiento",
+  "standard": "Estándar",
+  "codeNotFound": "Código '%s' no encontrado en la tabla estándar de sección %smm.",
+  "wallCodeNotFound": "Código '%s' no encontrado en la tabla estándar de sección %smm."
 }

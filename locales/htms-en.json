@@ -31,5 +31,17 @@
   "labelJacket": "Shell (Jacket):",
   "labelAlLayer": "Aluminum Layer:",
   "notFoundInTable": "Not found in standard table, please refer to Datasheet.",
-  "jceDimension": "JCE dimension %s not found in standard table, please refer to Datasheet."
+  "jceDimension": "JCE dimension %s not found in standard table, please refer to Datasheet.",
+  "unknown": "Unknown",
+  "custom": "Custom",
+  "customType": "Custom / Unknown Type",
+  "internalPressure": "Internal Pressure",
+  "externalPressure": "External Pressure",
+  "axialPressure": "Axial Pressure",
+  "refSeeDrawing": "Ref (See Drawing)",
+  "std": "Std",
+  "unplated": "Unplated",
+  "standard": "Standard",
+  "codeNotFound": "Code '%s' not found in %smm section standard table.",
+  "wallCodeNotFound": "Code '%s' not found in %smm section standard table."
 }

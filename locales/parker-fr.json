@@ -37,5 +37,17 @@
   "performanceNote": "* Note: Les données de performance sont basées sur les valeurs standard du manuel de conception Parker. Veuillez consulter les ingénieurs Parker pour les applications réelles.",
   "configType": "Type de configuration",
   "dataSource": "Source de données",
-  "basedOnMaterial": "Basé sur le groupe de matériaux"
+  "basedOnMaterial": "Basé sur le groupe de matériaux",
+  "unknown": "Inconnu",
+  "custom": "Personnalisé",
+  "customType": "Personnalisé/Type inconnu",
+  "internalPressure": "Pression interne",
+  "externalPressure": "Pression externe",
+  "axialPressure": "Pression axiale",
+  "unplated": "Sans revêtement",
+  "copper": "Cuivre",
+  "silver": "Argent",
+  "ventedHighPressure": "Ventilé (haute pression)",
+  "nonVentedBlind": "Non ventilé (aveugle/plat)",
+  "standard": "Standard"
 }

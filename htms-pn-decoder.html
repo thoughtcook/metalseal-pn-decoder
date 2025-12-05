@@ -482,14 +482,23 @@
 
     function renderSingleThickness(mmVal) {
         const inVal = toInch(mmVal);
+        // Safe translation helper
+        const t = (key) => {
+            if (typeof I18n !== 'undefined' && I18n.t) {
+                return I18n.t(key);
+            }
+            return key;
+        };
+        const metricLabel = t('unitMetric');
+        const imperialLabel = t('unitImperial');
         return `
             <div class="unit-container">
                 <div class="unit-box">
-                    <span class="unit-label">Metric</span>
+                    <span class="unit-label">${metricLabel}</span>
                     <span style="font-weight:bold; color:#d32f2f;">${mmVal}</span> mm
                 </div>
                 <div class="unit-box">
-                    <span class="unit-label">Imperial</span>
+                    <span class="unit-label">${imperialLabel}</span>
                     <span>${inVal}</span>"
                 </div>
             </div>
@@ -499,15 +508,24 @@
     function renderDualThickness(jacketMm, alMm) {
         const jacketIn = toInch(jacketMm);
         const alIn = toInch(alMm);
+        // Safe translation helper
+        const t = (key) => {
+            if (typeof I18n !== 'undefined' && I18n.t) {
+                return I18n.t(key);
+            }
+            return key;
+        };
+        const jacketLabel = t('labelJacket');
+        const alLabel = t('labelAlLayer');
         return `
             <div style="margin-top:5px;">
                 <div class="jce-value-row">
-                    <span class="jce-label">外壳 (Jacket):</span>
+                    <span class="jce-label">${jacketLabel}</span>
                     <span style="font-weight:bold; color:#005ca9;">${jacketMm} mm</span> 
                     <span style="color:#999; font-size:0.9em; margin-left:8px;">(${jacketIn}")</span>
                 </div>
                 <div class="jce-value-row">
-                    <span class="jce-label">铝层 (Al Layer):</span>
+                    <span class="jce-label">${alLabel}</span>
                     <span style="font-weight:bold; color:#005ca9;">${alMm} mm</span>
                     <span style="color:#999; font-size:0.9em; margin-left:8px;">(${alIn}")</span>
                 </div>
@@ -520,32 +538,56 @@
         const errorDiv = document.getElementById('errorMsg');
         const resultDiv = document.getElementById('result');
         
+        // Helper function to safely get translation
+        const t = (key) => {
+            if (typeof I18n !== 'undefined' && I18n.t) {
+                return I18n.t(key);
+            }
+            return key; // Fallback to key if I18n not ready
+        };
+        
+        // Helper function to safely set element text
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        };
+        
+        // Helper function to safely set element HTML
+        const setHTML = (id, html) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = html;
+        };
+        
         errorDiv.style.display = 'none';
         resultDiv.style.display = 'none';
 
         const parts = input.split('-');
         if (parts.length < 6) {
-            errorDiv.innerHTML = "<strong>格式错误:</strong> 请输入完整的 HTMS 型号。<br>格式参考: CI-009931-3.96M-2/0-1-SN50";
+            const errorTitle = t('errorTitle');
+            const errorMessage = t('errorMessage');
+            errorDiv.innerHTML = `<strong>${errorTitle}</strong> ${errorMessage}`;
             errorDiv.style.display = 'block';
             return;
         }
 
         // 1. Type
         const typeCode = parts[0];
-        const typeDesc = sealDescriptions[typeCode] || "Custom / Unknown Type";
-        let pressDir = "Unknown";
+        const typeDesc = sealDescriptions[typeCode] || t('customType');
+        let pressDir = t('unknown');
         let diaType = "Ref";
         
-        if (typeCode.includes("I") && !typeCode.startsWith("OVI")) { 
-            pressDir = "Internal Pressure (内压)";
-            diaType = "OD (外径)";
-        } else if (typeCode.includes("E")) {
-            pressDir = "External Pressure (外压)";
-            diaType = "ID (内径)";
-        }
+        // Check for axial pressure types first
         if (typeCode === "CA" || typeCode === "CSA" || typeCode.startsWith("CO")) {
-            pressDir = "Axial Pressure (轴向)";
-            diaType = "Ref (See Drawing)";
+            pressDir = t('axialPressure');
+            diaType = t('refSeeDrawing');
+        } else if (typeCode.includes("I")) { 
+            // Internal pressure (including OVI, OGI, OSI, etc.)
+            pressDir = t('internalPressure');
+            diaType = "OD";
+        } else if (typeCode.includes("E")) {
+            // External pressure
+            pressDir = t('externalPressure');
+            diaType = "ID";
         }
 
         // 2. Diameter
@@ -557,13 +599,13 @@
         const sectionRaw = parts[2];
         const sectionMatch = sectionRaw.match(/^([0-9.]+)([A-Z]?)$/);
         
-        let axMm = "Unknown", axIn = "Unknown", wallCode = "?";
+        let axMm = t('unknown'), axIn = t('unknown'), wallCode = "?";
         let wallContentHTML = "";
 
         if (sectionMatch) {
             axMm = sectionMatch[1]; 
             axIn = toInch(axMm);
-            wallCode = sectionMatch[2] || "Std"; 
+            wallCode = sectionMatch[2] || t('std'); 
 
             // Special Logic for JCE
             if (typeCode === "JCE") {
@@ -572,18 +614,22 @@
                 if (jceData) {
                     wallContentHTML = renderDualThickness(jceData.jacket, jceData.al);
                 } else {
-                    wallContentHTML = `<span style="color:#666;">JCE 尺寸 ${axMm}mm 未在标准表中找到，请查阅 Datasheet。</span>`;
+                    const jceMsg = t('jceDimension').replace('%s', axMm);
+                    wallContentHTML = `<span style="color:#666;">${jceMsg}</span>`;
                 }
             } else {
                 // Standard Logic
-                let wallMm = "Unknown";
+                let wallMm = t('unknown');
                 if (wallThicknessMap[axMm] && wallThicknessMap[axMm][wallCode]) {
                     wallMm = wallThicknessMap[axMm][wallCode];
                     wallContentHTML = renderSingleThickness(wallMm);
                 } else if (wallThicknessMap[axMm]) {
-                     wallContentHTML = `<span style="color:#666;">代码 '${wallCode}' 未在 ${axMm}mm 截面标准表中找到。</span>`;
+                    let codeMsg = t('codeNotFound');
+                    // Replace first %s with wallCode, second %s with axMm
+                    codeMsg = codeMsg.replace('%s', wallCode).replace('%s', axMm);
+                    wallContentHTML = `<span style="color:#666;">${codeMsg}</span>`;
                 } else {
-                    wallContentHTML = renderSingleThickness("Custom");
+                    wallContentHTML = renderSingleThickness(t('custom'));
                 }
             }
         }
@@ -593,8 +639,9 @@
         const matParts = matRaw.split('/');
         const baseCode = matParts[0];
         const springCode = matParts.length > 1 ? matParts[1] : "0";
-        const baseMat = materials[baseCode] || `Unknown (${baseCode})`;
-        const springMat = materials[springCode] || `Unknown (${springCode})`;
+        const unknownText = t('unknown');
+        const baseMat = materials[baseCode] || `${unknownText} (${baseCode})`;
+        const springMat = materials[springCode] || `${unknownText} (${springCode})`;
 
         // 5. Heat Treatment
         const htCode = parts[4];
@@ -603,7 +650,7 @@
         // 6. Plating
         const plateRaw = parts[5];
         const plateMatch = plateRaw.match(/^([A-Z]+)(\d+)$/);
-        let pMat = "Unknown", pThickCode = "?", pThickVal = "Unknown", pThickIn = "Unknown";
+        let pMat = t('unknown'), pThickCode = "?", pThickVal = t('unknown'), pThickIn = t('unknown');
         
         if (plateMatch) {
             const pMatCode = plateMatch[1]; 
@@ -615,44 +662,75 @@
                 if(pThickCode === "30") pThickIn = "0.0004 - 0.0012";
                 else if(pThickCode === "50") pThickIn = "0.0012 - 0.0020";
                 else if(pThickCode === "70") pThickIn = "0.0020 - 0.0028";
-                else pThickIn = "Custom";
+                else pThickIn = t('custom');
             }
         } else if (plateRaw === "X") {
-            pMat = "Unplated (无涂层)";
+            pMat = t('unplated');
             pThickVal = "N/A"; pThickCode = "-"; pThickIn = "-";
         } else {
             pMat = platingMaterials[plateRaw] || plateRaw;
-            pThickVal = "Standard";
+            pThickVal = t('standard');
         }
 
         // --- Render ---
-        document.getElementById('res_type_code').innerText = typeCode;
-        document.getElementById('res_type_desc').innerText = typeDesc;
-        document.getElementById('res_pressure_dir').innerText = pressDir;
+        setText('res_type_code', typeCode);
+        setText('res_type_desc', typeDesc);
+        setText('res_pressure_dir', pressDir);
         
-        document.getElementById('res_dia_label').innerText = diaType;
-        document.getElementById('res_dia_mm').innerText = diaMm.toFixed(2);
-        document.getElementById('res_dia_in').innerText = diaIn;
+        setText('res_dia_label', diaType);
+        setText('res_dia_mm', diaMm.toFixed(2));
+        setText('res_dia_in', diaIn);
 
-        document.getElementById('res_ax_mm').innerText = axMm;
-        document.getElementById('res_ax_in').innerText = axIn;
+        setText('res_ax_mm', axMm);
+        setText('res_ax_in', axIn);
         
-        document.getElementById('res_wall_code').innerText = wallCode;
-        document.getElementById('wall_thickness_content').innerHTML = wallContentHTML;
+        setText('res_wall_code', wallCode);
+        setHTML('wall_thickness_content', wallContentHTML);
 
-        document.getElementById('res_mat_base_code').innerText = baseCode;
-        document.getElementById('res_mat_base').innerText = baseMat;
-        document.getElementById('res_mat_spring_code').innerText = springCode;
-        document.getElementById('res_mat_spring').innerText = springMat;
+        setText('res_mat_base_code', baseCode);
+        setText('res_mat_base', baseMat);
+        setText('res_mat_spring_code', springCode);
+        setText('res_mat_spring', springMat);
 
-        document.getElementById('res_ht').innerText = `${htCode} - ${htDesc}`;
+        setText('res_ht', `${htCode} - ${htDesc}`);
         
-        document.getElementById('res_plating_mat').innerText = pMat;
-        document.getElementById('res_plating_thick_code').innerText = pThickCode;
-        document.getElementById('res_plating_thick_val').innerText = pThickVal;
-        document.getElementById('res_plating_thick_in').innerText = pThickIn;
+        setText('res_plating_mat', pMat);
+        setText('res_plating_thick_code', pThickCode);
+        setText('res_plating_thick_val', pThickVal);
+        setText('res_plating_thick_in', pThickIn);
 
         resultDiv.style.display = 'block';
+    }
+
+    // Auto-decode on page load if input has a value
+    window.addEventListener('languageChanged', () => {
+        const input = document.getElementById('htmsInput');
+        if (input && input.value.trim()) {
+            decodeHTMS();
+        }
+    });
+
+    // Auto-decode when i18n is ready
+    function autoDecodeWhenReady() {
+        // Check if I18n is available and initialized
+        if (typeof I18n !== 'undefined' && I18n.translations && Object.keys(I18n.translations).length > 0) {
+            const input = document.getElementById('htmsInput');
+            if (input && input.value.trim()) {
+                decodeHTMS();
+            }
+        } else {
+            // Wait a bit more for i18n to initialize
+            setTimeout(autoDecodeWhenReady, 100);
+        }
+    }
+
+    // Start checking when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(autoDecodeWhenReady, 200);
+        });
+    } else {
+        setTimeout(autoDecodeWhenReady, 200);
     }
 </script>
 

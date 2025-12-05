@@ -570,6 +570,20 @@
     function toMicron(inches) { return (inches * 25400).toFixed(1); }
     function toNmm(lb_in) { return (lb_in * 0.175127).toFixed(1); }
     function toMPa(psi) { return (psi * 0.00689476).toFixed(1); }
+    
+    // Safe fraction to decimal converter (replaces eval)
+    function fractionToDecimal(fractionStr) {
+        if (!fractionStr || fractionStr === "?") return null;
+        const parts = fractionStr.split('/');
+        if (parts.length === 2) {
+            const numerator = parseFloat(parts[0]);
+            const denominator = parseFloat(parts[1]);
+            if (!isNaN(numerator) && !isNaN(denominator) && denominator !== 0) {
+                return numerator / denominator;
+            }
+        }
+        return parseFloat(fractionStr) || null;
+    }
 
     function fillExample(val) {
         document.getElementById('partNumberInput').value = val;
@@ -582,6 +596,14 @@
         const resultDiv = document.getElementById('result');
         const perfNote = document.getElementById('res_perf_notes');
         
+        // Helper function to safely get translation
+        const t = (key) => {
+            if (typeof I18n !== 'undefined' && I18n.t) {
+                return I18n.t(key);
+            }
+            return key; // Fallback to key if I18n not ready
+        };
+        
         errorDiv.style.display = 'none';
         resultDiv.style.display = 'none';
         perfNote.innerHTML = "";
@@ -590,7 +612,9 @@
         const match = input.match(regex);
 
         if (!match) {
-            errorDiv.innerHTML = "<strong>格式错误:</strong> 请检查型号格式。<br>参考: ECI-003160-12-14-6-CPC";
+            const errorTitle = t('errorTitle');
+            const errorMessage = t('errorMessage');
+            errorDiv.innerHTML = `<strong>${errorTitle}</strong> ${errorMessage}`;
             errorDiv.style.display = 'block';
             return;
         }
@@ -605,8 +629,8 @@
 
         // 1. Determine Seal Type and Pressure Config
         let dataSource = null;
-        let sealCategory = "Unknown";
-        let configType = "Standard";
+        let sealCategory = t('unknown');
+        let configType = t('standard');
         let isVented = false;
         
         if (type === "CI" || type === "CE") {
@@ -627,17 +651,17 @@
             // Vented Check (OI=Internal Vented, OE=External Vented)
             if (type === "OI" || type === "OE") {
                 isVented = true;
-                configType = "Vented (High Pressure)";
+                configType = t('ventedHighPressure');
             } else {
                 isVented = false;
-                configType = "Non-Vented (Blind/Plain)";
+                configType = t('nonVentedBlind');
             }
         }
 
         // 2. Data Lookup Logic
         let secData = { nom: "?", freeH: 0, tol: 0, t: 0 };
         let perfData = { l: "?", p: "?", s: "?" };
-        let matInfo = "Standard";
+        let matInfo = t('standard');
 
         if (dataSource && dataSource[section]) {
             secData = dataSource[section];
@@ -717,9 +741,9 @@
         }
         let finishDesc = platings[finishMatCode] || finishMatCode;
         if (!platings[finishMatCode]) {
-            if (finish.startsWith("CP")) finishDesc = "Copper (铜)";
-            if (finish.startsWith("SP")) finishDesc = "Silver (银)";
-            if (finish === "X") finishDesc = "Unplated (无涂层)";
+            if (finish.startsWith("CP")) finishDesc = t('copper');
+            if (finish.startsWith("SP")) finishDesc = t('silver');
+            if (finish === "X") finishDesc = t('unplated');
         }
         let thRangeIn = "-";
         let thRangeMm = "-";
@@ -733,55 +757,96 @@
         }
 
         // --- Render ---
-        document.getElementById('res_type_code').innerText = unit + type; // Full type code like ECI
-        document.getElementById('res_type_desc').innerText = sealTypes[type] || "Custom/Unknown Type";
-        let pressDir = type.includes("I") ? "Internal (内压)" : (type.includes("E") ? "External (外压)" : "Axial (轴向)");
-        document.getElementById('res_pressure_dir').innerText = pressDir;
+        // Helper function to safely set element text
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        };
         
-        document.getElementById('res_dia_label').innerText = type.includes("E") ? "ID" : "OD";
-        document.getElementById('res_dia_in').innerText = diaIn.toFixed(3);
-        document.getElementById('res_dia_mm').innerText = diaMm.toFixed(2);
+        setText('res_type_code', unit + type); // Full type code like ECI
+        setText('res_type_desc', sealTypes[type] || t('customType'));
+        let pressDir = type.includes("I") ? t('internalPressure') : (type.includes("E") ? t('externalPressure') : t('axialPressure'));
+        setText('res_pressure_dir', pressDir);
+        
+        setText('res_dia_label', type.includes("E") ? "ID" : "OD");
+        setText('res_dia_in', diaIn.toFixed(3));
+        setText('res_dia_mm', diaMm.toFixed(2));
 
-        document.getElementById('res_nom_in').innerText = secData.nom || "?";
-        document.getElementById('res_nom_mm').innerText = secData.nom ? (eval(secData.nom.replace('/','/')) * 25.4).toFixed(2) : "?";
-        document.getElementById('res_free_h_in').innerText = secData.freeH ? `${secData.freeH} ± ${secData.tol||0}` : "-";
-        document.getElementById('res_free_h_mm').innerText = secData.freeH ? `${toMM(secData.freeH)} ± ${toMM(secData.tol||0)}` : "-";
-        document.getElementById('res_thick_in').innerText = secData.t || "-";
-        document.getElementById('res_thick_mm').innerText = secData.t ? toMM(secData.t) : "-";
+        setText('res_nom_in', secData.nom || "?");
+        const nomDecimal = fractionToDecimal(secData.nom);
+        setText('res_nom_mm', nomDecimal !== null ? (nomDecimal * 25.4).toFixed(2) : "?");
+        setText('res_free_h_in', secData.freeH ? `${secData.freeH} ± ${secData.tol||0}` : "-");
+        setText('res_free_h_mm', secData.freeH ? `${toMM(secData.freeH)} ± ${toMM(secData.tol||0)}` : "-");
+        setText('res_thick_in', secData.t || "-");
+        setText('res_thick_mm', secData.t ? toMM(secData.t) : "-");
 
-        document.getElementById('res_mat_code').innerText = material;
-        document.getElementById('res_mat_desc').innerText = materials[material] || "Custom";
-        document.getElementById('res_temp_code').innerText = temper;
-        document.getElementById('res_temp_desc').innerText = tempers[temper] || "Custom";
+        setText('res_mat_code', material);
+        setText('res_mat_desc', materials[material] || t('custom'));
+        setText('res_temp_code', temper);
+        setText('res_temp_desc', tempers[temper] || t('custom'));
 
-        document.getElementById('res_plate_mat').innerText = finishDesc;
-        document.getElementById('res_plate_th_code').innerText = plateThCode || "-";
-        document.getElementById('res_plate_th_in').innerText = thRangeIn;
-        document.getElementById('res_plate_th_mm').innerText = thRangeMm;
+        setText('res_plate_mat', finishDesc);
+        setText('res_plate_th_code', plateThCode || "-");
+        setText('res_plate_th_in', thRangeIn);
+        setText('res_plate_th_mm', thRangeMm);
 
         // Performance
         const loadVal = perfData && perfData.l ? perfData.l : "N/A";
         const pressVal = perfData && perfData.p ? perfData.p : "N/A";
         const sbVal = perfData && perfData.s ? perfData.s : "N/A";
 
-        document.getElementById('res_load_in').innerText = loadVal;
-        document.getElementById('res_load_mm').innerText = loadVal === "N/A" ? "-" : toNmm(loadVal);
-        document.getElementById('res_press_in').innerText = pressVal;
-        document.getElementById('res_press_mm').innerText = pressVal === "N/A" ? "-" : toMPa(pressVal);
-        document.getElementById('res_sb_in').innerText = sbVal;
-        document.getElementById('res_sb_mm').innerText = sbVal === "N/A" ? "-" : toMM(sbVal);
+        setText('res_load_in', loadVal);
+        setText('res_load_mm', loadVal === "N/A" ? "-" : toNmm(loadVal));
+        setText('res_press_in', pressVal);
+        setText('res_press_mm', pressVal === "N/A" ? "-" : toMPa(pressVal));
+        setText('res_sb_in', sbVal);
+        setText('res_sb_mm', sbVal === "N/A" ? "-" : toMM(sbVal));
         
         // Dynamic Notes
         let notesHTML = "";
         if (sealCategory === "O-Ring") {
-            notesHTML += `• <b>配置类型:</b> <span class="${isVented ? 'tag tag-green' : 'tag tag-blue'}">${configType}</span><br>`;
+            const configTypeLabel = t('configType');
+            notesHTML += `• <b>${configTypeLabel}:</b> <span class="${isVented ? 'tag tag-green' : 'tag tag-blue'}">${configType}</span><br>`;
         }
         if (loadVal !== "N/A") {
-            notesHTML += `• <b>数据来源:</b> 基于材料组 [${matInfo}]`;
+            const dataSourceLabel = t('dataSource');
+            const basedOnMaterialLabel = t('basedOnMaterial');
+            notesHTML += `• <b>${dataSourceLabel}:</b> ${basedOnMaterialLabel} [${matInfo}]`;
         }
         perfNote.innerHTML = notesHTML;
 
         resultDiv.style.display = 'block';
+    }
+
+    // Auto-decode on page load if input has a value
+    window.addEventListener('languageChanged', () => {
+        const input = document.getElementById('partNumberInput');
+        if (input && input.value.trim()) {
+            decodeParker();
+        }
+    });
+
+    // Auto-decode when i18n is ready
+    function autoDecodeWhenReady() {
+        // Check if I18n is available and initialized
+        if (typeof I18n !== 'undefined' && I18n.translations && Object.keys(I18n.translations).length > 0) {
+            const input = document.getElementById('partNumberInput');
+            if (input && input.value.trim()) {
+                decodeParker();
+            }
+        } else {
+            // Wait a bit more for i18n to initialize
+            setTimeout(autoDecodeWhenReady, 100);
+        }
+    }
+
+    // Start checking when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(autoDecodeWhenReady, 200);
+        });
+    } else {
+        setTimeout(autoDecodeWhenReady, 200);
     }
 </script>
 

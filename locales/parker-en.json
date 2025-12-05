@@ -37,5 +37,17 @@
   "performanceNote": "* Note: Performance data based on Parker Design Manual standard values. Please consult Parker engineers for actual applications.",
   "configType": "Configuration Type",
   "dataSource": "Data Source",
-  "basedOnMaterial": "Based on material group"
+  "basedOnMaterial": "Based on material group",
+  "unknown": "Unknown",
+  "custom": "Custom",
+  "customType": "Custom/Unknown Type",
+  "internalPressure": "Internal Pressure",
+  "externalPressure": "External Pressure",
+  "axialPressure": "Axial Pressure",
+  "unplated": "Unplated",
+  "copper": "Copper",
+  "silver": "Silver",
+  "ventedHighPressure": "Vented (High Pressure)",
+  "nonVentedBlind": "Non-Vented (Blind/Plain)",
+  "standard": "Standard"
 }
