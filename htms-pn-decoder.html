@@ -245,7 +245,7 @@
     <div class="subtitle" data-i18n="pageSubtitle">High Tech Metal Seals Part Number Decoder</div>
 
     <div class="input-group">
-        <input type="text" id="htmsInput" data-i18n="inputPlaceholder" placeholder="Enter part number (e.g., CI-009931-3.96M-2/0-1-SN30)" value="CI-009931-3.96M-2/0-1-SN30">
+        <input type="text" id="htmsInput" data-i18n="inputPlaceholder" placeholder="CI-009931-3.96M-2/0-1-SN30">
         <button onclick="decodeHTMS()" data-i18n="decodeButton">Decode Now</button>
     </div>
     <div class="examples">
@@ -702,36 +702,14 @@
         resultDiv.style.display = 'block';
     }
 
-    // Auto-decode on page load if input has a value
+    // Re-decode on language change if result is visible
     window.addEventListener('languageChanged', () => {
+        const resultDiv = document.getElementById('result');
         const input = document.getElementById('htmsInput');
-        if (input && input.value.trim()) {
+        if (resultDiv && resultDiv.style.display !== 'none' && input && input.value.trim()) {
             decodeHTMS();
         }
     });
-
-    // Auto-decode when i18n is ready
-    function autoDecodeWhenReady() {
-        // Check if I18n is available and initialized
-        if (typeof I18n !== 'undefined' && I18n.translations && Object.keys(I18n.translations).length > 0) {
-            const input = document.getElementById('htmsInput');
-            if (input && input.value.trim()) {
-                decodeHTMS();
-            }
-        } else {
-            // Wait a bit more for i18n to initialize
-            setTimeout(autoDecodeWhenReady, 100);
-        }
-    }
-
-    // Start checking when DOM is ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(autoDecodeWhenReady, 200);
-        });
-    } else {
-        setTimeout(autoDecodeWhenReady, 200);
-    }
 </script>
 
 <script src="i18n.js"></script>
