@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Seal Part Number Decoder | The Industry Standard Tool</title>
+    <style>
+        :root {
+            --dark-bg: #1a1a1a;
+            --header-bg: #2c3e50;
+            --parker-gold: #fdb913;
+            --htms-blue: #005ca9;
+            --technetics-red: #e31b23; /* 示例其他品牌颜色 */
+            --text-main: #333;
+            --text-light: #f4f4f9;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: var(--text-main);
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: #ddd; font-weight: 300; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--parker-gold); }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 { margin: 0; font-size: 2.5rem; font-weight: 300; }
+        .hero p { margin-top: 10px; font-size: 1.2rem; opacity: 0.9; }
+
+        /* --- Brand Selection Grid --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: -50px; /* Overlap effect */
+        }
+
+        .brand-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border-top: 5px solid #ccc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .brand-card.parker { border-top-color: var(--parker-gold); }
+        .brand-card.htms { border-top-color: var(--htms-blue); }
+        .brand-card.tech { border-top-color: var(--technetics-red); opacity: 0.6; cursor: not-allowed; }
+
+        .brand-logo-area {
+            height: 60px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .brand-parker-text { color: #000; font-family: serif; letter-spacing: -1px; }
+        .brand-htms-text { color: var(--htms-blue); font-family: sans-serif; }
+
+        .brand-card h3 { margin: 0 0 10px 0; color: #444; }
+        .brand-card p { font-size: 0.9em; color: #777; margin-bottom: 20px; }
+        
+        .btn-select {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .parker .btn-select { background: var(--parker-gold); color: #000; }
+        .htms .btn-select { background: var(--htms-blue); color: #fff; }
+        .tech .btn-select { background: #ccc; color: #666; }
+
+        /* --- Decoder Application Area (Hidden by default) --- */
+        #app-container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            display: none; /* Hidden until a brand is selected */
+            animation: fadeIn 0.5s;
+        }
+        
+        .decoder-frame {
+            border: none;
+            width: 100%;
+            min-height: 800px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #666;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .back-btn:hover { text-decoration: underline; }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 0.8rem;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Tweaks */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .brand-grid { margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MetalSeal<span>Decoder</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">API Docs</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Decode Industrial Metal Seal Specifications</h1>
+    <p>The universal tool for engineers to verify dimensions, materials, and performance data.</p>
+</div>
+
+<div class="container" id="brand-selection">
+    <div class="brand-grid">
+        <div class="brand-card parker" onclick="loadDecoder('parker')">
+            <div class="brand-logo-area">
+                <span class="brand-parker-text">Parker</span>
+            </div>
+            <h3>Parker Engineered Seals</h3>
+            <p>Decode C-Rings, E-Rings, O-Rings, and U-Rings. Supports English (E) and Metric (M) series.</p>
+            <span class="btn-select">Launch Decoder</span>
+        </div>
+
+        <div class="brand-card htms" onclick="loadDecoder('htms')">
+            <div class="brand-logo-area">
+                <span class="brand-htms-text">HTMS</span>
+            </div>
+            <h3>High Tech Metal Seals</h3>
+            <p>Analyze CI, CE, OVI, JCE and other resilient metal seals. Includes full metric/imperial conversion.</p>
+            <span class="btn-select">Launch Decoder</span>
+        </div>
+
+        <div class="brand-card tech">
+            <div class="brand-logo-area" style="color:#ccc; font-size:1.5rem;">
+                Technetics
+            </div>
+            <h3>Technetics Group</h3>
+            <p>Decoder for HELICOFLEX® and C-Flex seals.</p>
+            <span class="btn-select">Coming Soon</span>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="app-container">
+    <span class="back-btn" onclick="showHome()">← Back to Manufacturer Selection</span>
+    <h2 id="app-title" style="border-bottom: 2px solid #eee; padding-bottom: 10px; color: #444;">Decoder</h2>
+    <div id="decoder-content" style="background: white; padding: 20px; border-radius: 8px;">
+        <p style="text-align:center; color:#999;">Loading Module...</p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2023 MetalSeal-PN-Decoder.com. All rights reserved.<br>
+    Disclaimer: This tool is for reference only. Always consult official manufacturer catalogs for critical engineering decisions.
+</footer>
+
+<script>
+    function showHome() {
+        document.getElementById('brand-selection').style.display = 'block';
+        document.getElementById('app-container').style.display = 'none';
+        document.querySelector('.hero').style.display = 'block';
+    }
+
+    function loadDecoder(brand) {
+        document.getElementById('brand-selection').style.display = 'none';
+        document.querySelector('.hero').style.display = 'none'; // Hide hero to focus on tool
+        document.getElementById('app-container').style.display = 'block';
+        
+        const contentDiv = document.getElementById('decoder-content');
+        const title = document.getElementById('app-title');
+
+        if (brand === 'parker') {
+            title.innerText = "Parker Part Number Decoder";
+            title.style.color = "#fdb913";
+            // 在实际部署中，这里可以是 <iframe src="parker_tool.html" ...></iframe>
+            // 为了演示方便，我将注入简单的提示，您应该将之前的 Parker HTML 代码放入单独文件并在 iframe 中引用
+            contentDiv.innerHTML = `<iframe src="parker-pn-decoder.html" style="width:100%; height:900px; border:none;"></iframe>`;
+        } else if (brand === 'htms') {
+            title.innerText = "HTMS Part Number Decoder";
+            title.style.color = "#005ca9";
+            contentDiv.innerHTML = `<iframe src="htms-pn-decoder.html" style="width:100%; height:900px; border:none;"></iframe>`;
+        }
+    }
+</script>
+
+</body>
+</html>

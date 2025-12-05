@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTMS 金属密封件型号解读器 (Pro v2)</title>
+    <style>
+        :root {
+            --primary-color: #005ca9; /* HTMS Blue */
+            --secondary-color: #4a90e2;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #e1e4e8;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary-color);
+        }
+        h1 { text-align: center; color: var(--primary-color); margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #666; font-size: 0.9em; margin-bottom: 30px; }
+        
+        /* Input Area */
+        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        input[type="text"]:focus { border-color: var(--secondary-color); }
+        button {
+            padding: 0 35px;
+            font-size: 18px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        button:hover { background-color: #004480; transform: translateY(-1px); }
+        
+        .examples { text-align: center; margin-bottom: 25px; font-size: 0.9em; color: #666; }
+        .example-link {
+            color: var(--secondary-color);
+            cursor: pointer;
+            margin: 0 8px;
+            text-decoration: none;
+            border-bottom: 1px dashed var(--secondary-color);
+        }
+        .example-link:hover { border-bottom-style: solid; }
+
+        /* Result Grid */
+        .result-section { display: none; animation: slideUp 0.4s ease-out; }
+        .section-header {
+            background: #f8f9fa;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border-left: 5px solid var(--primary-color);
+            font-weight: 700;
+            color: #2c3e50;
+            border-bottom: 1px solid var(--border-color);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-radius: 0 6px 6px 0;
+        }
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1.4fr 2fr;
+            padding: 14px 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        .grid-row:last-child { border-bottom: none; }
+        .label { font-weight: 600; color: #555; font-size: 0.95em; }
+        
+        /* Value Styling */
+        .value { color: #222; position: relative; }
+        .highlight { color: var(--primary-color); font-weight: bold; }
+        .desc { font-size: 0.85em; color: #666; margin-left: 8px; }
+        
+        /* Unit Boxes */
+        .unit-container { display: flex; gap: 15px; margin-top: 5px; }
+        .unit-box {
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.95em;
+            border: 1px solid #e2e8f0;
+            min-width: 100px;
+        }
+        .unit-label {
+            font-size: 0.75em;
+            color: #64748b;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Tags */
+        .tag {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .tag-blue { background: #e3f2fd; color: #1565c0; }
+        .tag-orange { background: #fff3e0; color: #e65100; }
+        
+        /* JCE Special Styling */
+        .jce-value-row {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .jce-label {
+            font-size: 0.85em;
+            color: #666;
+            width: 80px;
+            display: inline-block;
+        }
+
+        .error-msg {
+            background: #fde8e8;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border: 1px solid #cbd5e0;
+            display: none;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>HTMS 金属密封件型号解读器 (Pro v2)</h1>
+    <div class="subtitle">High Tech Metal Seals Part Number Decoder</div>
+    
+    <div class="input-group">
+        <input type="text" id="htmsInput" placeholder="输入型号 (例如: CI-009931-3.96M-2/0-1-SN30)" value="CI-009931-3.96M-2/0-1-SN30">
+        <button onclick="decodeHTMS()">立即解读</button>
+    </div>
+    <div class="examples">
+        尝试示例: 
+        <span class="example-link" onclick="fillExample('CI-009931-3.96M-2/0-1-SN50')">CI (常规)</span>
+        <span class="example-link" onclick="fillExample('OVI-009965-3.18M-3/0-1-S50')">OVI (O-Ring)</span>
+        <span class="example-link" onclick="fillExample('JCE-005000-4.00M-2/E-1-S50')">JCE (双层材料)</span>
+    </div>
+
+    <div id="errorMsg" class="error-msg"></div>
+
+    <div id="result" class="result-section">
+        <div class="section-header">1. 密封件类型与尺寸 (Type & Size)</div>
+        <div class="grid-row">
+            <div class="label">密封件类型</div>
+            <div class="value">
+                <span id="res_type_code" class="highlight"></span>
+                <span id="res_type_desc" class="desc"></span>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label">压力方向</div>
+            <div class="value" id="res_pressure_dir"></div>
+        </div>
+        <div class="grid-row">
+            <div class="label">
+                密封直径 <span id="res_dia_label" class="tag tag-blue">OD</span>
+            </div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label">Metric</span>
+                        <span id="res_dia_mm" style="font-weight:bold; color:#005ca9;"></span> mm
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label">Imperial</span>
+                        <span id="res_dia_in"></span>"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">2. 截面与壁厚 (Section & Wall Thickness)</div>
+        <div class="grid-row">
+            <div class="label">轴向截面高度 (Free Height)</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label">Metric</span>
+                        <span id="res_ax_mm" style="font-weight:bold;"></span> mm
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label">Imperial</span>
+                        <span id="res_ax_in"></span>"
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label">材料壁厚 (Material Thickness)</div>
+            <div class="value">
+                <div>
+                    代码: <span id="res_wall_code" class="highlight"></span>
+                </div>
+                <div id="wall_thickness_content" style="margin-top:8px;"></div>
+            </div>
+        </div>
+
+        <div class="section-header">3. 材料配置 (Materials)</div>
+        <div class="grid-row">
+            <div class="label">外壳/基材 (Base Material)</div>
+            <div class="value">
+                <span class="tag tag-orange" id="res_mat_base_code"></span>
+                <span id="res_mat_base" style="margin-left: 8px;"></span>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label">弹簧材料 (Spring Material)</div>
+            <div class="value">
+                <span class="tag tag-orange" id="res_mat_spring_code"></span>
+                <span id="res_mat_spring" style="margin-left: 8px;"></span>
+            </div>
+        </div>
+
+        <div class="section-header">4. 热处理与涂层 (Treatment & Plating)</div>
+        <div class="grid-row">
+            <div class="label">热处理 (Heat Treatment)</div>
+            <div class="value" id="res_ht"></div>
+        </div>
+        <div class="grid-row">
+            <div class="label">涂层类型 (Plating Type)</div>
+            <div class="value" id="res_plating_mat"></div>
+        </div>
+        <div class="grid-row">
+            <div class="label">涂层厚度 (Plating Thickness)</div>
+            <div class="value">
+                <div>
+                    代码: <span id="res_plating_thick_code" class="highlight"></span>
+                </div>
+                <div class="unit-container">
+                    <div class="unit-box" style="min-width: 120px;">
+                        <span class="unit-label">Microns</span>
+                        <span id="res_plating_thick_val" style="font-weight:bold;"></span> µm
+                    </div>
+                    <div class="unit-box" style="min-width: 120px;">
+                        <span class="unit-label">Inch (approx)</span>
+                        <span id="res_plating_thick_in"></span>"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- HTMS Data Tables (Based on PDF) ---
+
+    // 1. Seal Types
+    const sealDescriptions = {
+        "CI": "Metal C-Ring, Internal Pressure",
+        "CE": "Metal C-Ring, External Pressure",
+        "CSI": "Spring Energised C-Ring, Internal Pressure",
+        "CSE": "Spring Energised C-Ring, External Pressure",
+        "OVI": "Metal O-Ring, Vented (Internal Pressure)",
+        "OVE": "Metal O-Ring, Vented (External Pressure)",
+        "OGI": "Gas Filled O-Ring (Internal Pressure)",
+        "OGE": "Gas Filled O-Ring (External Pressure)",
+        "OSI": "Spring Energised O-Ring (Internal Pressure)",
+        "OSE": "Spring Energised O-Ring (External Pressure)",
+        "OI": "Metal O-Ring, Internal Pressure",
+        "OE": "Metal O-Ring, External Pressure",
+        "YI": "Oysterseal®, Internal Pressure",
+        "YE": "Oysterseal®, External Pressure",
+        "JCE": "Jacketed C-Ring (Al), Spring Energised",
+        "CA": "Metal C-Ring, Axial",
+        "CSA": "Spring Energised C-Ring, Axial",
+        "COI": "Commaseal®, Shaft Sealing",
+        "COE": "Commaseal®, Bore Sealing"
+    };
+
+    // 2. Materials
+    const materials = {
+        "0": "None (No Spring)",
+        "1": "Alloy X-750 / Inconel® X-750",
+        "2": "Alloy 718 / Inconel® 718",
+        "3": "SS 321",
+        "4": "Alloy 600 / Inconel® 600",
+        "5": "SS 304 L",
+        "6": "SS 304 High Tensile",
+        "7": "SS 316 / 316 Ti",
+        "9": "SS 302",
+        "A": "Elgiloy® / Phynox",
+        "B": "Haynes 214",
+        "C": "Aluminum 1050",
+        "D": "Alloy 625 / Inconel® 625",
+        "E": "Nimonic 90",
+        "F": "Hastelloy C-276",
+        "G": "Haynes 188",
+        "H": "Aluminum 6060",
+        "K": "Alloy A-286"
+    };
+
+    // 3. Standard Wall Thickness Lookup (C-Ring/O-Ring)
+    const wallThicknessMap = {
+        "0.79": { "M": 0.13, "H": 0.18 },
+        "0.89": { "M": 0.15, "H": 0.15 },
+        "1.19": { "M": 0.13, "H": 0.20 },
+        "1.57": { "M": 0.15, "H": 0.25 },
+        "2.00": { "M": 0.25, "H": 0.35 },
+        "2.20": { "M": 0.25, "H": 0.35 },
+        "2.39": { "M": 0.25, "H": 0.38 },
+        "3.18": { "M": 0.38, "H": 0.51 },
+        "3.60": { "M": 0.41 },
+        "3.96": { "M": 0.41, "H": 0.61 },
+        "4.78": { "M": 0.51, "H": 0.76 },
+        "5.60": { "M": 0.51 },
+        "6.35": { "M": 0.64, "H": 0.97 },
+        "7.90": { "M": 0.97 },
+        "9.53": { "M": 0.97, "H": 1.27 },
+        "12.70": { "M": 1.27, "H": 1.65 }
+    };
+
+    // 4. JCE Special Thickness Map (Page 22, Table "Seal Dimensions")
+    // Keys are Axial Section (AS). Values are { jacket: mm, al_layer: mm }
+    const jceThicknessMap = {
+        "2.00": { jacket: 0.15, al: 0.20 },
+        "2.60": { jacket: 0.25, al: 0.20 }, // Note: JCE uses 2.60 instead of 2.39 sometimes
+        "3.50": { jacket: 0.38, al: 0.20 }, // Note: JCE uses 3.50
+        "4.00": { jacket: 0.41, al: 0.20 }, // Note: JCE uses 4.00
+        "4.50": { jacket: 0.41, al: 0.30 },
+        "4.80": { jacket: 0.41, al: 0.20 },
+        "5.60": { jacket: 0.51, al: 0.30 },
+        "6.20": { jacket: 0.51, al: 0.30 }
+    };
+
+    // 5. Heat Treatment
+    const heatTreatments = {
+        "1": "Work Hardened (加工硬化)",
+        "2": "Age Hardened (时效硬化)",
+        "3": "Soft Annealing (软退火)",
+        "4": "Solution + Precipitation Hardened",
+        "5": "Solution + Precipitation (NACE MR 0175)",
+        "6": "Solution Annealing (固溶退火)",
+        "7": "Stress Annealing (去应力退火)",
+        "8": "Solution + Short Cycle Precipitation"
+    };
+
+    // 6. Plating
+    const platingThicknessMap = {
+        "30": "10 - 30",
+        "50": "30 - 50",
+        "70": "50 - 70"
+    };
+
+    const platingMaterials = {
+        "S": "Silver (银) - max 430°C",
+        "G": "Gold (金) - max 930°C",
+        "C": "Copper (铜) - max 930°C",
+        "N": "Nickel (镍) - max 1200°C",
+        "T": "PTFE - max 290°C",
+        "SN": "Tin (锡) - max 200°C",
+        "X": "None / Unplated"
+    };
+
+    // --- Helper Functions ---
+    function toInch(mm) {
+        return (parseFloat(mm) / 25.4).toFixed(4);
+    }
+
+    function fillExample(val) {
+        document.getElementById('htmsInput').value = val;
+        decodeHTMS();
+    }
+
+    function renderSingleThickness(mmVal) {
+        const inVal = toInch(mmVal);
+        return `
+            <div class="unit-container">
+                <div class="unit-box">
+                    <span class="unit-label">Metric</span>
+                    <span style="font-weight:bold; color:#d32f2f;">${mmVal}</span> mm
+                </div>
+                <div class="unit-box">
+                    <span class="unit-label">Imperial</span>
+                    <span>${inVal}</span>"
+                </div>
+            </div>
+        `;
+    }
+
+    function renderDualThickness(jacketMm, alMm) {
+        const jacketIn = toInch(jacketMm);
+        const alIn = toInch(alMm);
+        return `
+            <div style="margin-top:5px;">
+                <div class="jce-value-row">
+                    <span class="jce-label">外壳 (Jacket):</span>
+                    <span style="font-weight:bold; color:#005ca9;">${jacketMm} mm</span> 
+                    <span style="color:#999; font-size:0.9em; margin-left:8px;">(${jacketIn}")</span>
+                </div>
+                <div class="jce-value-row">
+                    <span class="jce-label">铝层 (Al Layer):</span>
+                    <span style="font-weight:bold; color:#005ca9;">${alMm} mm</span>
+                    <span style="color:#999; font-size:0.9em; margin-left:8px;">(${alIn}")</span>
+                </div>
+            </div>
+        `;
+    }
+
+    function decodeHTMS() {
+        const input = document.getElementById('htmsInput').value.trim().toUpperCase();
+        const errorDiv = document.getElementById('errorMsg');
+        const resultDiv = document.getElementById('result');
+        
+        errorDiv.style.display = 'none';
+        resultDiv.style.display = 'none';
+
+        const parts = input.split('-');
+        if (parts.length < 6) {
+            errorDiv.innerHTML = "<strong>格式错误:</strong> 请输入完整的 HTMS 型号。<br>格式参考: CI-009931-3.96M-2/0-1-SN50";
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // 1. Type
+        const typeCode = parts[0];
+        const typeDesc = sealDescriptions[typeCode] || "Custom / Unknown Type";
+        let pressDir = "Unknown";
+        let diaType = "Ref";
+        
+        if (typeCode.includes("I") && !typeCode.startsWith("OVI")) { 
+            pressDir = "Internal Pressure (内压)";
+            diaType = "OD (外径)";
+        } else if (typeCode.includes("E")) {
+            pressDir = "External Pressure (外压)";
+            diaType = "ID (内径)";
+        }
+        if (typeCode === "CA" || typeCode === "CSA" || typeCode.startsWith("CO")) {
+            pressDir = "Axial Pressure (轴向)";
+            diaType = "Ref (See Drawing)";
+        }
+
+        // 2. Diameter
+        const diaRaw = parts[1]; 
+        const diaMm = parseFloat(diaRaw) / 100;
+        const diaIn = toInch(diaMm);
+
+        // 3. Section & Wall Thickness Logic
+        const sectionRaw = parts[2];
+        const sectionMatch = sectionRaw.match(/^([0-9.]+)([A-Z]?)$/);
+        
+        let axMm = "Unknown", axIn = "Unknown", wallCode = "?";
+        let wallContentHTML = "";
+
+        if (sectionMatch) {
+            axMm = sectionMatch[1]; 
+            axIn = toInch(axMm);
+            wallCode = sectionMatch[2] || "Std"; 
+
+            // Special Logic for JCE
+            if (typeCode === "JCE") {
+                // Check JCE map
+                const jceData = jceThicknessMap[axMm];
+                if (jceData) {
+                    wallContentHTML = renderDualThickness(jceData.jacket, jceData.al);
+                } else {
+                    wallContentHTML = `<span style="color:#666;">JCE 尺寸 ${axMm}mm 未在标准表中找到，请查阅 Datasheet。</span>`;
+                }
+            } else {
+                // Standard Logic
+                let wallMm = "Unknown";
+                if (wallThicknessMap[axMm] && wallThicknessMap[axMm][wallCode]) {
+                    wallMm = wallThicknessMap[axMm][wallCode];
+                    wallContentHTML = renderSingleThickness(wallMm);
+                } else if (wallThicknessMap[axMm]) {
+                     wallContentHTML = `<span style="color:#666;">代码 '${wallCode}' 未在 ${axMm}mm 截面标准表中找到。</span>`;
+                } else {
+                    wallContentHTML = renderSingleThickness("Custom");
+                }
+            }
+        }
+
+        // 4. Materials
+        const matRaw = parts[3];
+        const matParts = matRaw.split('/');
+        const baseCode = matParts[0];
+        const springCode = matParts.length > 1 ? matParts[1] : "0";
+        const baseMat = materials[baseCode] || `Unknown (${baseCode})`;
+        const springMat = materials[springCode] || `Unknown (${springCode})`;
+
+        // 5. Heat Treatment
+        const htCode = parts[4];
+        const htDesc = heatTreatments[htCode] || `Code ${htCode}`;
+
+        // 6. Plating
+        const plateRaw = parts[5];
+        const plateMatch = plateRaw.match(/^([A-Z]+)(\d+)$/);
+        let pMat = "Unknown", pThickCode = "?", pThickVal = "Unknown", pThickIn = "Unknown";
+        
+        if (plateMatch) {
+            const pMatCode = plateMatch[1]; 
+            pThickCode = plateMatch[2]; 
+            pMat = platingMaterials[pMatCode] || pMatCode;
+            
+            if (platingThicknessMap[pThickCode]) {
+                pThickVal = platingThicknessMap[pThickCode]; 
+                if(pThickCode === "30") pThickIn = "0.0004 - 0.0012";
+                else if(pThickCode === "50") pThickIn = "0.0012 - 0.0020";
+                else if(pThickCode === "70") pThickIn = "0.0020 - 0.0028";
+                else pThickIn = "Custom";
+            }
+        } else if (plateRaw === "X") {
+            pMat = "Unplated (无涂层)";
+            pThickVal = "N/A"; pThickCode = "-"; pThickIn = "-";
+        } else {
+            pMat = platingMaterials[plateRaw] || plateRaw;
+            pThickVal = "Standard";
+        }
+
+        // --- Render ---
+        document.getElementById('res_type_code').innerText = typeCode;
+        document.getElementById('res_type_desc').innerText = typeDesc;
+        document.getElementById('res_pressure_dir').innerText = pressDir;
+        
+        document.getElementById('res_dia_label').innerText = diaType;
+        document.getElementById('res_dia_mm').innerText = diaMm.toFixed(2);
+        document.getElementById('res_dia_in').innerText = diaIn;
+
+        document.getElementById('res_ax_mm').innerText = axMm;
+        document.getElementById('res_ax_in').innerText = axIn;
+        
+        document.getElementById('res_wall_code').innerText = wallCode;
+        document.getElementById('wall_thickness_content').innerHTML = wallContentHTML;
+
+        document.getElementById('res_mat_base_code').innerText = baseCode;
+        document.getElementById('res_mat_base').innerText = baseMat;
+        document.getElementById('res_mat_spring_code').innerText = springCode;
+        document.getElementById('res_mat_spring').innerText = springMat;
+
+        document.getElementById('res_ht').innerText = `${htCode} - ${htDesc}`;
+        
+        document.getElementById('res_plating_mat').innerText = pMat;
+        document.getElementById('res_plating_thick_code').innerText = pThickCode;
+        document.getElementById('res_plating_thick_val').innerText = pThickVal;
+        document.getElementById('res_plating_thick_in').innerText = pThickIn;
+
+        resultDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
