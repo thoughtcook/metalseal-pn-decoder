@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Metal Seal Part Number Decoder | The Industry Standard Tool</title>
+    <meta name="description" content="Free online tool to decode Parker, HTMS and other metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings with material specs, dimensions, and performance data. 35+ seal types supported.">
+    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, C-Ring specifications, O-Ring decoder, industrial seals, seal dimensions">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Metal Seal Part Number Decoder | The Industry Standard Tool">
+    <meta property="og:description" content="Decode Parker, HTMS and other metal seal part numbers instantly. Get dimensions, materials, and performance data for 35+ seal types.">
+    <meta property="og:url" content="https://github.com/thoughtcook/metalseal-pn-decoder">
+    <meta property="og:image" content="icon-512.png">
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -171,6 +180,117 @@
         }
         .back-btn:hover { text-decoration: underline; }
 
+        /* --- Features Section --- */
+        .features-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: var(--header-bg);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* --- Statistics Section --- */
+        .stats-section {
+            padding: 40px 0;
+            background: var(--header-bg);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+            color: var(--parker-gold);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .stat-item small {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* --- About Section --- */
+        .about-section {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .about-content .highlight-text {
+            color: var(--header-bg);
+            font-weight: 600;
+        }
+
         /* --- Footer --- */
         footer {
             text-align: center;
@@ -178,7 +298,21 @@
             color: #888;
             font-size: 0.8rem;
             border-top: 1px solid #eee;
-            margin-top: 50px;
+            margin-top: 0;
+        }
+
+        footer a {
+            color: var(--htms-blue);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            margin: 15px 0;
         }
 
         @keyframes fadeIn {
@@ -201,10 +335,10 @@
         MetalSeal<span>Decoder</span>
     </div>
     <nav>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">API Docs</a>
-        <a href="#">Contact</a>
+        <a href="#" onclick="showHome(); return false;">Home</a>
+        <a href="#about">About</a>
+        <a href="mailto:johnny@sonkit.cn">Contact</a>
+        <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
 </header>
 
@@ -212,6 +346,58 @@
     <h1>Decode Industrial Metal Seal Specifications</h1>
     <p>The universal tool for engineers to verify dimensions, materials, and performance data.</p>
 </div>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="container">
+        <h2 class="section-title">Core Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Decoding</h3>
+                <p>一键解读Parker、HTMS等型号的产品构成，实时验证格式</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Dual Unit System</h3>
+                <p>Automatic Imperial/Metric conversions with precision calculations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Material Database</h3>
+                <p>Complete material specifications, heat treatments, and plating information</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Performance Data</h3>
+                <p>Reference seating loads, working pressures, and springback values</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>2</h3>
+                <p>Manufacturers</p>
+                <small>More Coming Soon</small>
+            </div>
+            <div class="stat-item">
+                <h3>35+</h3>
+                <p>Seal Types</p>
+                <small>C-Ring, O-Ring, E-Ring, U-Ring & More</small>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Free & Open Source</p>
+                <small>No Registration Required</small>
+            </div>
+        </div>
+    </div>
+</section>
 
 <div class="container" id="brand-selection">
     <div class="brand-grid">
@@ -252,37 +438,94 @@
     </div>
 </div>
 
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="container">
+        <h2 class="section-title">About</h2>
+        <div class="about-content">
+            <p>
+                我是<span class="highlight-text">极端工况密封的专家和产品经理</span>，具有超过10年的从业经验，
+                致力于提供<span class="highlight-text">最优、性价比最高</span>的金属密封方案。
+            </p>
+            <p>
+                This tool was created to help engineers quickly decode and verify metal seal specifications
+                from various manufacturers. Built with precision and attention to detail,
+                it reflects the same commitment to quality that I bring to every sealing solution.
+            </p>
+            <p style="margin-top: 30px;">
+                <strong>Connect with me:</strong><br>
+                📧 <a href="mailto:johnny@sonkit.cn" style="color: var(--htms-blue);">johnny@sonkit.cn</a> |
+                💼 <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener" style="color: var(--htms-blue);">LinkedIn Profile</a>
+            </p>
+        </div>
+    </div>
+</section>
+
 <footer>
-    &copy; 2023 MetalSeal-PN-Decoder.com. All rights reserved.<br>
-    Disclaimer: This tool is for reference only. Always consult official manufacturer catalogs for critical engineering decisions.
+    <div class="footer-links">
+        <a href="https://github.com/thoughtcook/metalseal-pn-decoder" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:johnny@sonkit.cn">Contact</a>
+    </div>
+    <p>
+        &copy; <span id="current-year"></span> MetalSeal PN Decoder. Open Source Project.<br>
+        Disclaimer: This tool is for reference only. Always consult official manufacturer catalogs for critical engineering decisions.
+    </p>
 </footer>
 
 <script>
+    // Set dynamic year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for About section
+    document.addEventListener('DOMContentLoaded', function() {
+        const aboutLink = document.querySelector('a[href="#about"]');
+        if (aboutLink) {
+            aboutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                const aboutSection = document.getElementById('about');
+                if (aboutSection) {
+                    aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+    });
+
     function showHome() {
         document.getElementById('brand-selection').style.display = 'block';
         document.getElementById('app-container').style.display = 'none';
         document.querySelector('.hero').style.display = 'block';
+        document.querySelector('.features-section').style.display = 'block';
+        document.querySelector('.stats-section').style.display = 'block';
+        document.querySelector('.about-section').style.display = 'block';
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function loadDecoder(brand) {
         document.getElementById('brand-selection').style.display = 'none';
-        document.querySelector('.hero').style.display = 'none'; // Hide hero to focus on tool
+        document.querySelector('.hero').style.display = 'none';
+        document.querySelector('.features-section').style.display = 'none';
+        document.querySelector('.stats-section').style.display = 'none';
+        document.querySelector('.about-section').style.display = 'none';
         document.getElementById('app-container').style.display = 'block';
-        
+
         const contentDiv = document.getElementById('decoder-content');
         const title = document.getElementById('app-title');
 
         if (brand === 'parker') {
             title.innerText = "Parker Part Number Decoder";
             title.style.color = "#fdb913";
-            // 在实际部署中，这里可以是 <iframe src="parker_tool.html" ...></iframe>
-            // 为了演示方便，我将注入简单的提示，您应该将之前的 Parker HTML 代码放入单独文件并在 iframe 中引用
             contentDiv.innerHTML = `<iframe src="parker-pn-decoder.html" style="width:100%; height:900px; border:none;"></iframe>`;
         } else if (brand === 'htms') {
             title.innerText = "HTMS Part Number Decoder";
             title.style.color = "#005ca9";
             contentDiv.innerHTML = `<iframe src="htms-pn-decoder.html" style="width:100%; height:900px; border:none;"></iframe>`;
         }
+
+        // Scroll to top when loading decoder
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 </script>
 
