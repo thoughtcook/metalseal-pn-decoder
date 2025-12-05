@@ -10,10 +10,12 @@ This repository contains a web-based **Metal Seal Part Number Decoder** system d
 
 ### Key Features
 - Multi-manufacturer support (Parker, HTMS)
+- 5-language support (English, Chinese, Russian, French, Spanish)
 - Real-time part number decoding
 - Dual unit system (Imperial/Metric conversions)
 - Interactive examples and validation
 - Comprehensive material and performance data lookup
+- localStorage-based language preference persistence
 
 ## File Structure
 
@@ -22,6 +24,23 @@ PN decoder/
 ├── index.html                  # Landing page with manufacturer selection
 ├── parker-pn-decoder.html      # Parker Engineered Seals decoder
 ├── htms-pn-decoder.html        # High Tech Metal Seals decoder
+├── i18n.js                     # Internationalization system
+├── locales/                    # Translation files
+│   ├── parker-en.json          # Parker English translations
+│   ├── parker-zh.json          # Parker Chinese translations
+│   ├── parker-ru.json          # Parker Russian translations
+│   ├── parker-fr.json          # Parker French translations
+│   ├── parker-es.json          # Parker Spanish translations
+│   ├── htms-en.json            # HTMS English translations
+│   ├── htms-zh.json            # HTMS Chinese translations
+│   ├── htms-ru.json            # HTMS Russian translations
+│   ├── htms-fr.json            # HTMS French translations
+│   └── htms-es.json            # HTMS Spanish translations
+├── favicon-16x16.png           # Favicon 16x16
+├── favicon-32x32.png           # Favicon 32x32
+├── apple-touch-icon.png        # iOS icon
+├── icon-192.png                # Android icon
+├── icon-512.png                # High-res icon
 └── CLAUDE.md                   # This file
 ```
 
@@ -58,6 +77,99 @@ Both decoders follow this pattern:
 4. **Unit Conversion**: Calculate Imperial ↔ Metric conversions
 5. **Performance Data**: Retrieve reference values from design tables
 6. **Dynamic Rendering**: Update DOM with decoded information
+
+### Internationalization (i18n) System
+
+The application supports 5 languages with automatic translation:
+
+**Supported Languages**:
+- 🇬🇧 English (en) - Default
+- 🇨🇳 Chinese (zh)
+- 🇷🇺 Russian (ru)
+- 🇫🇷 French (fr)
+- 🇪🇸 Spanish (es)
+
+**Architecture**:
+
+1. **i18n.js** - Universal translation library
+   - Async JSON loading via `fetch()`
+   - DOM traversal for `data-i18n` attributes
+   - localStorage persistence for language preference
+   - Automatic initialization on page load
+   - Language switcher management
+
+2. **Translation Files** - `/locales/{product}-{lang}.json`
+   - Flat key-value structure
+   - Keys match `data-i18n` attribute values
+   - Technical terms kept in English (materials, unit abbreviations)
+   - Example structure:
+   ```json
+   {
+     "pageTitle": "Parker Metal Seal Part Number Decoder (Pro v2.3)",
+     "labelSealType": "Seal Type",
+     "unitMetric": "Metric",
+     "section1Title": "1. Seal Type & Size"
+   }
+   ```
+
+3. **HTML Implementation**:
+   - `<body data-translation-file="parker">` - Specifies which JSON file set to load
+   - `<div data-i18n="pageTitle">` - Marks translatable text elements
+   - Language switcher UI in top-right corner with flags
+   - Active language highlighted with brand color
+
+**Translation Keys Convention**:
+- `pageTitle` - Page title (also updates `<title>` tag)
+- `pageSubtitle` - Subtitle text
+- `inputPlaceholder` - Input field placeholder
+- `decodeButton` - Decode button text
+- `examplesLabel` - "Try examples:" label
+- `example*` - Example link labels
+- `section*Title` - Section header (e.g., `section1Title`)
+- `label*` - Field labels (e.g., `labelSealType`, `labelPressureDir`)
+- `unit*` - Unit labels (e.g., `unitMetric`, `unitImperial`)
+- `errorTitle` / `errorMessage` - Error display text
+
+**Adding a New Language**:
+
+1. Create translation files in `/locales/`:
+   - `parker-{lang}.json`
+   - `htms-{lang}.json`
+
+2. Update language switcher in both decoder HTML files:
+   ```html
+   <a href="#" class="lang-btn" data-lang="de">
+       <span class="lang-flag">🇩🇪</span> Deutsch
+   </a>
+   ```
+
+3. Test all sections:
+   - Page load with default language
+   - Language switching via UI
+   - localStorage persistence across page reloads
+   - All UI elements translated correctly
+
+**Technical Terms Policy**:
+- Material names kept in English (e.g., "Alloy 718", "Stainless Steel 304")
+- Unit abbreviations kept in English (e.g., "mm", "psi", "MPa")
+- Rationale: International engineering standards compliance
+
+**i18n.js API**:
+```javascript
+// Initialize (auto-called on page load)
+await I18n.init('parker', 'en');
+
+// Switch language programmatically
+await I18n.switchLanguage('zh');
+
+// Get translation for a key
+const text = I18n.t('labelSealType');
+
+// Listen for language change events
+window.addEventListener('languageChanged', (e) => {
+  console.log('Language changed to:', e.detail.lang);
+});
+```
 
 ## Coding Conventions
 
