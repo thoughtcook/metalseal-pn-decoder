@@ -260,140 +260,140 @@
             </div>
         </div>
         <div class="grid-row">
-            <div class="label">压力方向</div>
+            <div class="label" data-i18n="labelPressureDir">Pressure Direction</div>
             <div class="value" id="res_pressure_dir"></div>
         </div>
         <div class="grid-row">
-            <div class="label">
-                密封直径 <span id="res_dia_label" class="tag tag-gold" style="font-size:0.7em;">OD</span>
+            <div class="label" data-i18n="labelSealDiameter">Seal Diameter
+                <span id="res_dia_label" class="tag tag-gold" style="font-size:0.7em;">OD</span>
             </div>
             <div class="value">
                 <div class="unit-container">
                     <div class="unit-box">
-                        <span class="unit-label">Imperial</span>
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
                         <span id="res_dia_in" style="font-weight:bold; color:#333;"></span>"
                     </div>
                     <div class="unit-box">
-                        <span class="unit-label">Metric</span>
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
                         <span id="res_dia_mm"></span> mm
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="section-header">2. 截面与壁厚 (Section & Wall Thickness)</div>
+        <div class="section-header" data-i18n="section2Title">2. Section & Wall Thickness</div>
         <div class="grid-row">
-            <div class="label">标称截面 (Nominal Section)</div>
+            <div class="label" data-i18n="labelNominalSection">Nominal Section</div>
             <div class="value">
                 <div class="unit-container">
                     <div class="unit-box">
-                        <span class="unit-label">Imperial</span>
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
                         <span id="res_nom_in" style="font-weight:bold;"></span>"
                     </div>
                     <div class="unit-box">
-                        <span class="unit-label">Metric (Approx)</span>
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span> (<span data-i18n="unitApprox">Approx</span>)
                         <span id="res_nom_mm"></span> mm
                     </div>
                 </div>
             </div>
         </div>
         <div class="grid-row">
-            <div class="label">自由高度 (Free Height)</div>
+            <div class="label" data-i18n="labelFreeHeight">Free Height</div>
             <div class="value">
                 <div class="unit-container">
                     <div class="unit-box">
-                        <span class="unit-label">Imperial</span>
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
                         <span id="res_free_h_in"></span>"
                     </div>
                     <div class="unit-box">
-                        <span class="unit-label">Metric</span>
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
                         <span id="res_free_h_mm"></span> mm
                     </div>
                 </div>
             </div>
         </div>
         <div class="grid-row">
-            <div class="label">材料厚度 (Material Thickness)</div>
+            <div class="label" data-i18n="labelMaterialThickness">Material Thickness</div>
             <div class="value">
                 <div class="unit-container">
                     <div class="unit-box">
-                        <span class="unit-label">Imperial</span>
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
                         <span id="res_thick_in" style="font-weight:bold; color:#d32f2f;"></span>"
                     </div>
                     <div class="unit-box">
-                        <span class="unit-label">Metric</span>
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
                         <span id="res_thick_mm"></span> mm
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="section-header">3. 材料配置 (Material & Temper)</div>
+        <div class="section-header" data-i18n="section3Title">3. Material & Temper</div>
         <div class="grid-row">
-            <div class="label">基材 (Base Material)</div>
+            <div class="label" data-i18n="labelBaseMaterial">Base Material</div>
             <div class="value">
                 <span class="tag tag-gold" id="res_mat_code"></span>
                 <span id="res_mat_desc" style="margin-left: 8px;"></span>
             </div>
         </div>
         <div class="grid-row">
-            <div class="label">热处理 (Temper)</div>
+            <div class="label" data-i18n="labelTemper">Temper</div>
             <div class="value">
                 <span class="tag tag-gold" id="res_temp_code"></span>
                 <span id="res_temp_desc" style="margin-left: 8px;"></span>
             </div>
         </div>
 
-        <div class="section-header">4. 表面处理 (Plating/Coating)</div>
+        <div class="section-header" data-i18n="section4Title">4. Plating/Coating</div>
         <div class="grid-row">
-            <div class="label">镀层材料 (Plating)</div>
+            <div class="label" data-i18n="labelPlatingMaterial">Plating</div>
             <div class="value" id="res_plate_mat"></div>
         </div>
         <div class="grid-row">
-            <div class="label">镀层厚度 (Thickness)</div>
+            <div class="label" data-i18n="labelPlatingThickness">Thickness</div>
             <div class="value">
                 <div>
-                    代码: <span id="res_plate_th_code" class="highlight"></span>
+                    <span data-i18n="labelCode">Code</span>: <span id="res_plate_th_code" class="highlight"></span>
                 </div>
                 <div class="unit-container">
                     <div class="unit-box" style="min-width: 120px;">
-                        <span class="unit-label">Inch (Range)</span>
+                        <span class="unit-label" data-i18n="unitInch">Inch (Range)</span>
                         <span id="res_plate_th_in" style="font-weight:bold;"></span>"
                     </div>
                     <div class="unit-box" style="min-width: 120px;">
-                        <span class="unit-label">Microns (Approx)</span>
+                        <span class="unit-label" data-i18n="unitMicrons">Microns (Approx)</span>
                         <span id="res_plate_th_mm"></span> µm
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="section-header">5. 参考性能数据 (Reference Performance)*</div>
+        <div class="section-header" data-i18n="section5Title">5. Reference Performance*</div>
         <div class="grid-row">
-            <div class="label">参考静载荷 (Seating Load)</div>
+            <div class="label" data-i18n="labelSeatingLoad">Reference Seating Load</div>
             <div class="value">
                 <div class="unit-container">
                     <div class="unit-box">
-                        <span class="unit-label">Imperial</span>
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
                         <span id="res_load_in"></span> lbs/in
                     </div>
                     <div class="unit-box">
-                        <span class="unit-label">Metric</span>
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
                         <span id="res_load_mm"></span> N/mm
                     </div>
                 </div>
             </div>
         </div>
         <div class="grid-row">
-            <div class="label">参考工作压力 (Working Pressure)</div>
+            <div class="label" data-i18n="labelWorkingPressure">Reference Working Pressure</div>
             <div class="value">
                 <div class="unit-container">
                     <div class="unit-box">
-                        <span class="unit-label">Imperial</span>
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
                         <span id="res_press_in" style="font-weight:bold; color:#005ca9;"></span> psi
                     </div>
                     <div class="unit-box">
-                        <span class="unit-label">Metric</span>
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
                         <span id="res_press_mm"></span> MPa
                     </div>
                 </div>
@@ -401,21 +401,21 @@
             </div>
         </div>
          <div class="grid-row">
-            <div class="label">参考回弹 (Springback)</div>
+            <div class="label" data-i18n="labelSpringback">Reference Springback</div>
             <div class="value">
                 <div class="unit-container">
                     <div class="unit-box">
-                        <span class="unit-label">Imperial</span>
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
                         <span id="res_sb_in"></span>"
                     </div>
                     <div class="unit-box">
-                        <span class="unit-label">Metric</span>
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
                         <span id="res_sb_mm"></span> mm
                     </div>
                 </div>
             </div>
         </div>
-        <p style="font-size: 0.8em; color: #888; margin-top: 10px;">* 注：性能数据基于 Parker 设计手册标准值。实际应用请咨询 Parker 工程师。</p>
+        <p style="font-size: 0.8em; color: #888; margin-top: 10px;" data-i18n="performanceNote">* Note: Performance data based on Parker Design Manual standard values. Please consult Parker engineers for actual applications.</p>
     </div>
 </div>
 
@@ -785,5 +785,6 @@
     }
 </script>
 
+<script src="i18n.js"></script>
 </body>
 </html>
