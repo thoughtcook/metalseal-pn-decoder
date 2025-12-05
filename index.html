@@ -276,6 +276,122 @@
             margin-top: 5px;
         }
 
+        /* --- Preview Section --- */
+        .preview-section {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .preview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .preview-item {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .preview-text {
+            flex: 0 0 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .preview-caption {
+            font-size: 1.5rem;
+            color: var(--header-bg);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .preview-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .preview-item.parker .preview-btn {
+            background: var(--parker-gold);
+            color: #000;
+        }
+
+        .preview-item.htms .preview-btn {
+            background: var(--htms-blue);
+            color: #fff;
+        }
+
+        .preview-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .preview-media {
+            flex: 0 0 70%;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-item:hover .preview-media {
+            transform: scale(1.02);
+        }
+
+        .preview-gif {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 1px solid #ddd;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .preview-item:hover .preview-gif {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        @media (max-width: 768px) {
+            .preview-container {
+                padding: 0 15px;
+                gap: 40px;
+            }
+
+            .preview-item {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .preview-text {
+                flex: 1;
+                text-align: center;
+                align-items: center;
+            }
+
+            .preview-media {
+                flex: 1;
+                width: 100%;
+            }
+
+            .preview-caption {
+                font-size: 1.3rem;
+            }
+
+            .preview-section {
+                padding: 40px 0;
+            }
+        }
+
         /* --- About Section --- */
         .about-section {
             padding: 60px 0;
@@ -541,6 +657,31 @@
                 <small>EN | 中文 | RU | FR | ES</small>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Preview Section -->
+<section class="preview-section">
+    <div class="preview-container">
+        <a href="parker.html" class="preview-item parker">
+            <div class="preview-text">
+                <div class="preview-caption">Parker PN Decoder Preview</div>
+                <div class="preview-btn">Launch Decoder</div>
+            </div>
+            <div class="preview-media">
+                <img src="parker-preview.gif" alt="Parker PN Decoder Preview" class="preview-gif">
+            </div>
+        </a>
+        
+        <a href="htms.html" class="preview-item htms">
+            <div class="preview-text">
+                <div class="preview-caption">HTMS PN Decoder Preview</div>
+                <div class="preview-btn">Launch Decoder</div>
+            </div>
+            <div class="preview-media">
+                <img src="htms-preview.gif" alt="HTMS PN Decoder Preview" class="preview-gif">
+            </div>
+        </a>
     </div>
 </section>
 
