@@ -24,6 +24,106 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo span { 
+            color: #ddd; 
+            font-weight: 300; 
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .back-home-btn {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .back-home-btn:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 0;
+        }
+
+        .hero h1 { 
+            margin: 0; 
+            font-size: 2rem; 
+            font-weight: 300; 
+        }
+        .hero p { 
+            margin-top: 10px; 
+            font-size: 1.1rem; 
+            opacity: 0.9; 
+        }
+
+        .main-content {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 80px);
+        }
+
+        .decoder-wrapper {
             padding: 20px;
             display: flex;
             justify-content: center;
@@ -167,13 +267,13 @@
 
         /* Language Switcher */
         #language-switcher {
-            position: absolute;
-            top: 20px;
-            right: 30px;
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
-            max-width: 400px;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid var(--border-color);
         }
 
         .lang-btn {
@@ -209,40 +309,75 @@
         }
 
         @media (max-width: 768px) {
-            #language-switcher {
-                position: relative;
-                top: 0;
-                right: 0;
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                width: 100%;
                 justify-content: center;
-                margin-bottom: 20px;
+                flex-wrap: wrap;
+            }
+
+            #language-switcher {
+                padding: 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
             }
         }
     </style>
 </head>
 <body data-translation-file="htms">
 
-<!-- Language Switcher -->
-<div id="language-switcher">
-    <a href="#" class="lang-btn" data-lang="en">
-        <span class="lang-flag">🇬🇧</span> English
+<!-- Navigation Bar -->
+<header>
+    <a href="index.html" class="logo">
+        <img src="icon-192.png" alt="MetalSeal Decoder Icon">
+        MetalSeal<span>PN Decoder</span>
     </a>
-    <a href="#" class="lang-btn" data-lang="zh">
-        <span class="lang-flag">🇨🇳</span> 中文
-    </a>
-    <a href="#" class="lang-btn" data-lang="ru">
-        <span class="lang-flag">🇷🇺</span> Русский
-    </a>
-    <a href="#" class="lang-btn" data-lang="fr">
-        <span class="lang-flag">🇫🇷</span> Français
-    </a>
-    <a href="#" class="lang-btn" data-lang="es">
-        <span class="lang-flag">🇪🇸</span> Español
-    </a>
-</div>
+    <nav class="nav-links">
+        <a href="index.html" class="back-home-btn">← Back to Home</a>
+        <a href="parker.html">Parker Decoder</a>
+    </nav>
+</header>
 
-<div class="container">
-    <h1 data-i18n="pageTitle">HTMS Metal Seal Part Number Decoder (Pro v2)</h1>
-    <div class="subtitle" data-i18n="pageSubtitle">High Tech Metal Seals Part Number Decoder</div>
+<div class="main-content">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1 data-i18n="pageTitle">HTMS Metal Seal Part Number Decoder</h1>
+        <p data-i18n="pageSubtitle">Decode High Tech Metal Seals specifications instantly</p>
+    </div>
+
+    <!-- Language Switcher -->
+    <div id="language-switcher">
+        <a href="#" class="lang-btn" data-lang="en">
+            <span class="lang-flag">🇬🇧</span> English
+        </a>
+        <a href="#" class="lang-btn" data-lang="zh">
+            <span class="lang-flag">🇨🇳</span> 中文
+        </a>
+        <a href="#" class="lang-btn" data-lang="ru">
+            <span class="lang-flag">🇷🇺</span> Русский
+        </a>
+        <a href="#" class="lang-btn" data-lang="fr">
+            <span class="lang-flag">🇫🇷</span> Français
+        </a>
+        <a href="#" class="lang-btn" data-lang="es">
+            <span class="lang-flag">🇪🇸</span> Español
+        </a>
+    </div>
+
+    <!-- Decoder Content -->
+    <div class="decoder-wrapper">
+        <div class="container">
 
     <div class="input-group">
         <input type="text" id="htmsInput" data-i18n="inputPlaceholder" placeholder="CI-009931-3.96M-2/0-1-SN30">
@@ -356,6 +491,9 @@
                     </div>
                 </div>
             </div>
+        </div>
+        </div>
+    </div>
         </div>
     </div>
 </div>

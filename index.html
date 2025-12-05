@@ -57,6 +57,8 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .logo img {
@@ -339,7 +341,7 @@
 <header>
     <div class="logo">
         <img src="icon-192.png" alt="MetalSeal Decoder Icon">
-        MetalSeal<span>Decoder</span>
+        MetalSeal<span>PN Decoder</span>
     </div>
     <nav>
         <a href="#" onclick="showHome(); return false;">Home</a>
@@ -357,23 +359,23 @@
 <!-- Brand Selection (Decoder) -->
 <div class="container" id="brand-selection" style="margin-top: -50px;">
     <div class="brand-grid">
-        <div class="brand-card parker" onclick="loadDecoder('parker')">
+        <a href="parker.html" class="brand-card parker" style="text-decoration: none; color: inherit;">
             <div class="brand-logo-area">
                 <span class="brand-parker-text">Parker</span>
             </div>
             <h3>Parker Engineered Seals</h3>
             <p>Decode C-Rings, E-Rings, O-Rings, and U-Rings. Supports English (E) and Metric (M) series.</p>
             <span class="btn-select">Launch Decoder</span>
-        </div>
+        </a>
 
-        <div class="brand-card htms" onclick="loadDecoder('htms')">
+        <a href="htms.html" class="brand-card htms" style="text-decoration: none; color: inherit;">
             <div class="brand-logo-area">
                 <span class="brand-htms-text">HTMS</span>
             </div>
             <h3>High Tech Metal Seals</h3>
             <p>Analyze CI, CE, OVI, JCE and other resilient metal seals. Includes full metric/imperial conversion.</p>
             <span class="btn-select">Launch Decoder</span>
-        </div>
+        </a>
 
         <div class="brand-card tech">
             <div class="brand-logo-area" style="color:#ccc; font-size:1.5rem;">
@@ -517,30 +519,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function loadDecoder(brand) {
-        document.getElementById('brand-selection').style.display = 'none';
-        document.querySelector('.hero').style.display = 'none';
-        document.querySelector('.features-section').style.display = 'none';
-        document.querySelector('.stats-section').style.display = 'none';
-        document.querySelector('.about-section').style.display = 'none';
-        document.getElementById('app-container').style.display = 'block';
-
-        const contentDiv = document.getElementById('decoder-content');
-        const title = document.getElementById('app-title');
-
-        if (brand === 'parker') {
-            title.innerText = "Parker Part Number Decoder";
-            title.style.color = "#fdb913";
-            contentDiv.innerHTML = `<iframe src="parker-pn-decoder.html" style="width:100%; height:900px; border:none;"></iframe>`;
-        } else if (brand === 'htms') {
-            title.innerText = "HTMS Part Number Decoder";
-            title.style.color = "#005ca9";
-            contentDiv.innerHTML = `<iframe src="htms-pn-decoder.html" style="width:100%; height:900px; border:none;"></iframe>`;
-        }
-
-        // Scroll to top when loading decoder
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 </script>
 
 </body>
