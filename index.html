@@ -331,8 +331,107 @@
 
         /* Mobile Tweaks */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 1.8rem; }
-            .brand-grid { margin-top: 20px; }
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo img {
+                height: 32px;
+                width: 32px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+                margin-left: 0;
+                margin-right: 10px;
+            }
+
+            .hero {
+                padding: 2.5rem 1rem;
+            }
+
+            .hero h1 { 
+                font-size: 1.8rem; 
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .brand-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: 20px;
+            }
+
+            .brand-card {
+                padding: 25px 20px;
+            }
+
+            .brand-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .brand-card p {
+                font-size: 0.9em;
+            }
+
+            .features-section {
+                padding: 40px 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .feature-item h3 {
+                font-size: 1.2rem;
+            }
+
+            .stats-section {
+                padding: 30px 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            .about-section {
+                padding: 40px 0;
+            }
+
+            .about-content {
+                padding: 0 15px;
+            }
+
+            footer {
+                padding: 30px 20px;
+                font-size: 0.75rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
     </style>
 </head>
