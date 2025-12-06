@@ -265,6 +265,311 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-export-pdf {
+            background: white;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-export-pdf:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn-send-inquiry {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-send-inquiry:hover {
+            background: #004a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 92, 169, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9998;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--header-bg);
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .form-label .required {
+            color: #c62828;
+            margin-left: 3px;
+        }
+
+        .form-label .optional {
+            color: #999;
+            font-weight: 400;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-input.error {
+            border-color: #c62828;
+        }
+
+        .part-number-list {
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px;
+            background: #fafafa;
+        }
+
+        .part-number-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .part-number-item input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .part-number-item input:first-child {
+            flex: 2;
+        }
+
+        .part-number-item button {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .part-number-item button:hover {
+            background: #d32f2f;
+        }
+
+        .btn-add-part {
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            transition: background 0.2s;
+        }
+
+        .btn-add-part:hover {
+            background: #45a049;
+        }
+
+        .recaptcha-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #004a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 92, 169, 0.4);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: #666;
+            border: 2px solid #ddd;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-height: 95vh;
+            }
+
+            .part-number-item {
+                flex-wrap: wrap;
+            }
+
+            .part-number-item input {
+                min-width: 120px;
+            }
+        }
+
         /* Language Switcher */
         #language-switcher {
             display: flex;
@@ -417,6 +722,11 @@
             }
         }
     </style>
+
+    <!-- External Libraries -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body data-translation-file="htms">
 
@@ -575,13 +885,462 @@
                 </div>
             </div>
         </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn-action btn-export-pdf" onclick="exportToPDF()">
+                <span>📄</span>
+                <span data-i18n="btnExportPDF">Export PDF</span>
+            </button>
+            <button class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
+                <span>✉️</span>
+                <span data-i18n="btnSendInquiry">Send Inquiry</span>
+            </button>
+        </div>
         </div>
     </div>
         </div>
     </div>
 </div>
 
+<!-- Inquiry Modal -->
+<div id="inquiryModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 data-i18n="inquiryModalTitle">Send Inquiry</h3>
+            <button class="modal-close" onclick="closeInquiryModal()">&times;</button>
+        </div>
+        <form id="inquiryForm" onsubmit="submitInquiry(event)">
+            <div class="modal-body">
+                <!-- Part Numbers Section -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelPartNumbers">Part Numbers & Quantities</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div id="partNumberList" class="part-number-list">
+                        <div class="part-number-item">
+                            <input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>
+                            <input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>
+                            <button type="button" onclick="removePartNumber(this)" style="visibility: hidden;">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-part" onclick="addPartNumber()">
+                        <span data-i18n="btnAddPartNumber">+ Add Another Part Number</span>
+                    </button>
+                </div>
+
+                <!-- Company Information -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelCompanyName">Company Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" name="company_name" class="form-input" required data-i18n-placeholder="placeholderCompanyName">
+                </div>
+
+                <!-- Contact Name -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelContactName">Contact Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" name="contact_name" class="form-input" required data-i18n-placeholder="placeholderContactName">
+                </div>
+
+                <!-- Position (Optional) -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelPosition">Position</span>
+                        <span class="optional" data-i18n="labelOptional">(Optional)</span>
+                    </label>
+                    <input type="text" name="contact_position" class="form-input" data-i18n-placeholder="placeholderPosition">
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelEmail">Email</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="email" name="email" class="form-input" required data-i18n-placeholder="placeholderEmail">
+                </div>
+
+                <!-- Phone (Optional) -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelPhone">Phone</span>
+                        <span class="optional" data-i18n="labelOptional">(Optional)</span>
+                    </label>
+                    <input type="tel" name="phone" class="form-input" data-i18n-placeholder="placeholderPhone">
+                </div>
+
+                <!-- reCAPTCHA -->
+                <div class="recaptcha-container">
+                    <div class="g-recaptcha" data-sitekey="6LeU9iIsAAAAABJTULfVUgZJ6Dm_9jXf5Mk_1HMG"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeInquiryModal()" data-i18n="btnCancel">Cancel</button>
+                <button type="submit" class="btn-submit" data-i18n="btnSubmit">Submit Inquiry</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
+    // --- Inquiry Modal Functions ---
+    let currentPartNumber = '';
+
+    function openInquiryModal() {
+        // Auto-fill the first part number from the input field
+        const input = document.getElementById('htmsInput');
+        currentPartNumber = input.value.trim();
+        
+        if (currentPartNumber) {
+            const firstPN = document.querySelector('#partNumberList .part-number-item input[type="text"]');
+            if (firstPN) {
+                firstPN.value = currentPartNumber;
+            }
+        }
+        
+        document.getElementById('inquiryModal').classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+
+    function closeInquiryModal() {
+        document.getElementById('inquiryModal').classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+        document.getElementById('inquiryForm').reset();
+        
+        // Reset to one part number field
+        const partNumberList = document.getElementById('partNumberList');
+        partNumberList.innerHTML = `
+            <div class="part-number-item">
+                <input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>
+                <input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>
+                <button type="button" onclick="removePartNumber(this)" style="visibility: hidden;">Remove</button>
+            </div>
+        `;
+        
+        // Reset reCAPTCHA
+        if (typeof grecaptcha !== 'undefined') {
+            grecaptcha.reset();
+        }
+    }
+
+    function addPartNumber() {
+        const partNumberList = document.getElementById('partNumberList');
+        const newItem = document.createElement('div');
+        newItem.className = 'part-number-item';
+        newItem.innerHTML = `
+            <input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>
+            <input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>
+            <button type="button" onclick="removePartNumber(this)">Remove</button>
+        `;
+        partNumberList.appendChild(newItem);
+        
+        // Apply i18n to new elements if available
+        if (typeof I18n !== 'undefined' && I18n.applyTranslations) {
+            I18n.applyTranslations();
+        }
+    }
+
+    function removePartNumber(button) {
+        const item = button.closest('.part-number-item');
+        const list = document.getElementById('partNumberList');
+        
+        // Don't remove if it's the only item
+        if (list.children.length > 1) {
+            item.remove();
+        }
+    }
+
+    async function submitInquiry(event) {
+        event.preventDefault();
+        
+        // Verify reCAPTCHA
+        const recaptchaResponse = grecaptcha.getResponse();
+        if (!recaptchaResponse) {
+            alert('Please complete the reCAPTCHA verification.');
+            return;
+        }
+        
+        // Collect part numbers and quantities
+        const partNumberItems = document.querySelectorAll('#partNumberList .part-number-item');
+        const parts = [];
+        
+        for (let item of partNumberItems) {
+            const pn = item.querySelector('input[type="text"]').value.trim();
+            const qty = parseInt(item.querySelector('input[type="number"]').value);
+            
+            if (pn && qty > 0) {
+                parts.push({ part_number: pn, quantity: qty });
+            }
+        }
+        
+        if (parts.length === 0) {
+            alert('Please add at least one part number with quantity.');
+            return;
+        }
+        
+        // Collect form data
+        const formData = {
+            company_name: document.querySelector('input[name="company_name"]').value.trim(),
+            contact_name: document.querySelector('input[name="contact_name"]').value.trim(),
+            contact_position: document.querySelector('input[name="contact_position"]').value.trim(),
+            email: document.querySelector('input[name="email"]').value.trim(),
+            phone: document.querySelector('input[name="phone"]').value.trim(),
+            decoder_type: 'htms',
+            parts: parts,
+            language: typeof I18n !== 'undefined' ? I18n.currentLanguage : 'en',
+            recaptcha_token: recaptchaResponse
+        };
+        
+        // Disable submit button
+        const submitBtn = event.target.querySelector('.btn-submit');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        
+        try {
+            const response = await fetch('/api/submit-inquiry', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                alert('Thank you! Your inquiry has been submitted successfully. We will contact you soon.');
+                closeInquiryModal();
+            } else {
+                alert('Error: ' + (result.error || 'Failed to submit inquiry. Please try again.'));
+                grecaptcha.reset();
+            }
+        } catch (error) {
+            console.error('Submit error:', error);
+            alert('Network error. Please check your connection and try again.');
+            grecaptcha.reset();
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    }
+
+    // --- PDF Export Function ---
+    async function exportToPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Get current part number
+        const partNumber = document.getElementById('htmsInput').value.trim();
+        if (!partNumber) {
+            alert('Please decode a part number first.');
+            return;
+        }
+        
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const margin = 15;
+        const contentWidth = pageWidth - (margin * 2);
+        let yPosition = 20;
+        
+        // Helper function to get text or empty string
+        const getText = (id) => {
+            const el = document.getElementById(id);
+            return el ? el.innerText.trim() : '';
+        };
+        
+        // Add logo
+        try {
+            const logo = new Image();
+            logo.src = 'icon-192.png';
+            await new Promise((resolve) => {
+                logo.onload = resolve;
+                logo.onerror = resolve; // Continue even if logo fails
+            });
+            doc.addImage(logo, 'PNG', margin, 10, 20, 20);
+        } catch (e) {
+            console.warn('Logo load failed:', e);
+        }
+        
+        // Add header title
+        doc.setFontSize(16);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(51, 51, 51);
+        doc.text('HTMS Metal Seal Decoder', margin + 25, 20);
+        
+        // Add part number subtitle
+        doc.setFontSize(12);
+        doc.setFont(undefined, 'normal');
+        doc.setTextColor(51, 51, 51);
+        doc.text('Part Number: ' + partNumber, margin + 25, 28);
+        
+        yPosition = 45; // Start content below header
+        
+        // Helper function to draw section header
+        const drawSectionHeader = (text) => {
+            if (yPosition > 260) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            yPosition += 8;
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(51, 51, 51);
+            doc.text(text, margin, yPosition);
+            yPosition += 8;
+        };
+        
+        // Helper function to draw a table row (like grid-row)
+        const drawRow = (label, value) => {
+            if (!value || value === '' || value === 'N/A') return;
+            
+            if (yPosition > 270) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            // Draw row background (light gray)
+            doc.setFillColor(248, 249, 250);
+            doc.rect(margin, yPosition - 5, contentWidth, 10, 'F');
+            
+            // Draw label (left side, bold)
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(51, 51, 51);
+            doc.text(label + ':', margin + 3, yPosition);
+            
+            // Draw value (right side, normal)
+            doc.setFont(undefined, 'normal');
+            doc.setTextColor(51, 51, 51);
+            const valueX = margin + contentWidth * 0.4;
+            const maxValueWidth = contentWidth * 0.55;
+            
+            // Handle multi-line values
+            const lines = doc.splitTextToSize(value, maxValueWidth);
+            doc.text(lines, valueX, yPosition);
+            
+            yPosition += Math.max(8, lines.length * 5) + 2;
+        };
+        
+        // Helper function to draw unit container (Metric/Imperial)
+        const drawUnitRow = (label, metricValue, metricUnit, imperialValue, imperialUnit) => {
+            if ((!metricValue || metricValue === '') && (!imperialValue || imperialValue === '')) return;
+            
+            if (yPosition > 270) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            // Draw row background
+            doc.setFillColor(248, 249, 250);
+            doc.rect(margin, yPosition - 5, contentWidth, 12, 'F');
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(51, 51, 51);
+            doc.text(label + ':', margin + 3, yPosition);
+            
+            // Draw units side by side
+            const unitStartX = margin + contentWidth * 0.4;
+            const unitWidth = contentWidth * 0.25;
+            
+            // Metric
+            if (metricValue && metricValue !== '') {
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(128, 128, 128);
+                doc.text('Metric', unitStartX, yPosition - 2);
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                doc.text(metricValue + metricUnit, unitStartX, yPosition + 3);
+            }
+            
+            // Imperial
+            if (imperialValue && imperialValue !== '') {
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(128, 128, 128);
+                doc.text('Imperial', unitStartX + unitWidth, yPosition - 2);
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                doc.text(imperialValue + imperialUnit, unitStartX + unitWidth, yPosition + 3);
+            }
+            
+            yPosition += 10;
+        };
+        
+        // Section 1: Seal Type & Size
+        drawSectionHeader('1. Seal Type & Size');
+        drawRow('Seal Type', getText('res_type_desc'));
+        drawRow('Pressure Direction', getText('res_pressure_dir'));
+        drawUnitRow('Seal Diameter', getText('res_dia_mm'), ' mm', getText('res_dia_in'), '"');
+        
+        // Section 2: Section & Wall Thickness
+        drawSectionHeader('2. Section & Wall Thickness');
+        drawUnitRow('Axial Section Height (Free Height)', getText('res_ax_mm'), ' mm', getText('res_ax_in'), '"');
+        const wallCode = getText('res_wall_code');
+        const wallContent = document.getElementById('wall_thickness_content')?.innerText.trim() || '';
+        if (wallCode || wallContent) {
+            drawRow('Material Wall Thickness', wallCode ? `Code: ${wallCode} ${wallContent}` : wallContent);
+        }
+        
+        // Section 3: Materials
+        drawSectionHeader('3. Materials');
+        const matBaseCode = getText('res_mat_base_code');
+        const matBase = getText('res_mat_base');
+        drawRow('Base Material/Jacket', matBaseCode ? `${matBaseCode} ${matBase}` : matBase);
+        const matSpringCode = getText('res_mat_spring_code');
+        const matSpring = getText('res_mat_spring');
+        drawRow('Spring Material', matSpringCode ? `${matSpringCode} ${matSpring}` : matSpring);
+        
+        // Section 4: Treatment & Plating
+        drawSectionHeader('4. Treatment & Plating');
+        drawRow('Heat Treatment', getText('res_ht'));
+        drawRow('Plating Type', getText('res_plating_mat'));
+        const plateThCode = getText('res_plating_thick_code');
+        const plateThVal = getText('res_plating_thick_val');
+        const plateThIn = getText('res_plating_thick_in');
+        if (plateThCode || plateThVal || plateThIn) {
+            let thicknessValue = '';
+            if (plateThCode) thicknessValue += `Code: ${plateThCode} `;
+            if (plateThVal) thicknessValue += `Metric: ${plateThVal} µm `;
+            if (plateThIn) thicknessValue += `Imperial: ${plateThIn}"`;
+            drawRow('Plating Thickness', thicknessValue.trim());
+        }
+        
+        // Add footer
+        doc.setFontSize(8);
+        doc.setFont(undefined, 'normal');
+        doc.setTextColor(128, 128, 128);
+        const footerText = 'Powered by MetalSeal PN Decoder, for technical support, contact johnny@sonkit.cn';
+        const footerWidth = doc.getTextWidth(footerText);
+        doc.text(footerText, (pageWidth - footerWidth) / 2, 285);
+        
+        // Generate filename
+        const date = new Date().toISOString().split('T')[0].replace(/-/g, '');
+        const filename = `HTMS-${partNumber}-${date}.pdf`;
+        
+        // Save PDF
+        doc.save(filename);
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('click', function(event) {
+        const modal = document.getElementById('inquiryModal');
+        if (event.target === modal) {
+            closeInquiryModal();
+        }
+    });
+
     // --- HTMS Data Tables (Based on PDF) ---
 
     // 1. Seal Types
