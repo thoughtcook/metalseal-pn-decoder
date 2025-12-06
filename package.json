@@ -1,0 +1,28 @@
+{
+  "name": "metalseal-pn-decoder",
+  "version": "1.0.0",
+  "description": "Metal Seal Part Number Decoder with Inquiry System",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "dev:vercel": "vercel dev",
+    "deploy": "vercel --prod",
+    "deploy:preview": "vercel",
+    "vercel:login": "vercel login",
+    "vercel:status": "./scripts/vercel-status.sh",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "metal-seal",
+    "decoder",
+    "parker",
+    "htms"
+  ],
+  "author": "Johnny",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "nodemailer": "^6.9.7"
+  }
+}
+

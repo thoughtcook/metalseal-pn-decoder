@@ -31,3 +31,5 @@ Temporary Items
 *.swp
 *.swo
 *~
+.vercel
+.env*.local
