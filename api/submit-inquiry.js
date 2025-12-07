@@ -8,16 +8,39 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // reCAPTCHA configuration
 const RECAPTCHA_SECRET_KEY = '6LeU9iIsAAAAAFQTzcGj9WpzAXTMYkoD8aTI_Aol';
 
-// Email configuration (需要配置SMTP服务器)
-const EMAIL_CONFIG = {
-  host: process.env.SMTP_HOST || 'smtp.gmail.com',
-  port: parseInt(process.env.SMTP_PORT || '587'),
-  secure: false, // true for 465, false for other ports
-  auth: {
-    user: process.env.SMTP_USER, // 需要设置环境变量
-    pass: process.env.SMTP_PASS  // 需要设置环境变量
-  }
+// Email configuration
+// 支持两种方式：
+// 1. SendGrid API (推荐，更可靠) - 设置 SENDGRID_API_KEY
+// 2. SMTP (Gmail/SendGrid SMTP等) - 设置 SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
+
+const USE_SENDGRID_API = !!process.env.SENDGRID_API_KEY;
+
+// SMTP配置 - 根据端口自动选择SSL或TLS
+const getSMTPConfig = () => {
+  const smtpPort = parseInt(process.env.SMTP_PORT || '587');
+  const isSSL = smtpPort === 465; // 端口465使用SSL，端口587使用TLS
+  
+  return {
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: smtpPort,
+    secure: isSSL, // true for 465 (SSL), false for 587 (TLS)
+    requireTLS: !isSSL, // 端口587需要TLS，端口465不需要（已使用SSL）
+    tls: {
+      rejectUnauthorized: false // 允许自签名证书（某些SMTP服务器需要）
+    },
+    connectionTimeout: 20000, // 20秒连接超时
+    greetingTimeout: 20000, // 20秒问候超时
+    socketTimeout: 20000, // 20秒socket超时
+    auth: {
+      user: process.env.SMTP_USER, // 需要设置环境变量
+      pass: process.env.SMTP_PASS  // 需要设置环境变量
+    },
+    debug: true, // 启用调试模式
+    logger: true // 启用日志
+  };
 };
+
+const EMAIL_CONFIG = getSMTPConfig();
 
 // Verify reCAPTCHA
 async function verifyRecaptcha(token) {
@@ -38,16 +61,45 @@ async function verifyRecaptcha(token) {
   }
 }
 
-// Send email notification
-async function sendEmails(inquiryData, parts) {
-  // Skip email if SMTP not configured
-  if (!EMAIL_CONFIG.auth.user || !EMAIL_CONFIG.auth.pass) {
-    console.warn('SMTP not configured, skipping email sending');
-    return { owner: false, user: false };
+// Send email using SendGrid API (推荐方式)
+async function sendEmailViaSendGrid(to, subject, html, fromEmail) {
+  const sendgridApiKey = process.env.SENDGRID_API_KEY;
+  if (!sendgridApiKey) {
+    throw new Error('SENDGRID_API_KEY not configured');
   }
 
-  const transporter = nodemailer.createTransport(EMAIL_CONFIG);
-  
+  const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${sendgridApiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      personalizations: [{
+        to: [{ email: to }],
+        subject: subject
+      }],
+      from: {
+        email: fromEmail || process.env.SENDGRID_FROM_EMAIL || 'noreply@metalseal-pn-decoder.com',
+        name: 'MetalSeal Decoder'
+      },
+      content: [{
+        type: 'text/html',
+        value: html
+      }]
+    })
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`SendGrid API error: ${response.status} - ${errorText}`);
+  }
+
+  return true;
+}
+
+// Send email notification
+async function sendEmails(inquiryData, parts) {
   // Prepare parts list for email
   const partsList = parts.map(p => `${p.part_number} (Qty: ${p.quantity})`).join('\n');
   
@@ -85,33 +137,151 @@ async function sendEmails(inquiryData, parts) {
       For technical support, contact: johnny@sonkit.cn
     </p>
   `;
-  
+
   const results = { owner: false, user: false };
+
+  // 方式1：使用SendGrid API（推荐）
+  if (USE_SENDGRID_API) {
+    console.log('Using SendGrid API to send emails');
+    const fromEmail = process.env.SENDGRID_FROM_EMAIL || 'noreply@metalseal-pn-decoder.com';
+    
+    try {
+      await sendEmailViaSendGrid(
+        'johnny@sonkit.cn',
+        `New Inquiry from ${inquiryData.company_name}`,
+        ownerEmailHtml,
+        fromEmail
+      );
+      results.owner = true;
+      console.log('Email sent to owner via SendGrid');
+    } catch (error) {
+      console.error('Error sending email to owner via SendGrid:', error);
+      results.ownerError = error.message;
+    }
+    
+    try {
+      await sendEmailViaSendGrid(
+        inquiryData.email,
+        'Thank You for Your Inquiry - MetalSeal PN Decoder',
+        userEmailHtml,
+        fromEmail
+      );
+      results.user = true;
+      console.log('Confirmation email sent to user via SendGrid');
+    } catch (error) {
+      console.error('Error sending confirmation email via SendGrid:', error);
+      results.userError = error.message;
+    }
+    
+    return results;
+  }
+
+  // 方式2：使用SMTP
+  console.log('Using SMTP to send emails');
+  
+  // Skip email if SMTP not configured
+  if (!EMAIL_CONFIG.auth.user || !EMAIL_CONFIG.auth.pass) {
+    console.warn('SMTP not configured, skipping email sending');
+    return { owner: false, user: false, error: 'SMTP not configured' };
+  }
+
+  // 验证SMTP配置
+  const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
+  const smtpPort = parseInt(process.env.SMTP_PORT || '587');
+  const isSSL = smtpPort === 465;
+  
+  console.log(`Connecting to SMTP server: ${smtpHost}:${smtpPort} (${isSSL ? 'SSL' : 'TLS'})`);
+  
+  // 确保端口不是25（Vercel会阻止）
+  if (smtpPort === 25) {
+    console.error('Port 25 is blocked on Vercel. Please use port 587 (TLS) or 465 (SSL)');
+    return { owner: false, user: false, error: 'SMTP port 25 is not allowed' };
+  }
+
+  // 创建transporter，使用动态配置
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: isSSL, // 端口465使用SSL，端口587使用TLS
+    requireTLS: !isSSL, // 端口587需要TLS
+    tls: {
+      rejectUnauthorized: false // 允许自签名证书
+    },
+    connectionTimeout: 20000,
+    greetingTimeout: 20000,
+    socketTimeout: 20000,
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS
+    },
+    debug: true,
+    logger: true
+  });
+  
+  // 验证连接（跳过验证，直接发送，因为验证可能失败但发送可能成功）
+  // try {
+  //   await transporter.verify();
+  //   console.log('SMTP server is ready to send emails');
+  // } catch (error) {
+  //   console.error('SMTP connection verification failed:', error);
+  //   return { owner: false, user: false, error: error.message };
+  // }
+  
+  const fromEmail = process.env.SMTP_USER;
   
   try {
     // Send to owner
     await transporter.sendMail({
-      from: `"MetalSeal Decoder" <${EMAIL_CONFIG.auth.user}>`,
+      from: `"MetalSeal Decoder" <${fromEmail}>`,
       to: 'johnny@sonkit.cn',
       subject: `New Inquiry from ${inquiryData.company_name}`,
       html: ownerEmailHtml
     });
     results.owner = true;
+    console.log('Email sent to owner successfully via SMTP');
   } catch (error) {
-    console.error('Error sending email to owner:', error);
+    console.error('Error sending email to owner via SMTP:', error);
+    console.error('Error details:', {
+      code: error.code,
+      command: error.command,
+      response: error.response,
+      responseCode: error.responseCode,
+      host: smtpHost,
+      port: smtpPort,
+      secure: isSSL
+    });
+    results.ownerError = error.message;
   }
   
   try {
     // Send confirmation to user
     await transporter.sendMail({
-      from: `"MetalSeal Decoder" <${EMAIL_CONFIG.auth.user}>`,
+      from: `"MetalSeal Decoder" <${fromEmail}>`,
       to: inquiryData.email,
       subject: 'Thank You for Your Inquiry - MetalSeal PN Decoder',
       html: userEmailHtml
     });
     results.user = true;
+    console.log('Confirmation email sent to user successfully via SMTP');
   } catch (error) {
-    console.error('Error sending confirmation email:', error);
+    console.error('Error sending confirmation email via SMTP:', error);
+    console.error('Error details:', {
+      code: error.code,
+      command: error.command,
+      response: error.response,
+      responseCode: error.responseCode,
+      host: smtpHost,
+      port: smtpPort,
+      secure: isSSL
+    });
+    results.userError = error.message;
+  }
+  
+  // 关闭连接
+  try {
+    transporter.close();
+  } catch (error) {
+    console.warn('Error closing transporter:', error);
   }
   
   return results;
@@ -219,4 +389,5 @@ module.exports = async (req, res) => {
     res.status(500).json({ error: 'Internal server error' });
   }
 };
+
 

@@ -1828,6 +1828,60 @@
         perfNote.innerHTML = notesHTML;
 
         resultDiv.style.display = 'block';
+
+        // Save query to database (collect decoded data)
+        const decodedData = {
+            seal_category: sealCategory,
+            seal_type: unit + type,
+            diameter_mm: diaMm.toFixed(2),
+            diameter_in: diaIn.toFixed(3),
+            section: section,
+            material: material,
+            material_desc: materials[material] || t('custom'),
+            temper: temper,
+            temper_desc: tempers[temper] || t('custom'),
+            finish: finish,
+            finish_desc: finishDesc,
+            pressure_direction: pressDir,
+            performance: {
+                load: loadVal,
+                pressure: pressVal,
+                springback: sbVal
+            }
+        };
+        saveQueryToDatabase(input, 'parker', decodedData);
+    }
+
+    // Function to save query to database
+    async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        try {
+            // Get current language
+            const currentLang = window.currentLanguage || 'en';
+            
+            // Call API to save query
+            const response = await fetch('/api/save-query.js', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    part_number: partNumber,
+                    decoder_type: decoderType,
+                    language: currentLang,
+                    decoded_data: decodedData
+                })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                console.log('Query saved successfully:', result.query_id);
+            } else {
+                console.warn('Failed to save query:', result.warning || result.error);
+            }
+        } catch (error) {
+            // Silently fail - don't interrupt user experience
+            console.warn('Error saving query to database:', error);
+        }
     }
 
     // Re-decode on language change if result is visible

@@ -1689,6 +1689,62 @@
         setText('res_plating_thick_in', pThickIn);
 
         resultDiv.style.display = 'block';
+
+        // Save query to database (collect decoded data)
+        const decodedData = {
+            seal_type: typeCode,
+            seal_type_desc: typeDesc,
+            pressure_direction: pressDir,
+            diameter_mm: diaMm.toFixed(2),
+            diameter_in: diaIn,
+            diameter_type: diaType,
+            axial_mm: axMm,
+            axial_in: axIn,
+            wall_code: wallCode,
+            material_base_code: baseCode,
+            material_base: baseMat,
+            material_spring_code: springCode,
+            material_spring: springMat,
+            heat_treatment_code: htCode,
+            heat_treatment: htDesc,
+            plating_material: pMat,
+            plating_thickness_code: pThickCode,
+            plating_thickness_val: pThickVal,
+            plating_thickness_in: pThickIn
+        };
+        saveQueryToDatabase(input, 'htms', decodedData);
+    }
+
+    // Function to save query to database
+    async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        try {
+            // Get current language
+            const currentLang = window.currentLanguage || 'en';
+            
+            // Call API to save query
+            const response = await fetch('/api/save-query.js', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    part_number: partNumber,
+                    decoder_type: decoderType,
+                    language: currentLang,
+                    decoded_data: decodedData
+                })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                console.log('Query saved successfully:', result.query_id);
+            } else {
+                console.warn('Failed to save query:', result.warning || result.error);
+            }
+        } catch (error) {
+            // Silently fail - don't interrupt user experience
+            console.warn('Error saving query to database:', error);
+        }
     }
 
     // Re-decode on language change if result is visible
