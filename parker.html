@@ -863,6 +863,21 @@
                 </div>
             </div>
         </div>
+        <div class="grid-row" id="res_max_radial_width_row" style="display: none;">
+            <div class="label" data-i18n="labelMaximumRadialWidth">Maximum Radial Width</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_max_radial_width_in"></span>"
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_max_radial_width_mm"></span> mm
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="section-header" data-i18n="section3Title">3. Material & Temper</div>
         <div class="grid-row">
@@ -1554,10 +1569,22 @@
 
     // E-Rings (EEI/EEE)
     const data_ERing = {
-        "05": { nom: "1/16", freeH: 0.074, tol: 0.003, t: 0.005, 
-                perf: { "718": {l:30, p:1500, s:0.009}, "Wasp": {l:25, p:1500, s:0.008} } },
-        "07": { nom: "3/32", freeH: 0.108, tol: 0.005, t: 0.010, 
-                perf: { "718": {l:40, p:1500, s:0.018}, "Wasp": {l:35, p:1500, s:0.015} } }
+        "05": { nom: "1/16", freeH: 0.074, tol: 0.003, t: 0.005, maxRadialWidth: 0.066,
+                perf: { "718": {l:30, p:1500, s:0.012} } },
+        "06": { nom: "3/32", freeH: 0.102, tol: 0.005, t: 0.010, maxRadialWidth: 0.091,
+                perf: { "718": {l:30, p:1500, s:0.015} } },
+        "07": { nom: "3/32", freeH: 0.108, tol: 0.005, t: 0.009, maxRadialWidth: 0.145,
+                perf: { "718": {l:40, p:1500, s:0.021} } },
+        "08": { nom: "3/32", freeH: 0.108, tol: 0.005, t: 0.010, maxRadialWidth: 0.091,
+                perf: { "718": {l:90, p:5000, s:0.018} } },
+        "10": { nom: "1/8", freeH: 0.140, tol: 0.004, t: 0.012, maxRadialWidth: 0.122,
+                perf: { "718": {l:60, p:3500, s:0.022} } },
+        "11": { nom: "1/8", freeH: 0.132, tol: 0.005, t: 0.015, maxRadialWidth: 0.122,
+                perf: { "718": {l:75, p:5500, s:0.014} } },
+        "13": { nom: "3/16", freeH: 0.218, tol: 0.005, t: 0.015, maxRadialWidth: 0.190,
+                perf: { "718": {l:50, p:2000, s:0.037} } },
+        "15": { nom: "1/4", freeH: 0.295, tol: 0.006, t: 0.020, maxRadialWidth: 0.267,
+                perf: { "718": {l:80, p:2000, s:0.048} } }
     };
 
     // U-Rings (EUI/EUE)
@@ -1671,7 +1698,7 @@
         }
 
         // 2. Data Lookup Logic
-        let secData = { nom: "?", freeH: 0, tol: 0, t: 0 };
+        let secData = { nom: "?", freeH: 0, tol: 0, t: 0, maxRadialWidth: 0 };
         let perfData = { l: "?", p: "?", s: "?" };
         let matInfo = t('standard');
 
@@ -1724,8 +1751,8 @@
                 // Note: Spring C-Ring pressure depends on wall/spring, simple lookup used here
                 if(perfData) perfData.p = "30,000+"; 
             } else {
-                // U-Ring / E-Ring (Usually 718/Waspaloy)
-                perfData = perfMap["718"] || perfMap["Wasp"];
+                // U-Ring / E-Ring (All use Alloy 718)
+                perfData = perfMap["718"];
                 matInfo = "Alloy 718";
             }
         }
@@ -1791,6 +1818,18 @@
         setText('res_free_h_mm', secData.freeH ? `${toMM(secData.freeH)} ± ${toMM(secData.tol||0)}` : "-");
         setText('res_thick_in', secData.t || "-");
         setText('res_thick_mm', secData.t ? toMM(secData.t) : "-");
+        
+        // Maximum Radial Width (only for E-Ring)
+        const maxRadialWidthRow = document.getElementById('res_max_radial_width_row');
+        if (maxRadialWidthRow) {
+            if (sealCategory === "E-Ring" && secData.maxRadialWidth) {
+                maxRadialWidthRow.style.display = 'flex';
+                setText('res_max_radial_width_in', secData.maxRadialWidth.toFixed(3));
+                setText('res_max_radial_width_mm', toMM(secData.maxRadialWidth));
+            } else {
+                maxRadialWidthRow.style.display = 'none';
+            }
+        }
 
         setText('res_mat_code', material);
         setText('res_mat_desc', materials[material] || t('custom'));

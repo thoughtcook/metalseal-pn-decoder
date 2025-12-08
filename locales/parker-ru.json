@@ -21,6 +21,7 @@
   "labelNominalSection": "Номинальное сечение",
   "labelFreeHeight": "Свободная высота",
   "labelMaterialThickness": "Толщина материала",
+  "labelMaximumRadialWidth": "Максимальная радиальная ширина",
   "labelBaseMaterial": "Базовый материал",
   "labelTemper": "Термообработка",
   "labelPlatingMaterial": "Материал покрытия",
