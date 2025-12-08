@@ -1823,7 +1823,7 @@
         const maxRadialWidthRow = document.getElementById('res_max_radial_width_row');
         if (maxRadialWidthRow) {
             if (sealCategory === "E-Ring" && secData.maxRadialWidth) {
-                maxRadialWidthRow.style.display = 'flex';
+                maxRadialWidthRow.style.display = 'grid';
                 setText('res_max_radial_width_in', secData.maxRadialWidth.toFixed(3));
                 setText('res_max_radial_width_mm', toMM(secData.maxRadialWidth));
             } else {
