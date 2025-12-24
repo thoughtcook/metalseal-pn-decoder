@@ -1647,7 +1647,7 @@
         resultDiv.style.display = 'none';
         perfNote.innerHTML = "";
 
-        const regex = /^([EM])([A-Z]{2})-?(\d{6})-?(\d{2})-?(\d{2})-?(\d)-?([A-Z0-9]{2,5})$/;
+        const regex = /^([EM])([A-Z]{2})-?(\d{6})-?(\d{2})-?(\d{2})-?(\d)-?([A-Z0-9]{1,5})$/;
         const match = input.match(regex);
 
         if (!match) {
@@ -1769,20 +1769,64 @@
 
         let finishMatCode = "";
         let plateThCode = "";
-        if (finish.length === 3) {
-             finishMatCode = finish.substring(0, 2);
-             plateThCode = finish.substring(2, 3);
-        } else if (finish.length === 2) {
-             finishMatCode = finish.substring(0, 1);
-             plateThCode = finish.substring(1, 2);
-        } else if (finish === 'X') {
-            finishMatCode = "X";
+        let finishDesc = "";
+        
+        // Handle Super-Finishing codes (SFX, SSX, SGX, etc.)
+        if (finish.length === 3 && finish.endsWith("X") && finish !== "X") {
+            // Super-Finishing codes: SFX (unplated), SSX (Silver), SGX (Gold), etc.
+            finishMatCode = finish;
+            if (finish === "SFX") {
+                finishDesc = "Super-Finishing (" + t('unplated') + ")";
+            } else if (finish === "SSX") {
+                finishDesc = "Super-Finishing (" + t('silver') + ")";
+            } else if (finish === "SGX") {
+                finishDesc = "Super-Finishing (" + t('gold') + ")";
+            } else {
+                // Other Super-Finishing codes
+                const baseCode = finish.substring(0, 2);
+                const baseDesc = platings[baseCode] || baseCode;
+                finishDesc = "Super-Finishing (" + baseDesc + ")";
+            }
+            plateThCode = ""; // Super-Finishing doesn't have thickness code
         }
-        let finishDesc = platings[finishMatCode] || finishMatCode;
-        if (!platings[finishMatCode]) {
+        // Handle single digit (unplated, no finish code)
+        else if (finish.length === 1 && /^\d$/.test(finish)) {
+            finishMatCode = "X";
+            finishDesc = t('unplated');
+            plateThCode = "";
+        }
+        // Handle single 'X' (unplated)
+        else if (finish === 'X') {
+            finishMatCode = "X";
+            finishDesc = t('unplated');
+            plateThCode = "";
+        }
+        // Handle 3-character codes (e.g., CPC, SPB)
+        else if (finish.length === 3) {
+            finishMatCode = finish.substring(0, 2);
+            plateThCode = finish.substring(2, 3);
+            finishDesc = platings[finishMatCode] || finishMatCode;
+        }
+        // Handle 2-character codes (e.g., SP, CP)
+        else if (finish.length === 2) {
+            finishMatCode = finish.substring(0, 1);
+            plateThCode = finish.substring(1, 2);
+            finishDesc = platings[finishMatCode] || finishMatCode;
+        }
+        // Handle other cases
+        else {
+            finishMatCode = finish;
+            finishDesc = finish;
+        }
+        
+        // Fallback for common finish codes
+        if (!finishDesc || finishDesc === finishMatCode) {
             if (finish.startsWith("CP")) finishDesc = t('copper');
-            if (finish.startsWith("SP")) finishDesc = t('silver');
-            if (finish === "X") finishDesc = t('unplated');
+            else if (finish.startsWith("SP")) finishDesc = t('silver');
+            else if (finish.startsWith("GP")) finishDesc = t('gold');
+            else if (finish.startsWith("NP")) finishDesc = "Nickel";
+            else if (finish.startsWith("AP")) finishDesc = "Gold under Silver";
+            else if (finish === "X" || finishMatCode === "X") finishDesc = t('unplated');
         }
         let thRangeIn = "-";
         let thRangeMm = "-";
