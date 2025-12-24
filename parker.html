@@ -1647,7 +1647,7 @@
         resultDiv.style.display = 'none';
         perfNote.innerHTML = "";
 
-        const regex = /^([EM])([A-Z]{2})-?(\d{6})-?(\d{2})-?(\d{2})-?(\d)-?([A-Z0-9]{1,5})$/;
+        const regex = /^([EM])([A-Z]{2})-?(\d{6})-?(\d{2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
         const match = input.match(regex);
 
         if (!match) {
@@ -1663,8 +1663,8 @@
         const diaStr = match[3];
         const section = match[4];
         const material = match[5];
-        const temper = match[6];
-        const finish = match[7];
+        const temper = match[6]; // Temper is required
+        const finish = match[7] || ""; // Finish is optional, default to empty string
 
         // 1. Determine Seal Type and Pressure Config
         let dataSource = null;
@@ -1771,8 +1771,14 @@
         let plateThCode = "";
         let finishDesc = "";
         
+        // Handle empty finish (no plating specified)
+        if (!finish || finish === "") {
+            finishMatCode = "X";
+            finishDesc = t('unplated');
+            plateThCode = "";
+        }
         // Handle Super-Finishing codes (SFX, SSX, SGX, etc.)
-        if (finish.length === 3 && finish.endsWith("X") && finish !== "X") {
+        else if (finish.length === 3 && finish.endsWith("X") && finish !== "X") {
             // Super-Finishing codes: SFX (unplated), SSX (Silver), SGX (Gold), etc.
             finishMatCode = finish;
             if (finish === "SFX") {
