@@ -271,3 +271,6 @@ npm install -g vercel
 现在您可以在Cursor中直接使用Vercel CLI管理部署了！
 
 
+
+
+
