@@ -1181,152 +1181,417 @@
         doc.setFontSize(16);
         doc.setFont(undefined, 'bold');
         doc.setTextColor(51, 51, 51);
-        doc.text('HTMS Metal Seal Decoder', margin + 25, 20);
+        doc.text('Metal Seal Specification', margin + 25, 20);
         
         // Add part number subtitle
         doc.setFontSize(12);
         doc.setFont(undefined, 'normal');
         doc.setTextColor(51, 51, 51);
-        doc.text('Part Number: ' + partNumber, margin + 25, 28);
+        doc.text('P/N: ' + partNumber, margin + 25, 28);
         
         yPosition = 45; // Start content below header
         
-        // Helper function to draw section header
+        // Helper function to draw section header (matching website style)
         const drawSectionHeader = (text) => {
-            if (yPosition > 260) {
+            if (yPosition > 255) {
                 doc.addPage();
                 yPosition = 20;
             }
-            yPosition += 8;
-            doc.setFontSize(12);
+            yPosition += 6;
+            
+            // Draw background (light blue like HTMS website)
+            doc.setFillColor(240, 248, 255);
+            doc.rect(margin, yPosition - 5, contentWidth, 12, 'F');
+            
+            // Draw left border (HTMS blue: #005ca9)
+            doc.setFillColor(0, 92, 169);
+            doc.rect(margin, yPosition - 5, 2, 12, 'F');
+            
+            // Draw border lines
+            doc.setDrawColor(225, 228, 232);
+            doc.setLineWidth(0.3);
+            doc.line(margin, yPosition - 5, margin + contentWidth, yPosition - 5); // top
+            doc.line(margin, yPosition + 7, margin + contentWidth, yPosition + 7); // bottom
+            doc.line(margin + contentWidth, yPosition - 5, margin + contentWidth, yPosition + 7); // right
+            
+            doc.setFontSize(11);
             doc.setFont(undefined, 'bold');
-            doc.setTextColor(51, 51, 51);
-            doc.text(text, margin, yPosition);
-            yPosition += 8;
+            doc.setTextColor(44, 62, 80);
+            doc.text(text, margin + 6, yPosition + 2);
+            yPosition += 12;
         };
         
-        // Helper function to draw a table row (like grid-row)
-        const drawRow = (label, value) => {
+        // Helper function to draw a simple row (label + value)
+        const drawRow = (label, value, options = {}) => {
             if (!value || value === '' || value === 'N/A') return;
             
-            if (yPosition > 270) {
+            if (yPosition > 265) {
                 doc.addPage();
                 yPosition = 20;
             }
             
-            // Draw row background (light gray)
-            doc.setFillColor(248, 249, 250);
-            doc.rect(margin, yPosition - 5, contentWidth, 10, 'F');
+            const rowHeight = options.rowHeight || 10;
             
-            // Draw label (left side, bold)
+            // Draw row with white background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, rowHeight, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + rowHeight - 4, margin + contentWidth, yPosition + rowHeight - 4);
+            
+            // Draw label
             doc.setFontSize(10);
             doc.setFont(undefined, 'bold');
-            doc.setTextColor(51, 51, 51);
-            doc.text(label + ':', margin + 3, yPosition);
+            doc.setTextColor(85, 85, 85);
+            doc.text(label, margin + 5, yPosition + 2);
             
-            // Draw value (right side, normal)
+            // Draw value
             doc.setFont(undefined, 'normal');
-            doc.setTextColor(51, 51, 51);
-            const valueX = margin + contentWidth * 0.4;
-            const maxValueWidth = contentWidth * 0.55;
-            
-            // Handle multi-line values
+            doc.setTextColor(34, 34, 34);
+            const valueX = margin + contentWidth * 0.38;
+            const maxValueWidth = contentWidth * 0.58;
             const lines = doc.splitTextToSize(value, maxValueWidth);
-            doc.text(lines, valueX, yPosition);
+            doc.text(lines, valueX, yPosition + 2);
             
-            yPosition += Math.max(8, lines.length * 5) + 2;
+            yPosition += rowHeight;
         };
         
-        // Helper function to draw unit container (Metric/Imperial)
-        const drawUnitRow = (label, metricValue, metricUnit, imperialValue, imperialUnit) => {
-            if ((!metricValue || metricValue === '') && (!imperialValue || imperialValue === '')) return;
+        // Helper function to draw row with tag (like material codes)
+        const drawTagRow = (label, tagCode, description) => {
+            if ((!tagCode || tagCode === '') && (!description || description === '')) return;
             
-            if (yPosition > 270) {
+            if (yPosition > 265) {
                 doc.addPage();
                 yPosition = 20;
             }
             
             // Draw row background
-            doc.setFillColor(248, 249, 250);
-            doc.rect(margin, yPosition - 5, contentWidth, 12, 'F');
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, 10, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + 6, margin + contentWidth, yPosition + 6);
             
             // Draw label
             doc.setFontSize(10);
             doc.setFont(undefined, 'bold');
-            doc.setTextColor(51, 51, 51);
-            doc.text(label + ':', margin + 3, yPosition);
+            doc.setTextColor(85, 85, 85);
+            doc.text(label, margin + 5, yPosition + 2);
             
-            // Draw units side by side
-            const unitStartX = margin + contentWidth * 0.4;
-            const unitWidth = contentWidth * 0.25;
+            const valueX = margin + contentWidth * 0.38;
             
-            // Metric
-            if (metricValue && metricValue !== '') {
+            // Draw tag box (blue style for HTMS)
+            if (tagCode && tagCode !== '') {
+                doc.setFillColor(227, 242, 253);
+                doc.setDrawColor(144, 202, 249);
+                doc.setLineWidth(0.3);
+                const tagWidth = doc.getTextWidth(tagCode) + 6;
+                doc.roundedRect(valueX, yPosition - 3, tagWidth, 7, 1, 1, 'FD');
+                
                 doc.setFontSize(9);
-                doc.setFont(undefined, 'normal');
-                doc.setTextColor(128, 128, 128);
-                doc.text('Metric', unitStartX, yPosition - 2);
-                doc.setFontSize(10);
                 doc.setFont(undefined, 'bold');
-                doc.setTextColor(51, 51, 51);
-                doc.text(metricValue + metricUnit, unitStartX, yPosition + 3);
-            }
-            
-            // Imperial
-            if (imperialValue && imperialValue !== '') {
-                doc.setFontSize(9);
+                doc.setTextColor(21, 101, 192);
+                doc.text(tagCode, valueX + 3, yPosition + 2);
+                
+                // Draw description after tag
+                if (description && description !== '') {
+                    doc.setFontSize(10);
                 doc.setFont(undefined, 'normal');
-                doc.setTextColor(128, 128, 128);
-                doc.text('Imperial', unitStartX + unitWidth, yPosition - 2);
+                    doc.setTextColor(34, 34, 34);
+                    doc.text(description, valueX + tagWidth + 4, yPosition + 2);
+                }
+            } else if (description && description !== '') {
                 doc.setFontSize(10);
-                doc.setFont(undefined, 'bold');
-                doc.setTextColor(51, 51, 51);
-                doc.text(imperialValue + imperialUnit, unitStartX + unitWidth, yPosition + 3);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(34, 34, 34);
+                doc.text(description, valueX, yPosition + 2);
             }
             
             yPosition += 10;
         };
         
+        // Helper function to draw unit container row (Metric/Imperial side by side)
+        const drawUnitRow = (label, metricValue, metricUnit, imperialValue, imperialUnit, options = {}) => {
+            if ((!metricValue || metricValue === '' || metricValue === '-') && 
+                (!imperialValue || imperialValue === '' || imperialValue === '-')) return;
+            
+            if (yPosition > 260) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            const rowHeight = 16;
+            
+            // Draw row background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, rowHeight, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + rowHeight - 4, margin + contentWidth, yPosition + rowHeight - 4);
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(85, 85, 85);
+            doc.text(label, margin + 5, yPosition + 4);
+            
+            // Draw unit boxes (like website)
+            const boxStartX = margin + contentWidth * 0.38;
+            const boxWidth = 55;
+            const boxHeight = 12;
+            const boxGap = 8;
+            
+            // Metric box (first for HTMS)
+            if (metricValue && metricValue !== '' && metricValue !== '-') {
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(boxStartX, yPosition - 2, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                // Metric label
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                doc.text('METRIC', boxStartX + 3, yPosition + 2);
+                
+                // Metric value
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                const metText = metricValue + metricUnit;
+                doc.text(metText, boxStartX + 3, yPosition + 8);
+            }
+            
+            // Imperial box
+            if (imperialValue && imperialValue !== '' && imperialValue !== '-') {
+                const impBoxX = boxStartX + boxWidth + boxGap;
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(impBoxX, yPosition - 2, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                // Imperial label
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                doc.text('IMPERIAL', impBoxX + 3, yPosition + 2);
+                
+                // Imperial value
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                const impText = imperialValue + imperialUnit;
+                doc.text(impText, impBoxX + 3, yPosition + 8);
+            }
+            
+            yPosition += rowHeight;
+        };
+        
+        // Title: Part Number (centered, large)
+        doc.setFontSize(18);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(51, 51, 51);
+        const titleWidth = doc.getTextWidth(partNumber);
+        doc.text(partNumber, (pageWidth - titleWidth) / 2, yPosition);
+        yPosition += 12;
+        
         // Section 1: Seal Type & Size
         drawSectionHeader('1. Seal Type & Size');
-        drawRow('Seal Type', getText('res_type_desc'));
+        
+        // Seal Type with tag code
+        const typeCode = getText('res_type_code');
+        const typeDesc = getText('res_type_desc');
+        drawTagRow('Seal Type', typeCode, typeDesc);
+        
+        // Pressure Direction
         drawRow('Pressure Direction', getText('res_pressure_dir'));
+        
+        // Seal Diameter
         drawUnitRow('Seal Diameter', getText('res_dia_mm'), ' mm', getText('res_dia_in'), '"');
         
         // Section 2: Section & Wall Thickness
         drawSectionHeader('2. Section & Wall Thickness');
-        drawUnitRow('Axial Section Height (Free Height)', getText('res_ax_mm'), ' mm', getText('res_ax_in'), '"');
+        
+        // Axial Section Height (Free Height)
+        drawUnitRow('Axial Section Height', getText('res_ax_mm'), ' mm', getText('res_ax_in'), '"');
+        
+        // Material Wall Thickness (with possible dual values for JCE)
         const wallCode = getText('res_wall_code');
         const wallContent = document.getElementById('wall_thickness_content')?.innerText.trim() || '';
         if (wallCode || wallContent) {
-            drawRow('Material Wall Thickness', wallCode ? `Code: ${wallCode} ${wallContent}` : wallContent);
+            if (yPosition > 260) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            // Check if it's JCE dual-layer
+            const isJCE = wallContent.includes('Jacket') || wallContent.includes('Aluminum');
+            const rowHeight = isJCE ? 24 : 16;
+            
+            // Draw row background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, rowHeight, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + rowHeight - 4, margin + contentWidth, yPosition + rowHeight - 4);
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(85, 85, 85);
+            doc.text('Material Wall Thickness', margin + 5, yPosition + 4);
+            
+            const valueX = margin + contentWidth * 0.38;
+            
+            // Draw code tag if available
+            if (wallCode && wallCode !== '-') {
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(85, 85, 85);
+                doc.text('Code:', valueX, yPosition + 2);
+                
+                doc.setFillColor(227, 242, 253);
+                doc.setDrawColor(144, 202, 249);
+                const codeWidth = doc.getTextWidth(wallCode) + 6;
+                doc.roundedRect(valueX + 20, yPosition - 2, codeWidth, 7, 1, 1, 'FD');
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(21, 101, 192);
+                doc.text(wallCode, valueX + 23, yPosition + 2);
+            }
+            
+            // Parse wall content for values
+            if (wallContent) {
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(51, 51, 51);
+                
+                // Extract metric and imperial values from wall content
+                const lines = doc.splitTextToSize(wallContent.replace(/\n/g, ' | '), contentWidth * 0.55);
+                doc.text(lines, valueX, yPosition + (wallCode ? 10 : 4));
+            }
+            
+            yPosition += rowHeight;
         }
         
         // Section 3: Materials
         drawSectionHeader('3. Materials');
-        const matBaseCode = getText('res_mat_base_code');
-        const matBase = getText('res_mat_base');
-        drawRow('Base Material/Jacket', matBaseCode ? `${matBaseCode} ${matBase}` : matBase);
-        const matSpringCode = getText('res_mat_spring_code');
-        const matSpring = getText('res_mat_spring');
-        drawRow('Spring Material', matSpringCode ? `${matSpringCode} ${matSpring}` : matSpring);
+        drawTagRow('Base Material/Jacket', getText('res_mat_base_code'), getText('res_mat_base'));
+        drawTagRow('Spring Material', getText('res_mat_spring_code'), getText('res_mat_spring'));
         
         // Section 4: Treatment & Plating
         drawSectionHeader('4. Treatment & Plating');
-        drawRow('Heat Treatment', getText('res_ht'));
+        
+        // Heat Treatment
+        const htValue = getText('res_ht');
+        if (htValue) {
+            drawRow('Heat Treatment', htValue);
+        }
+        
+        // Plating Type
         drawRow('Plating Type', getText('res_plating_mat'));
+        
+        // Plating Thickness with Code
         const plateThCode = getText('res_plating_thick_code');
         const plateThVal = getText('res_plating_thick_val');
         const plateThIn = getText('res_plating_thick_in');
-        if (plateThCode || plateThVal || plateThIn) {
-            let thicknessValue = '';
-            if (plateThCode) thicknessValue += `Code: ${plateThCode} `;
-            if (plateThVal) thicknessValue += `Metric: ${plateThVal} µm `;
-            if (plateThIn) thicknessValue += `Imperial: ${plateThIn}"`;
-            drawRow('Plating Thickness', thicknessValue.trim());
+        if ((plateThCode && plateThCode !== '-') || plateThVal || plateThIn) {
+            if (yPosition > 260) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            const rowHeight = 20;
+            
+            // Draw row background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, rowHeight, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + rowHeight - 4, margin + contentWidth, yPosition + rowHeight - 4);
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(85, 85, 85);
+            doc.text('Plating Thickness', margin + 5, yPosition + 4);
+            
+            const valueX = margin + contentWidth * 0.38;
+            
+            // Draw Code label and value
+            if (plateThCode && plateThCode !== '-') {
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(85, 85, 85);
+                doc.text('Code:', valueX, yPosition + 2);
+                
+                doc.setFillColor(227, 242, 253);
+                doc.setDrawColor(144, 202, 249);
+                const codeWidth = doc.getTextWidth(plateThCode) + 6;
+                doc.roundedRect(valueX + 20, yPosition - 2, codeWidth, 7, 1, 1, 'FD');
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(21, 101, 192);
+                doc.text(plateThCode, valueX + 23, yPosition + 2);
+            }
+            
+            // Draw unit boxes for thickness
+            const boxStartX = valueX;
+            const boxWidth = 55;
+            const boxHeight = 10;
+            const boxGap = 8;
+            const boxY = yPosition + 5;
+            
+            // Metric box
+            if (plateThVal && plateThVal !== '-') {
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(boxStartX, boxY, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                doc.text('MICRONS', boxStartX + 3, boxY + 3);
+                
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                doc.text(plateThVal + ' µm', boxStartX + 3, boxY + 8);
+            }
+            
+            // Imperial box
+            if (plateThIn && plateThIn !== '-') {
+                const impBoxX = boxStartX + boxWidth + boxGap;
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(impBoxX, boxY, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                doc.text('INCH', impBoxX + 3, boxY + 3);
+                
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                doc.text(plateThIn + '"', impBoxX + 3, boxY + 8);
+            }
+            
+            yPosition += rowHeight;
         }
         
         // Add footer
+        yPosition = Math.max(yPosition + 10, 270);
         doc.setFontSize(8);
         doc.setFont(undefined, 'normal');
         doc.setTextColor(128, 128, 128);
