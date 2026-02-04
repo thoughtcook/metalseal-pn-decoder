@@ -1875,7 +1875,8 @@
         resultDiv.style.display = 'none';
         perfNote.innerHTML = "";
 
-        const regex = /^([EM])([A-Z]{2})-?(\d{6})-?(\d{2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
+        // More flexible regex: allows 6-7 digits for diameter, 1-2 digits for section
+        const regex = /^([EM])([A-Z]{2})-?(\d{6,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
         const match = input.match(regex);
 
         if (!match) {
@@ -1888,11 +1889,21 @@
 
         const unit = match[1]; 
         const type = match[2]; // Two letters, e.g. "OI"
-        const diaStr = match[3];
-        const section = match[4];
+        let diaStr = match[3];
+        let section = match[4];
         const material = match[5];
         const temper = match[6]; // Temper is required
         const finish = match[7] || ""; // Finish is optional, default to empty string
+        
+        // Normalize diameter: if 7 digits, take last 6 (remove leading zero if present)
+        if (diaStr.length === 7) {
+            diaStr = diaStr.substring(1); // Remove first digit (usually leading zero)
+        }
+        
+        // Normalize section: pad to 2 digits if single digit
+        if (section.length === 1) {
+            section = '0' + section;
+        }
 
         // 1. Determine Seal Type and Pressure Config
         let dataSource = null;
