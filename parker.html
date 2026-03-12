@@ -1844,6 +1844,22 @@
         "11": { nom: "5/32", freeH: 0.156, perf: { "SS": {l:1200, s:0.007}, "X750": {l:1300, s:0.008}, "718": {l:1400, s:0.009} } }
     };
 
+    // C-Ring Axial (ECA/MCA)
+    const data_CRingAxial = {
+        "05": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.006, 
+                perf: { "ALL": {l:null, p:56500, s:null} } },
+        "07": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.010, 
+                perf: { "ALL": {l:null, p:23200, s:null} } },
+        "09": { nom: "1/8", freeH: 0.125, tol: 0.003, t: 0.015, 
+                perf: { "ALL": {l:null, p:37700, s:null} } },
+        "11": { nom: "5/32", freeH: 0.156, tol: 0.003, t: 0.016, 
+                perf: { "ALL": {l:null, p:30500, s:null} } },
+        "13": { nom: "3/16", freeH: 0.188, tol: 0.004, t: 0.020, 
+                perf: { "ALL": {l:null, p:31900, s:null} } },
+        "15": { nom: "1/4", freeH: 0.250, tol: 0.004, t: 0.025, 
+                perf: { "ALL": {l:null, p:29000, s:null} } }
+    };
+
     // --- Helper Functions ---
     function toMM(inches) { return (inches * 25.4).toFixed(3); }
     function toMicron(inches) { return (inches * 25400).toFixed(1); }
@@ -1935,6 +1951,9 @@
         } else if (type === "UI" || type === "UE") {
             sealCategory = "U-Ring";
             dataSource = data_URing;
+        } else if (type === "CA") {
+            sealCategory = "C-Ring Axial";
+            dataSource = data_CRingAxial;
         } else if (["OI","ON","OP","OE","OM","OR"].includes(type)) {
             sealCategory = "O-Ring";
             dataSource = data_ORing;
@@ -1969,6 +1988,9 @@
                     perfData = perfMap["718"] || perfMap["X750"];
                     matInfo = "Alloy 718 (Default)";
                 }
+            } else if (sealCategory === "C-Ring Axial") {
+                perfData = perfMap["ALL"];
+                matInfo = "All Materials";
             } else if (sealCategory === "O-Ring") {
                 // SS vs Ni
                 let pDataRaw;
