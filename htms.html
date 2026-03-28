@@ -896,15 +896,21 @@
         </div>
         
         <!-- Action Buttons -->
-        <div class="action-buttons">
-            <button class="btn-action btn-export-pdf" onclick="exportToPDF()">
-                <span>📄</span>
-                <span data-i18n="btnExportPDF">Export PDF</span>
+        <div class="action-buttons" style="flex-direction: column; align-items: center; gap: 15px;">
+            <button id="btnConvertSonkit" class="btn-action" onclick="handleSonkitConvert()" style="width: 100%; max-width: 400px; background: #e0f2f1; color: #00695c; border: 2px solid #b2dfdb; justify-content: center;">
+                <span id="sonkitBtnIcon">🔄</span>
+                <span id="sonkitBtnText" data-i18n="btnConvertSonkit">Convert to Sonkit PN</span>
             </button>
-            <button class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
-                <span>✉️</span>
-                <span data-i18n="btnSendInquiry">Send Inquiry</span>
-            </button>
+            <div style="display: flex; gap: 15px; width: 100%; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-action btn-export-pdf" onclick="exportToPDF()">
+                    <span>📄</span>
+                    <span data-i18n="btnExportPDF">Export PDF</span>
+                </button>
+                <button class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
+                    <span>✉️</span>
+                    <span data-i18n="btnSendInquiry">Send Inquiry</span>
+                </button>
+            </div>
         </div>
         </div>
     </div>
@@ -1815,6 +1821,16 @@
         errorDiv.style.display = 'none';
         resultDiv.style.display = 'none';
 
+        // Reset Sonkit convert button
+        const sonkitBtnText = document.getElementById('sonkitBtnText');
+        const sonkitBtnIcon = document.getElementById('sonkitBtnIcon');
+        if (sonkitBtnText) {
+            sonkitBtnText.setAttribute("data-i18n", "btnConvertSonkit");
+            sonkitBtnText.innerText = typeof I18n !== 'undefined' && I18n.t ? I18n.t("btnConvertSonkit") : "Convert to Sonkit PN";
+            sonkitBtnIcon.innerText = "🔄";
+            if (window.currentSonkitPN !== undefined) window.currentSonkitPN = "";
+        }
+
         const parts = input.split('-');
         if (parts.length < 6) {
             const errorTitle = t('errorTitle');
@@ -2020,6 +2036,154 @@
             decodeHTMS();
         }
     });
+
+    // --- Sonkit PN Conversion ---
+    window.currentSonkitPN = "";
+
+    function handleSonkitConvert() {
+        const btn = document.getElementById("btnConvertSonkit");
+        const icon = document.getElementById("sonkitBtnIcon");
+        const text = document.getElementById("sonkitBtnText");
+
+        if (window.currentSonkitPN && text.innerText === window.currentSonkitPN) {
+            navigator.clipboard.writeText(window.currentSonkitPN).then(() => {
+                icon.innerText = "✅";
+                const oldBg = btn.style.background;
+                btn.style.background = "#c8e6c9";
+                setTimeout(() => {
+                    icon.innerText = "📋";
+                    btn.style.background = oldBg;
+                }, 1000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+            return;
+        }
+
+        const partNumberInput = document.getElementById('htmsInput').value.trim();
+        if (!partNumberInput) {
+            alert(typeof I18n !== 'undefined' && I18n.t ? I18n.t("errorMessage") : "Please enter and decode a HTMS Part Number first.");
+            return;
+        }
+
+        const sonkitPN = generateSonkitPN();
+        if (!sonkitPN) {
+            return;
+        }
+
+        window.currentSonkitPN = sonkitPN;
+        icon.innerText = "📋";
+        text.innerText = sonkitPN;
+        text.removeAttribute("data-i18n");
+        
+        btn.style.transform = "scale(1.02)";
+        setTimeout(() => {
+            btn.style.transform = "scale(1)";
+        }, 200);
+    }
+
+    function generateSonkitPN() {
+        const input = document.getElementById('htmsInput').value.trim().toUpperCase();
+        const parts = input.split('-');
+        if (parts.length < 6) return "";
+
+        const typeCode = parts[0];
+        
+        // 1. TYPE
+        let sonkitType = typeCode;
+        if (typeCode === "OVI" || typeCode === "OVE") sonkitType = typeCode.substring(0,2);
+
+        // 2. SIZE
+        let diaType = "OD";
+        if (typeCode === "CA" || typeCode === "CSA" || typeCode.startsWith("CO")) {
+            diaType = "";
+        } else if (typeCode.includes("I")) {
+            diaType = "OD";
+        } else if (typeCode.includes("E")) {
+            diaType = "ID";
+        }
+        
+        const diaRaw = parts[1];
+        const diaMm = (parseFloat(diaRaw) / 100).toFixed(2);
+        
+        const sectionRaw = parts[2];
+        const sectionMatch = sectionRaw.match(/^([0-9.]+)([A-Z]?)$/);
+        let axMm = "?", wallMm = "";
+        
+        if (sectionMatch) {
+            axMm = sectionMatch[1];
+            const wallCode = sectionMatch[2] || "M";
+            
+            if (typeCode === "JCE") {
+                if (jceThicknessMap[axMm]) wallMm = jceThicknessMap[axMm].jacket;
+            } else {
+                if (wallThicknessMap[axMm] && wallThicknessMap[axMm][wallCode]) {
+                    wallMm = wallThicknessMap[axMm][wallCode];
+                }
+            }
+        }
+        
+        let sizeStr = `${diaType}${diaMm}*${axMm}`;
+        if (wallMm) sizeStr += `*${wallMm}`;
+        sizeStr += "mm";
+
+        // 3. MATERIAL
+        const matRaw = parts[3];
+        const matParts = matRaw.split('/');
+        const baseCode = matParts[0];
+        const springCode = matParts.length > 1 ? matParts[1] : "0";
+        
+        const sonkitMatMap = {
+            "1": "AlloyX750", "2": "Alloy718", "3": "SS321", "4": "Alloy600",
+            "5": "SS304", "6": "SS304", "7": "SS316", "9": "SS302",
+            "A": "Elgiloy", "B": "Haynes214", "C": "Al1050", "D": "Alloy625",
+            "E": "Nimonic90", "F": "HastelloyC276", "G": "Haynes188", "H": "Al6060", "K": "AlloyA286"
+        };
+        
+        let baseMat = sonkitMatMap[baseCode] || baseCode;
+        let springMat = sonkitMatMap[springCode] || springCode;
+        
+        let sonkitMat = baseMat;
+        if (springCode !== "0" && springMat !== "0") {
+            sonkitMat += `*${springMat}`;
+        }
+
+        // 4. HT
+        const htCode = parts[4];
+        const htMap = { "1": "WH", "2": "AH", "3": "AN", "6": "SAAH" };
+        const sonkitHT = htMap[htCode] || "AH";
+
+        // 5. COATING
+        const plateRaw = parts[5];
+        const plateMatch = plateRaw.match(/^([A-Z]+)(\d+)$/);
+        let sonkitCoating = "00";
+        
+        if (plateMatch) {
+            const pMatCode = plateMatch[1];
+            const pThickCode = plateMatch[2];
+            
+            const platingElemMap = {
+                "S": "Ag", "G": "Au", "C": "Cu", "N": "Ni", "SN": "Sn", "T": "PTFE"
+            };
+            const elem = platingElemMap[pMatCode] || pMatCode;
+            
+            if (elem === "PTFE") {
+                sonkitCoating = "PTFE";
+            } else {
+                let thStr = "10/30";
+                if (pThickCode === "30") thStr = "10/30";
+                else if (pThickCode === "50") thStr = "30/50";
+                else if (pThickCode === "70") thStr = "50/70";
+                else thStr = pThickCode;
+                
+                sonkitCoating = `${elem}${thStr}`;
+            }
+        } else if (plateRaw !== "X") {
+            sonkitCoating = plateRaw;
+        }
+
+        return `${sonkitType}-${sizeStr}-${sonkitMat}-${sonkitHT}-${sonkitCoating}`;
+    }
 </script>
 
 <script src="i18n.js"></script>

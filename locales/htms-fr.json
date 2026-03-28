@@ -44,6 +44,7 @@
   "standard": "Standard",
   "codeNotFound": "Code '%s' non trouvé dans la table standard de section %smm.",
   "wallCodeNotFound": "Code '%s' non trouvé dans la table standard de section %smm.",
+  "btnConvertSonkit": "Convertir en Sonkit PN",
   "btnExportPDF": "Exporter PDF",
   "btnSendInquiry": "Envoyer une demande",
   "inquiryModalTitle": "Envoyer une demande",

@@ -44,6 +44,7 @@
   "standard": "标准",
   "codeNotFound": "代码 '%s' 未在 %smm 截面标准表中找到。",
   "wallCodeNotFound": "代码 '%s' 未在 %smm 截面标准表中找到。",
+  "btnConvertSonkit": "转换为 Sonkit 料号",
   "btnExportPDF": "导出PDF",
   "btnSendInquiry": "发送询价",
   "inquiryModalTitle": "发送询价",

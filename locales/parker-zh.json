@@ -52,6 +52,7 @@
   "ventedHighPressure": "排气型 (高压)",
   "nonVentedBlind": "非排气型 (盲孔/平面)",
   "standard": "标准",
+  "btnConvertSonkit": "转换为 Sonkit 料号",
   "btnExportPDF": "导出PDF",
   "btnSendInquiry": "发送询价",
   "inquiryModalTitle": "发送询价",

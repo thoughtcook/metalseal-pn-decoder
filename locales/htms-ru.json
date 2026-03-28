@@ -44,6 +44,7 @@
   "standard": "Стандартный",
   "codeNotFound": "Код '%s' не найден в стандартной таблице сечения %smm.",
   "wallCodeNotFound": "Код '%s' не найден в стандартной таблице сечения %smm.",
+  "btnConvertSonkit": "Преобразовать в Sonkit PN",
   "btnExportPDF": "Экспорт PDF",
   "btnSendInquiry": "Отправить запрос",
   "inquiryModalTitle": "Отправить запрос",

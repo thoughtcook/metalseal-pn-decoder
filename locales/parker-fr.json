@@ -52,6 +52,7 @@
   "ventedHighPressure": "Ventilé (haute pression)",
   "nonVentedBlind": "Non ventilé (aveugle/plat)",
   "standard": "Standard",
+  "btnConvertSonkit": "Convertir en Sonkit PN",
   "btnExportPDF": "Exporter PDF",
   "btnSendInquiry": "Envoyer une demande",
   "inquiryModalTitle": "Envoyer une demande",

@@ -969,15 +969,21 @@
         <p style="font-size: 0.8em; color: #888; margin-top: 10px;" data-i18n="performanceNote">* Note: Performance data based on Parker Design Manual standard values. Please consult Parker engineers for actual applications.</p>
         
         <!-- Action Buttons -->
-        <div class="action-buttons">
-            <button class="btn-action btn-export-pdf" onclick="exportToPDF()">
-                <span>📄</span>
-                <span data-i18n="btnExportPDF">Export PDF</span>
+        <div class="action-buttons" style="flex-direction: column; align-items: center; gap: 15px;">
+            <button id="btnConvertSonkit" class="btn-action" onclick="handleSonkitConvert()" style="width: 100%; max-width: 400px; background: #e0f2f1; color: #00695c; border: 2px solid #b2dfdb; justify-content: center;">
+                <span id="sonkitBtnIcon">🔄</span>
+                <span id="sonkitBtnText" data-i18n="btnConvertSonkit">Convert to Sonkit PN</span>
             </button>
-            <button class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
-                <span>✉️</span>
-                <span data-i18n="btnSendInquiry">Send Inquiry</span>
-            </button>
+            <div style="display: flex; gap: 15px; width: 100%; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-action btn-export-pdf" onclick="exportToPDF()">
+                    <span>📄</span>
+                    <span data-i18n="btnExportPDF">Export PDF</span>
+                </button>
+                <button class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
+                    <span>✉️</span>
+                    <span data-i18n="btnSendInquiry">Send Inquiry</span>
+                </button>
+            </div>
         </div>
     </div>
         </div>
@@ -1903,6 +1909,16 @@
         resultDiv.style.display = 'none';
         perfNote.innerHTML = "";
 
+        // Reset Sonkit convert button
+        const sonkitBtnText = document.getElementById('sonkitBtnText');
+        const sonkitBtnIcon = document.getElementById('sonkitBtnIcon');
+        if (sonkitBtnText) {
+            sonkitBtnText.setAttribute("data-i18n", "btnConvertSonkit");
+            sonkitBtnText.innerText = typeof I18n !== 'undefined' && I18n.t ? I18n.t("btnConvertSonkit") : "Convert to Sonkit PN";
+            sonkitBtnIcon.innerText = "🔄";
+            if (window.currentSonkitPN !== undefined) window.currentSonkitPN = "";
+        }
+
         // More flexible regex: allows 6-7 digits for diameter, 1-2 digits for section
         const regex = /^([EM])([A-Z]{2})-?(\d{6,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
         const match = input.match(regex);
@@ -2254,6 +2270,161 @@
             decodeParker();
         }
     });
+
+    // --- Sonkit PN Conversion ---
+    window.currentSonkitPN = "";
+
+    function handleSonkitConvert() {
+        const btn = document.getElementById("btnConvertSonkit");
+        const icon = document.getElementById("sonkitBtnIcon");
+        const text = document.getElementById("sonkitBtnText");
+
+        if (window.currentSonkitPN && text.innerText === window.currentSonkitPN) {
+            navigator.clipboard.writeText(window.currentSonkitPN).then(() => {
+                icon.innerText = "✅";
+                const oldBg = btn.style.background;
+                btn.style.background = "#c8e6c9";
+                setTimeout(() => {
+                    icon.innerText = "📋";
+                    btn.style.background = oldBg;
+                }, 1000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+            return;
+        }
+
+        const partNumberInput = document.getElementById('partNumberInput').value.trim();
+        if (!partNumberInput) {
+            alert(typeof I18n !== 'undefined' && I18n.t ? I18n.t("errorMessage") : "Please enter and decode a Parker Part Number first.");
+            return;
+        }
+
+        const sonkitPN = generateSonkitPN();
+        if (!sonkitPN) {
+            return;
+        }
+
+        window.currentSonkitPN = sonkitPN;
+        icon.innerText = "📋";
+        text.innerText = sonkitPN;
+        text.removeAttribute("data-i18n");
+        
+        btn.style.transform = "scale(1.02)";
+        setTimeout(() => {
+            btn.style.transform = "scale(1)";
+        }, 200);
+    }
+
+    function generateSonkitPN() {
+        const input = document.getElementById('partNumberInput').value.trim().toUpperCase();
+        const regex = /^([EM])([A-Z]{2})-?(\d{6,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
+        const match = input.match(regex);
+        if (!match) return "";
+
+        const unit = match[1];
+        const type = match[2]; 
+        let diaStr = match[3];
+        let section = match[4];
+        const material = match[5];
+        const temper = match[6];
+        const finish = match[7] || "";
+
+        if (diaStr.length === 7) diaStr = diaStr.substring(1);
+        if (section.length === 1) section = '0' + section;
+
+        // 1. TYPE
+        let sonkitType = type;
+
+        // 2. SIZE
+        let diaMm;
+        if (unit === 'E') {
+            diaMm = (parseFloat(diaStr) / 1000) * 25.4;
+        } else {
+            diaMm = parseFloat(diaStr) / 100;
+        }
+        const diaType = type.includes("E") ? "ID" : "OD";
+        
+        let secData = { freeH: 0, t: 0 };
+        let dataSource = null;
+        if (type === "CI" || type === "CE") dataSource = data_CRing;
+        else if (type === "SI" || type === "SE") dataSource = data_SpringC;
+        else if (type === "EI" || type === "EE") dataSource = data_ERing;
+        else if (type === "UI" || type === "UE") dataSource = data_URing;
+        else if (["OI","ON","OP","OE","OM","OR"].includes(type)) dataSource = data_ORing;
+        else if (type === "CA") dataSource = data_CRingAxial;
+
+        if (dataSource && dataSource[section]) {
+            secData = dataSource[section];
+        }
+        const crossSection = secData.freeH ? toMM(secData.freeH) : "?";
+        const wallThick = secData.t ? toMM(secData.t) : "";
+        let sizeStr = `${diaType}${diaMm.toFixed(2)}*${crossSection}`;
+        if (wallThick) sizeStr += `*${wallThick}`;
+        sizeStr += "mm";
+
+        // 3. MATERIAL
+        const matMap = {
+            "01": "SS304", "02": "SS316", "03": "SS321", "04": "SS347",
+            "05": "Monel400", "06": "Alloy600", "07": "AlloyX750", "14": "Alloy718",
+            "23": "Waspaloy"
+        };
+        let sonkitMat = matMap[material];
+        if (!sonkitMat) {
+            sonkitMat = materials[material] ? materials[material].replace(/\s+/g, '') : "Unknown";
+        }
+
+        // 4. HT
+        const htMap = { "1": "WH", "2": "AH", "4": "AN", "6": "SAAH", "8": "NACE" };
+        const sonkitHT = htMap[temper] || "AH";
+
+        // 5. COATING
+        let finishMatCode = "";
+        let plateThCode = "";
+        if (!finish || finish === "" || finish === "X" || (finish.length === 1 && /^\d$/.test(finish))) {
+            finishMatCode = "X";
+        } else if (finish.length === 3 && finish.endsWith("X") && finish !== "X") {
+            finishMatCode = finish;
+        } else if (finish.length === 3) {
+            finishMatCode = finish.substring(0, 2);
+            plateThCode = finish.substring(2, 3);
+        } else if (finish.length === 2) {
+            finishMatCode = finish.substring(0, 1);
+            plateThCode = finish.substring(1, 2);
+        } else {
+            finishMatCode = finish;
+        }
+
+        const platingElemMap = {
+            "S": "Ag", "SP": "Ag", 
+            "C": "Cu", "CP": "Cu", 
+            "G": "Au", "GP": "Au", 
+            "N": "Ni", "NP": "Ni", 
+            "T": "PTFE", "L": "Pb", "I": "In", "A": "Au/Ag", "AP": "Au/Ag"
+        };
+        
+        let sonkitCoating = "00";
+        if (finishMatCode !== "X") {
+            const elem = platingElemMap[finishMatCode] || finishMatCode;
+            if (elem === "PTFE") {
+                sonkitCoating = "PTFE";
+            } else if (finishMatCode.endsWith("X")) {
+                sonkitCoating = "SF";
+            } else {
+                let thStr = "10/20";
+                if (platingThickness[plateThCode] && typeof platingThickness[plateThCode] === 'object') {
+                    const min = Math.round(platingThickness[plateThCode].min * 25400);
+                    const max = Math.round(platingThickness[plateThCode].max * 25400);
+                    thStr = `${min}/${max}`;
+                } else if (plateThCode === "P") {
+                    thStr = "Spec";
+                }
+                sonkitCoating = `${elem}${thStr}`;
+            }
+        }
+
+        return `${sonkitType}-${sizeStr}-${sonkitMat}-${sonkitHT}-${sonkitCoating}`;
+    }
 </script>
 
 <script src="i18n.js"></script>
