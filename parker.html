@@ -2357,9 +2357,12 @@
         if (dataSource && dataSource[section]) {
             secData = dataSource[section];
         }
-        const crossSection = secData.freeH ? parseFloat(toMM(secData.freeH)).toFixed(2) : "?";
-        const wallThick = secData.t ? parseFloat(toMM(secData.t)).toFixed(2) : "";
-        let sizeStr = `${diaType}${diaMm.toFixed(2)}*${crossSection}`;
+        
+        const format2Dec = (val) => (Math.round(parseFloat(val) * 100) / 100).toFixed(2);
+        
+        const crossSection = secData.freeH ? format2Dec(toMM(secData.freeH)) : "?";
+        const wallThick = secData.t ? format2Dec(toMM(secData.t)) : "";
+        let sizeStr = `${diaType}${format2Dec(diaMm)}*${crossSection}`;
         if (wallThick) sizeStr += `*${wallThick}`;
         sizeStr += "mm";
 

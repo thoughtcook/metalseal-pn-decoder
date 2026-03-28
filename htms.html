@@ -2103,8 +2103,10 @@
             diaType = "ID";
         }
         
+        const format2Dec = (val) => (Math.round(parseFloat(val) * 100) / 100).toFixed(2);
+        
         const diaRaw = parts[1];
-        const diaMm = (parseFloat(diaRaw) / 100).toFixed(2);
+        const diaMm = format2Dec(parseFloat(diaRaw) / 100);
         
         const sectionRaw = parts[2];
         const sectionMatch = sectionRaw.match(/^([0-9.]+)([A-Z]?)$/);
@@ -2123,8 +2125,8 @@
             }
         }
         
-        let sizeStr = `${diaType}${diaMm}*${axMm}`;
-        if (wallMm) sizeStr += `*${wallMm}`;
+        let sizeStr = `${diaType}${diaMm}*${axMm !== "?" ? format2Dec(axMm) : "?"}`;
+        if (wallMm) sizeStr += `*${format2Dec(wallMm)}`;
         sizeStr += "mm";
 
         // 3. MATERIAL
