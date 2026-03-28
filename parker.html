@@ -2357,8 +2357,8 @@
         if (dataSource && dataSource[section]) {
             secData = dataSource[section];
         }
-        const crossSection = secData.freeH ? toMM(secData.freeH) : "?";
-        const wallThick = secData.t ? toMM(secData.t) : "";
+        const crossSection = secData.freeH ? parseFloat(toMM(secData.freeH)).toFixed(2) : "?";
+        const wallThick = secData.t ? parseFloat(toMM(secData.t)).toFixed(2) : "";
         let sizeStr = `${diaType}${diaMm.toFixed(2)}*${crossSection}`;
         if (wallThick) sizeStr += `*${wallThick}`;
         sizeStr += "mm";
