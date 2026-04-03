@@ -2091,7 +2091,6 @@
         
         // 1. TYPE
         let sonkitType = typeCode;
-        if (typeCode === "OVI" || typeCode === "OVE") sonkitType = typeCode.substring(0,2);
 
         // 2. SIZE
         let diaType = "OD";
@@ -2136,7 +2135,7 @@
         const springCode = matParts.length > 1 ? matParts[1] : "0";
         
         const sonkitMatMap = {
-            "1": "AlloyX750", "2": "Alloy718", "3": "SS321", "4": "Alloy600",
+            "1": "Alloy750", "2": "Alloy718", "3": "SS321", "4": "Alloy600",
             "5": "SS304", "6": "SS304", "7": "SS316", "9": "SS302",
             "A": "Elgiloy", "B": "Haynes214", "C": "Al1050", "D": "Alloy625",
             "E": "Nimonic90", "F": "HastelloyC276", "G": "Haynes188", "H": "Al6060", "K": "AlloyA286"
