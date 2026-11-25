@@ -1766,7 +1766,15 @@
         "15": { nom: "1/4", freeH: 0.250, tol: 0.004, t: 0.025,
                 perf: { "X750": {l:350, p:26000, s:0.011}, "718": {l:400, p:30000, s:0.013}, "Wasp": {l:350, p:23000, s:0.011} } },
         "16": { nom: "1/4", freeH: 0.250, tol: 0.004, t: 0.038,
-                perf: { "X750": {l:850, p:46000, s:0.008}, "718": {l:1000, p:52500, s:0.009}, "Wasp": {l:850, p:40500, s:0.008} } }
+                perf: { "X750": {l:850, p:46000, s:0.008}, "718": {l:1000, p:52500, s:0.009}, "Wasp": {l:850, p:40500, s:0.008} } },
+        "17": { nom: "3/8", freeH: 0.375, tol: 0.004, t: 0.038,
+                perf: { "X750": {l:500, p:27500, s:0.017}, "718": {l:600, p:30500, s:0.020}, "Wasp": {l:500, p:24500, s:0.017} } },
+        "18": { nom: "3/8", freeH: 0.375, tol: 0.004, t: 0.050,
+                perf: { "X750": {l:1300, p:39000, s:0.013}, "718": {l:1500, p:43500, s:0.015}, "Wasp": {l:1300, p:35000, s:0.013} } },
+        "19": { nom: "1/2", freeH: 0.500, tol: 0.005, t: 0.050,
+                perf: { "X750": {l:700, p:26000, s:0.022}, "718": {l:800, p:30500, s:0.025}, "Wasp": {l:700, p:23000, s:0.022} } },
+        "20": { nom: "1/2", freeH: 0.500, tol: 0.005, t: 0.065,
+                perf: { "X750": {l:1500, p:37500, s:0.017}, "718": {l:1700, p:42000, s:0.020}, "Wasp": {l:1500, p:33500, s:0.017} } }
     };
 
     // O-Rings: pV = Vented Pressure, pNV = Non-Vented Pressure
@@ -1844,10 +1852,14 @@
 
     // Spring Energized C-Rings (ESI/ESE)
     const data_SpringC = {
-        "05": { nom: "1/16", freeH: 0.062, perf: { "SS": {l:450, s:0.003}, "X750": {l:500, s:0.003}, "718": {l:550, s:0.003} } },
-        "07": { nom: "3/32", freeH: 0.094, perf: { "SS": {l:800, s:0.004}, "X750": {l:850, s:0.005}, "718": {l:900, s:0.006} } },
-        "09": { nom: "1/8", freeH: 0.125, perf: { "SS": {l:900, s:0.005}, "X750": {l:950, s:0.006}, "718": {l:1000, s:0.007} } },
-        "11": { nom: "5/32", freeH: 0.156, perf: { "SS": {l:1200, s:0.007}, "X750": {l:1300, s:0.008}, "718": {l:1400, s:0.009} } }
+        "05": { nom: "1/16", freeH: 0.062, tol: 0.002, perf: { "SS": {l:450, s:0.003}, "X750": {l:500, s:0.003}, "718": {l:550, s:0.003} } },
+        "07": { nom: "3/32", freeH: 0.094, tol: 0.002, perf: { "SS": {l:800, s:0.004}, "X750": {l:850, s:0.005}, "718": {l:900, s:0.006} } },
+        "09": { nom: "1/8", freeH: 0.125, tol: 0.003, perf: { "SS": {l:900, s:0.005}, "X750": {l:950, s:0.006}, "718": {l:1000, s:0.007} } },
+        "11": { nom: "5/32", freeH: 0.156, tol: 0.003, perf: { "SS": {l:1200, s:0.007}, "X750": {l:1300, s:0.008}, "718": {l:1400, s:0.009} } },
+        "13": { nom: "3/16", freeH: 0.188, tol: 0.004, perf: { "SS": {l:1400, s:0.008}, "X750": {l:1500, s:0.009}, "718": {l:1600, s:0.010} } },
+        "15": { nom: "1/4", freeH: 0.250, tol: 0.004, perf: { "SS": {l:1900, s:0.010}, "X750": {l:2000, s:0.011}, "718": {l:2100, s:0.012} } },
+        "17": { nom: "3/8", freeH: 0.375, tol: 0.004, perf: { "SS": {l:2400, s:0.015}, "X750": {l:2500, s:0.017}, "718": {l:2600, s:0.018} } },
+        "19": { nom: "1/2", freeH: 0.500, tol: 0.005, perf: { "SS": {l:2800, s:0.020}, "X750": {l:2900, s:0.022}, "718": {l:3100, s:0.024} } }
     };
 
     // C-Ring Axial (ECA/MCA)
@@ -1919,8 +1931,8 @@
             if (window.currentSonkitPN !== undefined) window.currentSonkitPN = "";
         }
 
-        // More flexible regex: allows 6-7 digits for diameter, 1-2 digits for section
-        const regex = /^([EM])([A-Z]{2})-?(\d{6,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
+        // More flexible regex: allows 5-7 digits for diameter, 1-2 digits for section
+        const regex = /^([EM])([A-Z]{2})-?(\d{5,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
         const match = input.match(regex);
 
         if (!match) {
@@ -2181,9 +2193,9 @@
         setText('res_plate_th_mm', thRangeMm);
 
         // Performance
-        const loadVal = perfData && perfData.l ? perfData.l : "N/A";
-        const pressVal = perfData && perfData.p ? perfData.p : "N/A";
-        const sbVal = perfData && perfData.s ? perfData.s : "N/A";
+        const loadVal = perfData && perfData.l && perfData.l !== "?" ? perfData.l : "N/A";
+        const pressVal = perfData && perfData.p && perfData.p !== "?" ? perfData.p : "N/A";
+        const sbVal = perfData && perfData.s && perfData.s !== "?" ? perfData.s : "N/A";
 
         setText('res_load_in', loadVal);
         setText('res_load_mm', loadVal === "N/A" ? "-" : toNmm(loadVal));
@@ -2318,7 +2330,7 @@
 
     function generateSonkitPN() {
         const input = document.getElementById('partNumberInput').value.trim().toUpperCase();
-        const regex = /^([EM])([A-Z]{2})-?(\d{6,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
+        const regex = /^([EM])([A-Z]{2})-?(\d{5,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
         const match = input.match(regex);
         if (!match) return "";
 
