@@ -57,5 +57,6 @@
   "labelPhone": "Teléfono",
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Cancelar",
-  "btnSubmit": "Enviar consulta"
+  "btnSubmit": "Enviar consulta",
+  "decodeCounterLabel": "Números de pieza decodificados:"
 }

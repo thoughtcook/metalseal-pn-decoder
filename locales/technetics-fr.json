@@ -57,5 +57,6 @@
   "labelPhone": "Téléphone",
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Annuler",
-  "btnSubmit": "Envoyer"
+  "btnSubmit": "Envoyer",
+  "decodeCounterLabel": "Numéros décodés :"
 }

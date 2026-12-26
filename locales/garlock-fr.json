@@ -52,5 +52,6 @@
   "labelPhone": "Téléphone",
   "placeholderPhone": "+33 1 23 45 67 89",
   "btnCancel": "Annuler",
-  "btnSubmit": "Envoyer la demande"
+  "btnSubmit": "Envoyer la demande",
+  "decodeCounterLabel": "Numéros décodés :"
 }

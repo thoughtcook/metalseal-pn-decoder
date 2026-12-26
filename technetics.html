@@ -203,7 +203,19 @@
             transition: all 0.2s;
         }
         .decode-btn:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
-        .examples { text-align: center; margin-bottom: 18px; font-size: 0.9em; color: #666; line-height: 1.8; }
+        .examples { text-align: center; margin-bottom: 10px; font-size: 0.9em; color: #666; line-height: 1.8; }
+        .decode-counter {
+            text-align: center;
+            margin: 0 0 18px;
+            font-size: 0.85em;
+            color: #888;
+            letter-spacing: 0.01em;
+        }
+        .decode-counter-value {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-left: 0.3em;
+        }
         .example-link {
             color: var(--secondary-color);
             cursor: pointer;
@@ -554,6 +566,7 @@
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/technetics-decoder.js"></script>
+    <script src="js/decode-counter.js"></script>
 </head>
 <body data-translation-file="technetics">
 
@@ -605,6 +618,10 @@
                 <span class="example-link" onclick="fillExample('8100-24-0103')" data-i18n="exampleGold">Gold plating</span>
                 <span class="example-link" onclick="fillExample('9300-036-0307')" data-i18n="example9300">9300 (page 19)</span>
             </div>
+            <p id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+                <span data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                <strong class="decode-counter-value" id="decodeCounterValue">—</strong>
+            </p>
 
             <div id="errorMsg" class="error-msg"></div>
 
@@ -895,13 +912,27 @@
         return (Math.round(n * 25.4 * 100) / 100).toFixed(2);
     }
 
+    const decodeCounter = (typeof DecodeCounter !== 'undefined')
+        ? DecodeCounter.mount({
+            brand: 'technetics',
+            root: '#decodeCounter',
+            valueEl: '#decodeCounterValue',
+            getLanguage: function () {
+                if (typeof I18n !== 'undefined' && I18n.currentLang) return I18n.currentLang;
+                return 'en';
+            }
+        })
+        : null;
+
     function fillExample(val) {
         const input = document.getElementById('techneticsInput');
         input.value = val;
         decodeTechneticsUI();
     }
 
-    function decodeTechneticsUI() {
+    function decodeTechneticsUI(options) {
+        const opts = options || {};
+        const shouldRecord = opts.record !== false;
         const input = document.getElementById('techneticsInput').value;
         const errorDiv = document.getElementById('errorMsg');
         const resultDiv = document.getElementById('result');
@@ -986,10 +1017,16 @@
         setText('res_pressure_test', result.pressureTest ? '(T) — ' + t('pressureTestYes') : t('pressureTestNo'));
 
         resultDiv.style.display = 'block';
-        saveQueryToDatabase(currentPartNumber, 'technetics', result);
+        if (shouldRecord) {
+            saveQueryToDatabase(currentPartNumber, 'technetics', result);
+        }
     }
 
     async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        if (decodeCounter) {
+            await decodeCounter.recordSuccessfulDecode(partNumber, decodedData);
+            return;
+        }
         try {
             const currentLang = (typeof I18n !== 'undefined' && I18n.currentLang) ? I18n.currentLang : 'en';
             await fetch('/api/save-query.js', {
@@ -1147,7 +1184,7 @@
         const resultDiv = document.getElementById('result');
         const input = document.getElementById('techneticsInput');
         if (resultDiv && resultDiv.style.display !== 'none' && input && input.value.trim()) {
-            decodeTechneticsUI();
+            decodeTechneticsUI({ record: false });
         }
     });
 

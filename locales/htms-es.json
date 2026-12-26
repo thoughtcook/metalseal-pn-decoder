@@ -64,5 +64,6 @@
   "labelPhone": "Teléfono",
   "placeholderPhone": "+34 xxx xxx xxx",
   "btnCancel": "Cancelar",
-  "btnSubmit": "Enviar consulta"
+  "btnSubmit": "Enviar consulta",
+  "decodeCounterLabel": "Números de pieza decodificados:"
 }

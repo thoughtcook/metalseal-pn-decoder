@@ -57,5 +57,6 @@
   "labelPhone": "Телефон",
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Отмена",
-  "btnSubmit": "Отправить"
+  "btnSubmit": "Отправить",
+  "decodeCounterLabel": "Расшифровано номеров:"
 }

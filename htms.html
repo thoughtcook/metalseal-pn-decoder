@@ -246,7 +246,19 @@
         }
         button:hover { background-color: #004480; transform: translateY(-1px); }
         
-        .examples { text-align: center; margin-bottom: 25px; font-size: 0.9em; color: #666; }
+        .examples { text-align: center; margin-bottom: 12px; font-size: 0.9em; color: #666; }
+        .decode-counter {
+            text-align: center;
+            margin: 0 0 22px;
+            font-size: 0.85em;
+            color: #888;
+            letter-spacing: 0.01em;
+        }
+        .decode-counter-value {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-left: 0.3em;
+        }
         .example-link {
             color: var(--secondary-color);
             cursor: pointer;
@@ -952,6 +964,10 @@
         <span class="example-link" onclick="fillExample('OVI-009965-3.18M-3/0-1-S50')" data-i18n="exampleOVI">OVI (O-Ring)</span>
         <span class="example-link" onclick="fillExample('JCE-005000-4.00M-2/E-1-S50')" data-i18n="exampleJCE">JCE (double layer material)</span>
     </div>
+    <p id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+        <span data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+        <strong class="decode-counter-value" id="decodeCounterValue">—</strong>
+    </p>
 
     <div id="errorMsg" class="error-msg"></div>
 
@@ -1310,6 +1326,7 @@
     </div>
 </div>
 
+<script src="js/decode-counter.js"></script>
 <script>
     // --- Inquiry Modal Functions ---
     let currentPartNumber = '';
@@ -2041,6 +2058,18 @@
         return (parseFloat(mm) / 25.4).toFixed(4);
     }
 
+    const decodeCounter = (typeof DecodeCounter !== 'undefined')
+        ? DecodeCounter.mount({
+            brand: 'htms',
+            root: '#decodeCounter',
+            valueEl: '#decodeCounterValue',
+            getLanguage: function () {
+                if (typeof I18n !== 'undefined' && I18n.currentLang) return I18n.currentLang;
+                return window.currentLanguage || 'en';
+            }
+        })
+        : null;
+
     function fillExample(val) {
         document.getElementById('htmsInput').value = val;
         decodeHTMS();
@@ -2099,7 +2128,9 @@
         `;
     }
 
-    function decodeHTMS() {
+    function decodeHTMS(options) {
+        const opts = options || {};
+        const shouldRecord = opts.record !== false;
         const input = document.getElementById('htmsInput').value.trim().toUpperCase();
         const errorDiv = document.getElementById('errorMsg');
         const resultDiv = document.getElementById('result');
@@ -2299,11 +2330,17 @@
             plating_thickness_val: pThickVal,
             plating_thickness_in: pThickIn
         };
-        saveQueryToDatabase(input, 'htms', decodedData);
+        if (shouldRecord) {
+            saveQueryToDatabase(input, 'htms', decodedData);
+        }
     }
 
-    // Function to save query to database
+    // Function to save query to database (+ shared decode counter)
     async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        if (decodeCounter) {
+            await decodeCounter.recordSuccessfulDecode(partNumber, decodedData);
+            return;
+        }
         try {
             // Get current language
             const currentLang = window.currentLanguage || 'en';
@@ -2334,12 +2371,12 @@
         }
     }
 
-    // Re-decode on language change if result is visible
+    // Re-decode on language change if result is visible (do not re-count)
     window.addEventListener('languageChanged', () => {
         const resultDiv = document.getElementById('result');
         const input = document.getElementById('htmsInput');
         if (resultDiv && resultDiv.style.display !== 'none' && input && input.value.trim()) {
-            decodeHTMS();
+            decodeHTMS({ record: false });
         }
     });
 
