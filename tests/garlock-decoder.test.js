@@ -353,40 +353,41 @@ test('catalog scope notes Metal C-Rings out of scope', () => {
 
 console.log('\nSonkit equivalent conversion\n');
 
-test('U2312-03625SEA → OI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51', () => {
+test('U2312-03625SEA → OVI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51', () => {
   const r = generateSonkitPN('U2312-03625SEA');
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.pn, 'OI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51');
-  assert.strictEqual(r.parts.type, 'OI');
+  assert.strictEqual(r.pn, 'OVI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51');
+  assert.strictEqual(r.parts.type, 'OVI');
   assert.strictEqual(r.parts.material, 'SS321');
   assert.strictEqual(r.parts.ht, 'AH');
   assert.strictEqual(r.parts.coating, 'Ag25/51');
   assert.strictEqual(r.unmapped.length, 0);
 });
 
-test('U6312-03625PFD → OP-…-Alloy750-AH-PTFE', () => {
+test('U6312-03625PFD → OGI-…-Alloy750-AH-PTFE', () => {
   const r = generateSonkitPN('U6312-03625PFD');
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.pn, 'OP-OD92.08*2.38*0.30mm-Alloy750-AH-PTFE');
-  assert.strictEqual(r.parts.type, 'OP');
+  assert.strictEqual(r.pn, 'OGI-OD92.08*2.38*0.30mm-Alloy750-AH-PTFE');
+  assert.strictEqual(r.parts.type, 'OGI');
   assert.strictEqual(r.parts.material, 'Alloy750');
   assert.strictEqual(r.parts.coating, 'PTFE');
-  assert.ok(r.notes.some((n) => /PF|OP|internal/i.test(n)));
+  assert.ok(!r.notes.some((n) => /OP|OR ambiguity|confirm if OR/i.test(n)));
 });
 
-test('U8312-03625SON → OE-…-SS316-AH-00', () => {
+test('U8312-03625SON → OVE-…-SS316-AH-00', () => {
   const r = generateSonkitPN('U8312-03625SON');
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.pn, 'OE-OD92.08*2.38*0.30mm-SS316-AH-00');
-  assert.strictEqual(r.parts.type, 'OE');
+  assert.strictEqual(r.pn, 'OVE-OD92.08*2.38*0.30mm-SS316-AH-00');
+  assert.strictEqual(r.parts.type, 'OVE');
   assert.strictEqual(r.parts.coating, '00');
-  assert.ok(r.parts.size.startsWith('OD'), 'MOR 4 OD retained for OE-mapped size');
+  assert.ok(r.parts.size.startsWith('OD'), 'MOR 4 OD retained for OVE-mapped size');
 });
 
-test('U5312-03625SEB → OI-…-Alloy600-AH-Ag51/76', () => {
+test('U5312-03625SEB → OVI-…-Alloy600-AH-Ag51/76', () => {
   const r = generateSonkitPN('U5312-03625SEB');
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.pn, 'OI-OD92.08*2.38*0.30mm-Alloy600-AH-Ag51/76');
+  assert.strictEqual(r.pn, 'OVI-OD92.08*2.38*0.30mm-Alloy600-AH-Ag51/76');
+  assert.strictEqual(r.parts.type, 'OVI');
   assert.strictEqual(r.parts.material, 'Alloy600');
   assert.strictEqual(r.parts.coating, 'Ag51/76');
 });
@@ -405,13 +406,15 @@ test('toSonkitPN accepts a decode result directly', () => {
   const decoded = decodeGarlock('U2312-03625SEA');
   const r = toSonkitPN(decoded);
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.pn, 'OI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51');
+  assert.strictEqual(r.pn, 'OVI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51');
 });
 
-test('NP type maps to Parker/Sonkit ON', () => {
+test('U7312-03625NPE → OI-…-SS304-AH-PTFE', () => {
   const r = generateSonkitPN('U7312-03625NPE');
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.parts.type, 'ON');
+  assert.strictEqual(r.pn, 'OI-OD92.08*2.38*0.30mm-SS304-AH-PTFE');
+  assert.strictEqual(r.parts.type, 'OI');
+  assert.strictEqual(r.parts.material, 'SS304');
   assert.strictEqual(r.parts.coating, 'PTFE');
 });
 
@@ -442,11 +445,11 @@ test('invalid Garlock PN fails Sonkit conversion', () => {
   assert.ok(r.error && r.error.length > 0);
 });
 
-test('Sonkit maps only reuse Parker/HTMS verified codes', () => {
-  assert.strictEqual(SONKIT_TYPE_MAP.SE, 'OI');
-  assert.strictEqual(SONKIT_TYPE_MAP.SO, 'OE');
-  assert.strictEqual(SONKIT_TYPE_MAP.PF, 'OP');
-  assert.strictEqual(SONKIT_TYPE_MAP.NP, 'ON');
+test('Sonkit type maps use Johnny-confirmed HTMS O-Ring codes', () => {
+  assert.strictEqual(SONKIT_TYPE_MAP.SE, 'OVI');
+  assert.strictEqual(SONKIT_TYPE_MAP.SO, 'OVE');
+  assert.strictEqual(SONKIT_TYPE_MAP.PF, 'OGI');
+  assert.strictEqual(SONKIT_TYPE_MAP.NP, 'OI');
   assert.strictEqual(SONKIT_TYPE_MAP.SX, undefined);
   assert.strictEqual(SONKIT_MATERIAL_MAP['2'], 'SS321');
   assert.strictEqual(SONKIT_MATERIAL_MAP['6'], 'Alloy750');
@@ -457,7 +460,7 @@ test('Sonkit maps only reuse Parker/HTMS verified codes', () => {
 test('size uses format2Dec and includes wall when present', () => {
   const r = generateSonkitPN('U8420-05000SON');
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.pn, 'OE-OD127.00*3.18*0.51mm-SS316-AH-00');
+  assert.strictEqual(r.pn, 'OVE-OD127.00*3.18*0.51mm-SS316-AH-00');
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

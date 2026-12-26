@@ -993,7 +993,7 @@
                 noteParts.push((u.garlockCode || '') + ' — ' + (u.reason || ''));
             });
         }
-        // Surface mapping caveats (PF→OP, OE size OD) but skip the always-on HT default note
+        // Surface mapping caveats (e.g. OVE size OD) but skip the always-on HT default note
         if (converted.notes && converted.notes.length) {
             converted.notes.forEach(function (n) {
                 if (/Heat treatment defaults to AH/i.test(n)) return;

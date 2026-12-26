@@ -294,13 +294,14 @@
    * in parker.html / htms.html — never invented.
    */
 
-  // Garlock MOR 4 type → Parker O-Ring type codes (used as Sonkit type segment)
+  // Garlock MOR 4 type → Sonkit Metal O-Ring type codes (Johnny-confirmed;
+  // codes verified in HTMS sealDescriptions: OVI / OVE / OGI / OI)
   const SONKIT_TYPE_MAP = {
-    SE: 'OI', // Self-energized on ID ≈ ID vented (Parker OI)
-    SO: 'OE', // Self-energized on OD ≈ OD vented (Parker OE)
-    PF: 'OP', // Pressure Filled → Parker OP (internal); MOR 4 has no I/E
-    NP: 'ON', // Not self-energized ≈ plain / non-vented (Parker ON)
-    // SX has no Parker O-Ring equivalent — left unmapped
+    SE: 'OVI', // Self-energized / vented on ID → HTMS OVI
+    SO: 'OVE', // Self-energized / vented on OD → HTMS OVE
+    PF: 'OGI', // Pressure Filled / gas filled → HTMS OGI
+    NP: 'OI', // Not self-energized / standard O-Ring → HTMS OI
+    // SX has no verified Sonkit O-Ring equivalent — left unmapped
   };
 
   // Garlock material digit → Sonkit material names from Parker matMap / HTMS sonkitMatMap
@@ -403,18 +404,13 @@
     const typeCode = decoded.typeCode;
     if (Object.prototype.hasOwnProperty.call(SONKIT_TYPE_MAP, typeCode)) {
       sonkitType = SONKIT_TYPE_MAP[typeCode];
-      if (typeCode === 'PF') {
-        notes.push(
-          'Garlock PF (Pressure Filled) mapped to Parker/Sonkit OP (pressure filled, internal). MOR 4 does not specify internal vs external — confirm if OR is required.'
-        );
-      }
     } else if (typeCode === 'SX') {
       sonkitType = 'SX';
       unmapped.push({
         segment: 'type',
         garlockCode: 'SX',
         reason:
-          'Garlock SX (self-energized as specified) has no verified Parker/Sonkit O-Ring type (OI/ON/OP/OE/OM/OR) — confirm with Sonkit.',
+          'Garlock SX (self-energized as specified) has no verified Sonkit O-Ring type (OVI/OVE/OGI/OI) — confirm with Sonkit.',
       });
     } else {
       sonkitType = typeCode || '?';
@@ -422,19 +418,19 @@
         segment: 'type',
         garlockCode: typeCode,
         reason:
-          'Type code has no verified Sonkit/Parker O-Ring mapping — confirm with Sonkit.',
+          'Type code has no verified Sonkit O-Ring mapping (OVI/OVE/OGI/OI) — confirm with Sonkit.',
       });
     }
 
-    // 2. SIZE — MOR 4 always encodes OD (not ID). Keep OD even when type maps to OE,
-    // because Parker would label E-types as ID but Garlock only publishes OD.
+    // 2. SIZE — MOR 4 always encodes OD (not ID). Keep OD even when type maps to OVE
+    // (external), because Garlock only publishes OD-controlled rings.
     const diaMm = format2Dec(decoded.odMm);
     const crossMm = format2Dec(decoded.tubingOdMm);
     const wallMm = format2Dec(decoded.wallMm);
     const diaType = 'OD';
-    if (sonkitType === 'OE') {
+    if (sonkitType === 'OVE') {
       notes.push(
-        'Size uses OD because MOR 4 encodes Metal O-Ring OD only (I.D.-controlled rings require Garlock engineering). Parker OE Sonkit PNs typically use ID.'
+        'Size uses OD because MOR 4 encodes Metal O-Ring OD only (I.D.-controlled rings require Garlock engineering).'
       );
     }
     let sizeStr = diaType + diaMm + '*' + crossMm;
