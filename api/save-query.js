@@ -4,7 +4,7 @@ const { createClient } = require('@supabase/supabase-js');
 const SUPABASE_URL = 'https://kjykztufxokekrmxxoia.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeWt6dHVmeG9rZWtybXh4b2lhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ5MTY2MjcsImV4cCI6MjA4MDQ5MjYyN30.55eM1NUe73mWX7Hro_-Su0SVLngbHibUd4y-sb2jd0g';
 
-const ALLOWED_TYPES = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg'];
+const ALLOWED_TYPES = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton'];
 
 function createSupabase() {
   return createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -178,77 +178,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const {
-      part_number,
-      decoder_type,
-      language,
-      decoded_data
-    } = req.body;
-
-    // Validate required fields
-    if (!part_number || !decoder_type) {
-      return res.status(400).json({ error: 'Missing required fields: part_number and decoder_type' });
-    }
-
-    // Validate decoder_type (page/brand slug)
-    const decoderTypeNorm = String(decoder_type).toLowerCase().trim();
-    if (!ALLOWED_TYPES.includes(decoderTypeNorm)) {
-      return res.status(400).json({
-        error: 'Invalid decoder_type. Must be one of: ' + ALLOWED_TYPES.join(', ')
-      });
-    }
-
-    // Initialize Supabase client
-    const supabase = createSupabase();
-
-    // Get client IP and user agent
-    const ip_address = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || req.socket.remoteAddress || null;
-    const user_agent = req.headers['user-agent'] || null;
-
-    // Insert query record
-    const { data, error } = await supabase
-      .from('decoder_queries')
-      .insert([
-        {
-          part_number: part_number.toUpperCase().trim(),
-          decoder_type: decoderTypeNorm,
-          language: language || 'en',
-          ip_address: ip_address ? ip_address.split(',')[0].trim() : null, // Get first IP if multiple
-          user_agent: user_agent,
-          decoded_data: decoded_data || null
-        }
-      ])
-      .select()
-      .single();
-
-    // Best-effort aggregate count for the shared UI counter (RPC may not be migrated yet).
-    let count = null;
-    try {
-      const counted = await fetchDecodeCount(supabase, decoderTypeNorm);
-      count = counted.count;
-    } catch (countErr) {
-      // Ignore — counter UI degrades gracefully without a count.
-    }
-
-    if (error) {
-      console.error('Error saving query:', error);
-      // Don't fail the request if logging fails - just log the error
-      return res.status(200).json({
-        success: true,
-        message: 'Query logged (with warnings)',
-        warning: error.message,
-        count
-      });
-    }
-
-    // Return success
-    return res.status(200).json({
-      success: true,
-      message: 'Query logged successfully',
-      query_id: data.id,
-      count
-    });
-
+    return await handlePostSave(req, res);
   } catch (error) {
     console.error('API error:', error);
     // Don't fail the request if logging fails
@@ -260,8 +190,83 @@ module.exports = async (req, res) => {
   }
 };
 
+/**
+ * POST handler for logging a successful decode.
+ * Inserts without .select()/.single() so anon RLS (INSERT-only) succeeds.
+ */
+async function handlePostSave(req, res, deps) {
+  const createClientFn = (deps && deps.createSupabase) || createSupabase;
+  const fetchOne = (deps && deps.fetchDecodeCount) || fetchDecodeCount;
+
+  const {
+    part_number,
+    decoder_type,
+    language,
+    decoded_data
+  } = req.body || {};
+
+  if (!part_number || !decoder_type) {
+    return res.status(400).json({ error: 'Missing required fields: part_number and decoder_type' });
+  }
+
+  const decoderTypeNorm = String(decoder_type).toLowerCase().trim();
+  if (!ALLOWED_TYPES.includes(decoderTypeNorm)) {
+    return res.status(400).json({
+      error: 'Invalid decoder_type. Must be one of: ' + ALLOWED_TYPES.join(', ')
+    });
+  }
+
+  const supabase = createClientFn();
+  const ip_address = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || (req.socket && req.socket.remoteAddress) || null;
+  const user_agent = req.headers['user-agent'] || null;
+
+  // IMPORTANT: do NOT chain .select()/.single() after insert.
+  // decoder_queries RLS grants anon INSERT only (no SELECT). INSERT…RETURNING
+  // would fail with Postgres 42501 even when the row was written.
+  const partNumberNorm = String(part_number).toUpperCase().trim();
+  const { error } = await supabase
+    .from('decoder_queries')
+    .insert([
+      {
+        part_number: partNumberNorm,
+        decoder_type: decoderTypeNorm,
+        language: language || 'en',
+        ip_address: ip_address ? String(ip_address).split(',')[0].trim() : null,
+        user_agent: user_agent,
+        decoded_data: decoded_data || null
+      }
+    ]);
+
+  let count = null;
+  try {
+    const counted = await fetchOne(supabase, decoderTypeNorm);
+    count = counted.count;
+  } catch (countErr) {
+    // Ignore — counter UI degrades gracefully without a count.
+  }
+
+  if (error) {
+    console.error('Error saving query:', error);
+    return res.status(200).json({
+      success: true,
+      message: 'Query logged (with warnings)',
+      warning: error.message,
+      part_number: partNumberNorm,
+      count
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: 'Query logged successfully',
+    part_number: partNumberNorm,
+    count
+  });
+}
+
 // Testable helpers (Node unit tests mock supabase via these).
 module.exports.ALLOWED_TYPES = ALLOWED_TYPES;
 module.exports.fetchDecodeCount = fetchDecodeCount;
 module.exports.fetchAllDecodeCounts = fetchAllDecodeCounts;
 module.exports.handleGetCounts = handleGetCounts;
+module.exports.handlePostSave = handlePostSave;

@@ -36,6 +36,7 @@ Temporary Items
 
 # Local recording scratch
 .tmp-preview-record/
+.tmp-preview-record-eaton/
 
 # Dependencies
 node_modules/

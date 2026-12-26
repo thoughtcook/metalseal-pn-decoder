@@ -64,6 +64,7 @@ async function run() {
     assert.strictEqual(DecodeCounter.normalizeBrand('technetics'), 'technetics');
     assert.strictEqual(DecodeCounter.normalizeBrand('garlock'), 'garlock');
     assert.strictEqual(DecodeCounter.normalizeBrand('Trelleborg'), 'trelleborg');
+    assert.strictEqual(DecodeCounter.normalizeBrand('Eaton'), 'eaton');
     assert.strictEqual(DecodeCounter.normalizeBrand('acme'), null);
     assert.strictEqual(DecodeCounter.normalizeBrand(''), null);
   });
@@ -117,22 +118,23 @@ async function run() {
   await test('parseAllCountsResponse sums brand counts for homepage scoreboard', function () {
     var parsed = DecodeCounter.parseAllCountsResponse({
       success: true,
-      counts: { parker: 10, htms: '20', technetics: 0, garlock: 5, trelleborg: 15 },
-      total: 50,
+      counts: { parker: 10, htms: '20', technetics: 0, garlock: 5, trelleborg: 15, eaton: 8 },
+      total: 58,
       source: 'rpc'
     });
     assert.ok(parsed);
     assert.strictEqual(parsed.counts.parker, 10);
     assert.strictEqual(parsed.counts.htms, 20);
-    assert.strictEqual(parsed.total, 50);
+    assert.strictEqual(parsed.counts.eaton, 8);
+    assert.strictEqual(parsed.total, 58);
     assert.strictEqual(parsed.source, 'rpc');
     assert.strictEqual(DecodeCounter.parseAllCountsResponse({}), null);
   });
 
-  await test('BRAND_SCOREBOARD is ordered and data-driven for homepage', function () {
+  await test('BRAND_SCOREBOARD is ordered and data-driven for homepage (6 brands)', function () {
     assert.deepStrictEqual(
       DecodeCounter.BRAND_SCOREBOARD.map(function (b) { return b.id; }),
-      ['parker', 'htms', 'technetics', 'garlock', 'trelleborg']
+      ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']
     );
     DecodeCounter.BRAND_SCOREBOARD.forEach(function (b) {
       assert.ok(b.label);
@@ -273,7 +275,7 @@ async function run() {
     }, /Invalid brand/);
   });
 
-  await test('all five decoder pages wire the shared counter module', function () {
+  await test('all six decoder pages wire the shared counter module', function () {
     var fs = require('fs');
     var root = path.join(__dirname, '..');
     var pages = [
@@ -281,7 +283,8 @@ async function run() {
       ['htms.html', 'htms'],
       ['technetics.html', 'technetics'],
       ['garlock.html', 'garlock'],
-      ['trelleborg.html', 'trelleborg']
+      ['trelleborg.html', 'trelleborg'],
+      ['eaton.html', 'eaton']
     ];
     pages.forEach(function (pair) {
       var file = pair[0];

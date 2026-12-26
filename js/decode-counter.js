@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg']);
+var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']);
 var MIN_FLAP_DIGITS = 4;
 var FLIP_MS = 420;
 var DEDUP_MS = 800;
@@ -19,7 +19,8 @@ var BRAND_SCOREBOARD = Object.freeze([
   { id: 'htms', label: 'HTMS', accent: '#005ca9', href: 'htms.html' },
   { id: 'technetics', label: 'Technetics', accent: '#e31b23', href: 'technetics.html' },
   { id: 'garlock', label: 'Garlock', accent: '#059669', href: 'garlock.html' },
-  { id: 'trelleborg', label: 'Trelleborg', accent: '#1d4ed8', href: 'trelleborg.html' }
+  { id: 'trelleborg', label: 'Trelleborg', accent: '#1d4ed8', href: 'trelleborg.html' },
+  { id: 'eaton', label: 'Eaton', accent: '#0066b3', href: 'eaton.html' }
 ]);
 
 var HOME_I18N = Object.freeze({
@@ -350,7 +351,9 @@ function ensureStyles() {
     'letter-spacing:0.12em;text-transform:uppercase;color:#f8fafc;}',
     '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#94a3b8;}',
     '.brand-scoreboard-total .sf-digit{--sf-h:24px;--sf-w:17px;--sf-font:0.92rem;}',
-    '.brand-scoreboard-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}',
+    /* 6 brands: desktop 3×2 (balanced), tablet 3-col, mobile 2×3 */
+    '.brand-scoreboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}',
+    '@media (min-width:1100px){.brand-scoreboard-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}',
     '.brand-score-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:8px;',
     'text-decoration:none;color:inherit;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);',
     'transition:transform 0.2s ease,background 0.2s ease,border-color 0.2s ease;min-width:0;}',
@@ -358,7 +361,6 @@ function ensureStyles() {
     '.brand-score-name{font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;',
     'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;',
     'border-bottom:2px solid var(--brand-accent,#888);padding-bottom:2px;}',
-    '@media (max-width:900px){.brand-scoreboard-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}',
     '@media (max-width:560px){',
     '.brand-scoreboard{padding:12px;margin-bottom:20px;}',
     '.brand-scoreboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}',

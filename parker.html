@@ -913,6 +913,7 @@
         <a href="technetics.html">Technetics Decoder</a>
         <a href="garlock.html">Garlock Decoder</a>
         <a href="trelleborg.html">Trelleborg Decoder</a>
+            <a href="eaton.html">Eaton Decoder</a>
     </nav>
 </header>
 
@@ -1176,6 +1177,7 @@
         <a href="technetics.html">Technetics</a>
         <a href="garlock.html">Garlock</a>
         <a href="trelleborg.html">Trelleborg</a>
+            <a href="eaton.html">Eaton</a>
     </nav>
 
     <section id="geo-reference" class="geo-reference" aria-labelledby="geo-reference-heading">
@@ -2697,8 +2699,10 @@
         if (diaStr.length === 7) diaStr = diaStr.substring(1);
         if (section.length === 1) section = '0' + section;
 
-        // 1. TYPE
+        // 1. TYPE — Wire Rings WI/WE → Sonkit OWI/OWE (WI/WE reserved for W-Seal)
         let sonkitType = type;
+        if (type === 'WI') sonkitType = 'OWI';
+        else if (type === 'WE') sonkitType = 'OWE';
 
         // 2. SIZE
         let diaMm;
