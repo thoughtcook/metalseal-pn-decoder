@@ -6,7 +6,14 @@
 
 const assert = require('assert');
 const path = require('path');
-const { decodeGarlock } = require(path.join(__dirname, '..', 'js', 'garlock-decoder.js'));
+const {
+  decodeGarlock,
+  generateSonkitPN,
+  toSonkitPN,
+  SONKIT_TYPE_MAP,
+  SONKIT_MATERIAL_MAP,
+  SONKIT_DEFAULT_HT,
+} = require(path.join(__dirname, '..', 'js', 'garlock-decoder.js'));
 
 function assertOk(pn, message) {
   const result = decodeGarlock(pn);
@@ -340,6 +347,120 @@ test('ID-controlled note is present on successful decode', () => {
 test('catalog scope notes Metal C-Rings out of scope', () => {
   const r = assertOk('U2312-03625SEA');
   assert.ok(/MCR|C-Ring/i.test(r.scopeNote));
+});
+
+// --- Sonkit equivalent PN conversion (Parker/HTMS convention) ---
+
+console.log('\nSonkit equivalent conversion\n');
+
+test('U2312-03625SEA → OVI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51', () => {
+  const r = generateSonkitPN('U2312-03625SEA');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'OVI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51');
+  assert.strictEqual(r.parts.type, 'OVI');
+  assert.strictEqual(r.parts.material, 'SS321');
+  assert.strictEqual(r.parts.ht, 'AH');
+  assert.strictEqual(r.parts.coating, 'Ag25/51');
+  assert.strictEqual(r.unmapped.length, 0);
+});
+
+test('U6312-03625PFD → OGI-…-Alloy750-AH-PTFE', () => {
+  const r = generateSonkitPN('U6312-03625PFD');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'OGI-OD92.08*2.38*0.30mm-Alloy750-AH-PTFE');
+  assert.strictEqual(r.parts.type, 'OGI');
+  assert.strictEqual(r.parts.material, 'Alloy750');
+  assert.strictEqual(r.parts.coating, 'PTFE');
+  assert.ok(!r.notes.some((n) => /OP|OR ambiguity|confirm if OR/i.test(n)));
+});
+
+test('U8312-03625SON → OVE-…-SS316-AH-00', () => {
+  const r = generateSonkitPN('U8312-03625SON');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'OVE-OD92.08*2.38*0.30mm-SS316-AH-00');
+  assert.strictEqual(r.parts.type, 'OVE');
+  assert.strictEqual(r.parts.coating, '00');
+  assert.ok(r.parts.size.startsWith('OD'), 'MOR 4 OD retained for OVE-mapped size');
+});
+
+test('U5312-03625SEB → OVI-…-Alloy600-AH-Ag51/76', () => {
+  const r = generateSonkitPN('U5312-03625SEB');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'OVI-OD92.08*2.38*0.30mm-Alloy600-AH-Ag51/76');
+  assert.strictEqual(r.parts.type, 'OVI');
+  assert.strictEqual(r.parts.material, 'Alloy600');
+  assert.strictEqual(r.parts.coating, 'Ag51/76');
+});
+
+test('U9312-03625SXT → SX unmapped type + Ni25/51 coating', () => {
+  const r = generateSonkitPN('U9312-03625SXT');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'SX-OD92.08*2.38*0.30mm-SS347-AH-Ni25/51');
+  assert.strictEqual(r.parts.type, 'SX');
+  assert.strictEqual(r.parts.material, 'SS347');
+  assert.strictEqual(r.parts.coating, 'Ni25/51');
+  assert.ok(r.unmapped.some((u) => u.segment === 'type' && u.garlockCode === 'SX'));
+});
+
+test('toSonkitPN accepts a decode result directly', () => {
+  const decoded = decodeGarlock('U2312-03625SEA');
+  const r = toSonkitPN(decoded);
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'OVI-OD92.08*2.38*0.30mm-SS321-AH-Ag25/51');
+});
+
+test('U7312-03625NPE → OI-…-SS304-AH-PTFE', () => {
+  const r = generateSonkitPN('U7312-03625NPE');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'OI-OD92.08*2.38*0.30mm-SS304-AH-PTFE');
+  assert.strictEqual(r.parts.type, 'OI');
+  assert.strictEqual(r.parts.material, 'SS304');
+  assert.strictEqual(r.parts.coating, 'PTFE');
+});
+
+test('material X (As Specified) is flagged unmapped', () => {
+  const r = generateSonkitPN('UX312-03625SEA');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.parts.material, 'AsSpecified');
+  assert.ok(r.unmapped.some((u) => u.segment === 'material' && u.garlockCode === 'X'));
+});
+
+test('unlisted material code passes through and is flagged', () => {
+  const r = generateSonkitPN('U1312-03625SEA');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.parts.material, '1');
+  assert.ok(r.unmapped.some((u) => u.segment === 'material' && u.garlockCode === '1'));
+});
+
+test('unlisted coating C passes through and is flagged', () => {
+  const r = generateSonkitPN('U2312-03625SEC');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.parts.coating, 'C');
+  assert.ok(r.unmapped.some((u) => u.segment === 'coating' && u.garlockCode === 'C'));
+});
+
+test('invalid Garlock PN fails Sonkit conversion', () => {
+  const r = generateSonkitPN('not-a-pn');
+  assert.strictEqual(r.ok, false);
+  assert.ok(r.error && r.error.length > 0);
+});
+
+test('Sonkit type maps use Johnny-confirmed HTMS O-Ring codes', () => {
+  assert.strictEqual(SONKIT_TYPE_MAP.SE, 'OVI');
+  assert.strictEqual(SONKIT_TYPE_MAP.SO, 'OVE');
+  assert.strictEqual(SONKIT_TYPE_MAP.PF, 'OGI');
+  assert.strictEqual(SONKIT_TYPE_MAP.NP, 'OI');
+  assert.strictEqual(SONKIT_TYPE_MAP.SX, undefined);
+  assert.strictEqual(SONKIT_MATERIAL_MAP['2'], 'SS321');
+  assert.strictEqual(SONKIT_MATERIAL_MAP['6'], 'Alloy750');
+  assert.strictEqual(SONKIT_MATERIAL_MAP.X, undefined);
+  assert.strictEqual(SONKIT_DEFAULT_HT, 'AH');
+});
+
+test('size uses format2Dec and includes wall when present', () => {
+  const r = generateSonkitPN('U8420-05000SON');
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.pn, 'OVE-OD127.00*3.18*0.51mm-SS316-AH-00');
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);
