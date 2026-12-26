@@ -7,7 +7,7 @@
  */
 'use strict';
 
-var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock']);
+var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg']);
 var DEDUP_MS = 800;
 
 function normalizeBrand(brand) {

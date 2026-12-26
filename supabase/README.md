@@ -2,7 +2,7 @@
 
 ## What this enables
 
-Each decoder page (`parker`, `htms`, `technetics`, `garlock`) shows a shared global counter of successful part-number decodes. Counts come from existing rows in `public.decoder_queries` (written by `POST /api/save-query.js`).
+Each decoder page (`parker`, `htms`, `technetics`, `garlock`, `trelleborg`) shows a shared global counter of successful part-number decodes. Counts come from existing rows in `public.decoder_queries` (written by `POST /api/save-query.js`).
 
 ## One-step production setup
 

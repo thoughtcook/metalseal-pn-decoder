@@ -1,5 +1,5 @@
 /**
- * Headless verification: counter renders on all 4 decoder pages and +1 on valid decode.
+ * Headless verification: counter renders on all 5 decoder pages and +1 on valid decode.
  * Mocks GET/POST /api/save-query.js so the check works without Supabase/Vercel.
  */
 import http from 'http';
@@ -27,7 +27,7 @@ const MIME = {
   '.webm': 'video/webm'
 };
 
-const counts = { parker: 100, htms: 200, technetics: 30, garlock: 40 };
+const counts = { parker: 100, htms: 200, technetics: 30, garlock: 40, trelleborg: 12 };
 
 function sendJson(res, status, body) {
   const data = JSON.stringify(body);
@@ -87,7 +87,8 @@ const pages = [
   { file: 'parker.html', input: '#partNumberInput', button: 'button', valid: 'ECI-003160-12-14-6-CPC', invalid: 'NOT-A-PN', brand: 'parker' },
   { file: 'htms.html', input: '#htmsInput', button: 'button', valid: 'CI-009931-3.96M-2/0-1-SN50', invalid: 'XXX', brand: 'htms' },
   { file: 'technetics.html', input: '#techneticsInput', button: '.decode-btn', valid: '9200-187-10250-12 08-(T)', invalid: 'bad', brand: 'technetics' },
-  { file: 'garlock.html', input: '#garlockInput', button: '.decode-btn', valid: 'U2312-03625SEA', invalid: 'ZZZ', brand: 'garlock' }
+  { file: 'garlock.html', input: '#garlockInput', button: '.decode-btn', valid: 'U2312-03625SEA', invalid: 'ZZZ', brand: 'garlock' },
+  { file: 'trelleborg.html', input: '#trelleborgInput', button: '.decode-btn', valid: 'MOTCG1000-1HS', invalid: 'ZZZ', brand: 'trelleborg' }
 ];
 
 async function waitForCounter(page) {

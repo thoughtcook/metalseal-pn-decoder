@@ -63,7 +63,8 @@ async function run() {
     assert.strictEqual(DecodeCounter.normalizeBrand('HTMS'), 'htms');
     assert.strictEqual(DecodeCounter.normalizeBrand('technetics'), 'technetics');
     assert.strictEqual(DecodeCounter.normalizeBrand('garlock'), 'garlock');
-    assert.strictEqual(DecodeCounter.normalizeBrand('trelleborg'), null);
+    assert.strictEqual(DecodeCounter.normalizeBrand('Trelleborg'), 'trelleborg');
+    assert.strictEqual(DecodeCounter.normalizeBrand('acme'), null);
     assert.strictEqual(DecodeCounter.normalizeBrand(''), null);
   });
 
@@ -205,14 +206,15 @@ async function run() {
     }, /Invalid brand/);
   });
 
-  await test('all four decoder pages wire the shared counter module', function () {
+  await test('all five decoder pages wire the shared counter module', function () {
     var fs = require('fs');
     var root = path.join(__dirname, '..');
     var pages = [
       ['parker.html', 'parker'],
       ['htms.html', 'htms'],
       ['technetics.html', 'technetics'],
-      ['garlock.html', 'garlock']
+      ['garlock.html', 'garlock'],
+      ['trelleborg.html', 'trelleborg']
     ];
     pages.forEach(function (pair) {
       var file = pair[0];
@@ -224,6 +226,8 @@ async function run() {
       assert.ok(html.includes("brand: '" + brand + "'") || html.includes('brand: "' + brand + '"'), file + ' missing brand mount');
       assert.ok(html.includes('record: false'), file + ' missing language-change skip-record');
       assert.ok(html.includes('decodeCounterLabel'), file + ' missing i18n counter label');
+      var locale = JSON.parse(fs.readFileSync(path.join(root, 'locales', brand + '-en.json'), 'utf8'));
+      assert.ok(locale.decodeCounterLabel, brand + '-en.json missing decodeCounterLabel');
     });
   });
 

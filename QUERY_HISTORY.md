@@ -20,7 +20,7 @@
 |--------|------|------|
 | `id` | BIGSERIAL | 主键，自增ID |
 | `part_number` | TEXT | 零件号（大写，去除空格） |
-| `decoder_type` | TEXT | 解码器类型：'parker' / 'htms' / 'technetics' / 'garlock'（预留 'trelleborg'） |
+| `decoder_type` | TEXT | 解码器类型：'parker' / 'htms' / 'technetics' / 'garlock' / 'trelleborg' |
 | `language` | TEXT | 使用的语言（默认：'en'） |
 | `ip_address` | INET | 访问者IP地址 |
 | `user_agent` | TEXT | 浏览器User Agent |
@@ -197,6 +197,7 @@ ORDER BY count DESC;
 - `htms.html` - HTMS解码器
 - `technetics.html` - Technetics解码器
 - `garlock.html` - Garlock解码器
+- `trelleborg.html` - Trelleborg Wills Rings® 解码器
 
 保存函数：`saveQueryToDatabase(partNumber, decoderType, decodedData)`（经 `js/decode-counter.js` 统一计数）
 
