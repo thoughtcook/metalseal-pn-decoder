@@ -64,6 +64,7 @@ async function run() {
     assert.strictEqual(DecodeCounter.normalizeBrand('technetics'), 'technetics');
     assert.strictEqual(DecodeCounter.normalizeBrand('garlock'), 'garlock');
     assert.strictEqual(DecodeCounter.normalizeBrand('Trelleborg'), 'trelleborg');
+    assert.strictEqual(DecodeCounter.normalizeBrand('Eaton'), 'eaton');
     assert.strictEqual(DecodeCounter.normalizeBrand('acme'), null);
     assert.strictEqual(DecodeCounter.normalizeBrand(''), null);
   });
@@ -206,7 +207,7 @@ async function run() {
     }, /Invalid brand/);
   });
 
-  await test('all five decoder pages wire the shared counter module', function () {
+  await test('all six decoder pages wire the shared counter module', function () {
     var fs = require('fs');
     var root = path.join(__dirname, '..');
     var pages = [
@@ -214,7 +215,8 @@ async function run() {
       ['htms.html', 'htms'],
       ['technetics.html', 'technetics'],
       ['garlock.html', 'garlock'],
-      ['trelleborg.html', 'trelleborg']
+      ['trelleborg.html', 'trelleborg'],
+      ['eaton.html', 'eaton']
     ];
     pages.forEach(function (pair) {
       var file = pair[0];

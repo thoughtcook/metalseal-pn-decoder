@@ -27,7 +27,7 @@ const MIME = {
   '.webm': 'video/webm'
 };
 
-const counts = { parker: 100, htms: 200, technetics: 30, garlock: 40, trelleborg: 12 };
+const counts = { parker: 100, htms: 200, technetics: 30, garlock: 40, trelleborg: 12, eaton: 8 };
 
 function sendJson(res, status, body) {
   const data = JSON.stringify(body);
@@ -88,7 +88,8 @@ const pages = [
   { file: 'htms.html', input: '#htmsInput', button: 'button', valid: 'CI-009931-3.96M-2/0-1-SN50', invalid: 'XXX', brand: 'htms' },
   { file: 'technetics.html', input: '#techneticsInput', button: '.decode-btn', valid: '9200-187-10250-12 08-(T)', invalid: 'bad', brand: 'technetics' },
   { file: 'garlock.html', input: '#garlockInput', button: '.decode-btn', valid: 'U2312-03625SEA', invalid: 'ZZZ', brand: 'garlock' },
-  { file: 'trelleborg.html', input: '#trelleborgInput', button: '.decode-btn', valid: 'MOTCG1000-1HS', invalid: 'ZZZ', brand: 'trelleborg' }
+  { file: 'trelleborg.html', input: '#trelleborgInput', button: '.decode-btn', valid: 'MOTCG1000-1HS', invalid: 'ZZZ', brand: 'trelleborg' },
+  { file: 'eaton.html', input: '#eatonInput', button: '.decode-btn', valid: '614A91-0036-C', invalid: 'ZZZ', brand: 'eaton' }
 ];
 
 async function waitForCounter(page) {

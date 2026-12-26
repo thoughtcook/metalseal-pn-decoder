@@ -12,15 +12,15 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock &amp; Trelleborg</title>
-    <meta name="description" content="Free online tool to decode Parker, HTMS, Technetics, Garlock Helicoflex, and Trelleborg Wills Rings® metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, machined static metal seals, MOR 4 Metal O-Rings, and Wills Rings O &amp; C.">
-    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, Garlock decoder, Helicoflex, MOR 4, Trelleborg, Wills Rings, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
+    <title>Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock, Trelleborg &amp; Eaton</title>
+    <meta name="description" content="Free online tool to decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, and Eaton Resilient Metallic Seals part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, machined static metal seals, MOR 4 Metal O-Rings, Wills Rings O &amp; C, and Eaton C/E/Boss seals.">
+    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, Garlock decoder, Helicoflex, MOR 4, Trelleborg, Wills Rings, Eaton, TF100-35D, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
     <link rel="canonical" href="https://www.metalseal-pn-decoder.com/">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock &amp; Trelleborg">
-    <meta property="og:description" content="Decode Parker, HTMS, Technetics, Garlock Helicoflex, and Trelleborg Wills Rings® metal seal part numbers instantly. Get dimensions, materials, and performance data.">
+    <meta property="og:description" content="Decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, and Eaton Resilient Metallic Seals part numbers instantly. Get dimensions, materials, and performance data.">
     <meta property="og:url" content="https://www.metalseal-pn-decoder.com/">
     <meta property="og:site_name" content="Metal Seal Part Number Decoder">
     <meta property="og:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
@@ -73,6 +73,12 @@
               "position": 5,
               "name": "Trelleborg Wills Rings® Part Number Decoder",
               "url": "https://www.metalseal-pn-decoder.com/trelleborg.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Eaton Resilient Metallic Seals Part Number Decoder",
+              "url": "https://www.metalseal-pn-decoder.com/eaton.html"
             }
           ]
         }
@@ -94,6 +100,7 @@
             --technetics-red: #e31b23;
             --garlock-emerald: #059669;
             --trelleborg-indigo: #1d4ed8;
+            --eaton-blue: #0066b3;
             --text-main: #333;
             --text-light: #f4f4f9;
             --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -196,6 +203,19 @@
         .brand-card.tech { border-top-color: var(--technetics-red); }
         .brand-card.garlock { border-top-color: var(--garlock-emerald); }
         .brand-card.trelleborg { border-top-color: var(--trelleborg-indigo); }
+
+        .brand-card.eaton { border-top-color: var(--eaton-blue); }
+
+        .brand-eaton-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--eaton-blue);
+            letter-spacing: 0.04em;
+        }
+
+        .preview-item.eaton .preview-caption {
+            color: var(--eaton-blue);
+        }
 
         .brand-logo-area {
             height: 60px;
@@ -1065,6 +1085,15 @@
             <p>Decode Wills Rings O &amp; C (MOT/MOV/MOW, MCX/MCY) — metric &amp; inch systems from the April 2025 catalog.</p>
             <span class="btn-select">Launch Decoder</span>
         </a>
+
+        <a href="eaton.html" class="brand-card eaton" style="text-decoration: none; color: inherit;">
+            <div class="brand-logo-area">
+                <span class="brand-eaton-text">Eaton</span>
+            </div>
+            <h3>Eaton Resilient Metallic Seals</h3>
+            <p>Decode C-Seals 61/62/63, E-Seals 66–69, and Boss C-Seals 80 from Eaton TF100-35D (October 2013).</p>
+            <span class="btn-select">Launch Decoder</span>
+        </a>
     </div>
 </div>
 
@@ -1102,9 +1131,9 @@
     <div class="container">
         <div class="stats-grid">
             <div class="stat-item">
-                <h3>5</h3>
+                <h3>6</h3>
                 <p>Manufacturers</p>
-                <small>Parker · HTMS · Technetics · Garlock · Trelleborg</small>
+                <small>Parker · HTMS · Technetics · Garlock · Trelleborg · Eaton</small>
             </div>
             <div class="stat-item">
                 <h3>35+</h3>
@@ -1189,6 +1218,19 @@
                 <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="trelleborg-preview-poster.webp" width="800" height="438" aria-label="Trelleborg Wills Rings Decoder Preview">
                     <source src="trelleborg-preview.webm" type="video/webm">
                     <source src="trelleborg-preview.mp4" type="video/mp4">
+                </video>
+            </div>
+        </a>
+
+        <a href="eaton.html" class="preview-item eaton">
+            <div class="preview-text">
+                <div class="preview-caption">Eaton PN Decoder Preview</div>
+                <div class="preview-btn">Launch Decoder</div>
+            </div>
+            <div class="preview-media">
+                <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="eaton-preview-poster.webp" width="800" height="438" aria-label="Eaton PN Decoder Preview">
+                    <source src="eaton-preview.webm" type="video/webm">
+                    <source src="eaton-preview.mp4" type="video/mp4">
                 </video>
             </div>
         </a>
