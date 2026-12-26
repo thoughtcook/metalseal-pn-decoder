@@ -10,13 +10,15 @@
     "deploy:preview": "vercel",
     "vercel:login": "vercel login",
     "vercel:status": "./scripts/vercel-status.sh",
-    "test": "echo \"No tests specified\" && exit 0"
+    "test": "node tests/technetics-decoder.test.js",
+    "test:technetics": "node tests/technetics-decoder.test.js"
   },
   "keywords": [
     "metal-seal",
     "decoder",
     "parker",
-    "htms"
+    "htms",
+    "technetics"
   ],
   "author": "Johnny",
   "license": "MIT",
