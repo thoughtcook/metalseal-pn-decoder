@@ -13,13 +13,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Metal Seal Part Number Decoder | The Industry Standard Tool</title>
-    <meta name="description" content="Free online tool to decode Parker, HTMS and other metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings with material specs, dimensions, and performance data. 35+ seal types supported.">
-    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, C-Ring specifications, O-Ring decoder, industrial seals, seal dimensions">
+    <meta name="description" content="Free online tool to decode Parker, HTMS, and Technetics metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, and Technetics machined static metal seals with material specs and dimensions.">
+    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Metal Seal Part Number Decoder | The Industry Standard Tool">
-    <meta property="og:description" content="Decode Parker, HTMS and other metal seal part numbers instantly. Get dimensions, materials, and performance data for 35+ seal types.">
+    <meta property="og:description" content="Decode Parker, HTMS, and Technetics metal seal part numbers instantly. Get dimensions, materials, and performance data.">
     <meta property="og:url" content="https://github.com/thoughtcook/metalseal-pn-decoder">
     <meta property="og:image" content="icon-512.png">
 
@@ -134,7 +134,7 @@
 
         .brand-card.parker { border-top-color: var(--parker-gold); }
         .brand-card.htms { border-top-color: var(--htms-blue); }
-        .brand-card.tech { border-top-color: var(--technetics-red); opacity: 0.6; cursor: not-allowed; }
+        .brand-card.tech { border-top-color: var(--technetics-red); }
 
         .brand-logo-area {
             height: 60px;
@@ -164,7 +164,8 @@
 
         .parker .btn-select { background: var(--parker-gold); color: #000; }
         .htms .btn-select { background: var(--htms-blue); color: #fff; }
-        .tech .btn-select { background: #ccc; color: #666; }
+        .tech .btn-select { background: var(--technetics-red); color: #fff; }
+        .brand-tech-text { color: var(--technetics-red); font-family: sans-serif; font-weight: 700; letter-spacing: 0.5px; }
 
         /* --- Decoder Application Area (Hidden by default) --- */
         #app-container {
@@ -953,14 +954,14 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
 
-        <div class="brand-card tech">
-            <div class="brand-logo-area" style="color:#ccc; font-size:1.5rem;">
-                Technetics
+        <a href="technetics.html" class="brand-card tech" style="text-decoration: none; color: inherit;">
+            <div class="brand-logo-area">
+                <span class="brand-tech-text">Technetics</span>
             </div>
             <h3>Technetics Group</h3>
-            <p>Decoder for HELICOFLEX® and C-Flex seals.</p>
-            <span class="btn-select">Coming Soon</span>
-        </div>
+            <p>Decode Machined Static Metal Seals (Series 1100, 8100, 9100, 9200, 9300).</p>
+            <span class="btn-select">Launch Decoder</span>
+        </a>
     </div>
 </div>
 
