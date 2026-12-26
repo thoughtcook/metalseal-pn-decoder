@@ -1,14 +1,15 @@
 # Metal Seal Part Number Decoder
 
-> Free browser-based tool for engineers to decode industrial metal seal part numbers from Parker, HTMS, Technetics Group, and Garlock Helicoflex. Instant dimensions, materials, coatings, and catalog-scoped reference data. Site: https://www.metalseal-pn-decoder.com/
+> Free browser-based tool for engineers to decode industrial metal seal part numbers from Parker, HTMS, Technetics Group, Garlock Helicoflex, and Trelleborg Wills Rings®. Instant dimensions, materials, coatings, and catalog-scoped reference data. Site: https://www.metalseal-pn-decoder.com/
 
 ## Decoders
 
-- [Home](https://www.metalseal-pn-decoder.com/): Manufacturer selection for all four decoders
+- [Home](https://www.metalseal-pn-decoder.com/): Manufacturer selection for all five decoders
 - [Parker Engineered Seals](https://www.metalseal-pn-decoder.com/parker.html): C-Rings, Spring C-Rings, E-Rings, O-Rings, U-Rings, Wire Rings, Axial C-Rings (English E / Metric M series)
 - [High Tech Metal Seals (HTMS)](https://www.metalseal-pn-decoder.com/htms.html): Resilient metal seals including CI/CE, OVI/OVE, JCE, and related types
 - [Technetics Group](https://www.metalseal-pn-decoder.com/technetics.html): Machined Static Metal Seals series 1100, 8100/8101, 9100/9101, 9200/9201, 9300/9301
 - [Garlock Helicoflex](https://www.metalseal-pn-decoder.com/garlock.html): Metal O-Rings only (Catalog Reference MOR 4)
+- [Trelleborg Wills Rings®](https://www.metalseal-pn-decoder.com/trelleborg.html): Wills Rings O (MOT/MOV/MOW) and C (MCX/MCY), metric and inch (Tables 19–20 & 24–25)
 
 Shareable deep links: append `?pn=<part_number>` to any brand decoder URL (canonical URLs stay clean without the query string).
 
@@ -53,6 +54,17 @@ Example syntax: `U2312-03625SEA`
 
 **Catalog citation in tool:** Garlock Helicoflex Metal O-Rings — Catalog Reference MOR 4.
 
+### Trelleborg Wills Rings®
+`[MOT|MOV|MOW|MCX|MCY][wall][G|R|S|L][dddd][quality -|K|A][1][material][optional plating][C treatment 1–5]`
+
+Example syntax: `MOTCG1000-1HS`
+
+**Covered:** Wills Rings O (gas-filled MOT; vented ID MOV; vented OD MOW) and Wills Rings C (internal MCX; external MCY), metric (G/R) and inch (S/L).
+
+**Not covered:** Metric diameters above 999.9 mm (no printed encoding); G↔R conversion is not computed.
+
+**Catalog citation in tool:** Trelleborg Sealing Solutions — Wills Rings®, Edition April 2025, Version 9900247GBGA0425, Tables 19–20 & 24–25.
+
 ## Verified worked examples (UI sample buttons)
 
 ### Parker
@@ -78,6 +90,15 @@ Example syntax: `U2312-03625SEA`
 - `U6312-03625PFD` — Alloy X-750, PF type, Teflon D
 - `U8312-03625SON` — SS 316, SO type, uncoated N
 - `U8420-05000SON` — SS 316, 1/8" tubing, .020" medium wall, SO type, uncoated N
+
+### Trelleborg
+- `MOTCG1000-1HS` — Metric O gas-filled; groove Ød7 100.00 mm; 316L; silver 3 layers
+- `MOTBR0698-1ER` — Metric O; ring Øda 69.80 mm; AISI 321; silver 1 layer
+- `MOTOG1500K1HS` — Metric O thin-wall; X-Ray quality K; groove 150.00 mm
+- `MCXCG1500-1NU2` — Metric C internal; X750; silver 2 layers; treatment 2
+- `MCYOR1050-1LR2` — Metric C external; 718; silver 1 layer; treatment 2
+- `MOTBS1000-1HS` — Inch O; ring Øda 1.000"; 316L; silver 3 layers
+- `MCXCS5000-1NU2` — Inch C; ring Øda 5.000"; X750; silver 2 layers; treatment 2
 
 ## Optional features on decoder pages
 - Five UI languages: English, Chinese, Russian, French, Spanish (localStorage preference)

@@ -10,11 +10,13 @@
     "deploy:preview": "vercel",
     "vercel:login": "vercel login",
     "vercel:status": "./scripts/vercel-status.sh",
-    "test": "node tests/technetics-decoder.test.js && node tests/garlock-decoder.test.js && node tests/seo-geo.test.js",
+    "test": "node tests/technetics-decoder.test.js && node tests/garlock-decoder.test.js && node tests/trelleborg-decoder.test.js && node tests/seo-geo.test.js",
     "test:technetics": "node tests/technetics-decoder.test.js",
     "test:garlock": "node tests/garlock-decoder.test.js",
     "test:seo": "node tests/seo-geo.test.js",
-    "record:garlock-preview": "node scripts/record-garlock-preview.mjs"
+    "record:garlock-preview": "node scripts/record-garlock-preview.mjs",
+    "test:trelleborg": "node tests/trelleborg-decoder.test.js",
+    "record:trelleborg-preview": "node scripts/record-trelleborg-preview.mjs"
   },
   "keywords": [
     "metal-seal",
@@ -22,7 +24,9 @@
     "parker",
     "htms",
     "technetics",
-    "garlock"
+    "garlock",
+    "trelleborg",
+    "wills-rings"
   ],
   "author": "Johnny",
   "license": "MIT",
