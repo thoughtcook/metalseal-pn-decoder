@@ -205,7 +205,19 @@
             transition: all 0.2s;
         }
         .decode-btn:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
-        .examples { text-align: center; margin-bottom: 18px; font-size: 0.9em; color: #666; line-height: 1.8; }
+        .examples { text-align: center; margin-bottom: 10px; font-size: 0.9em; color: #666; line-height: 1.8; }
+        .decode-counter {
+            text-align: center;
+            margin: 0 0 18px;
+            font-size: 0.85em;
+            color: #888;
+            letter-spacing: 0.01em;
+        }
+        .decode-counter-value {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-left: 0.3em;
+        }
         .example-link {
             color: var(--secondary-color);
             cursor: pointer;
@@ -592,6 +604,7 @@
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/garlock-decoder.js"></script>
+    <script src="js/decode-counter.js"></script>
 </head>
 <body data-translation-file="garlock">
 
@@ -641,6 +654,10 @@
                 <span class="example-link" onclick="fillExample('U8312-03625SON')" data-i18n="exampleSO">U8312-03625SON</span>
                 <span class="example-link" onclick="fillExample('U8420-05000SON')" data-i18n="exampleTubing4">U8420-05000SON</span>
             </div>
+            <p id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+                <span data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                <strong class="decode-counter-value" id="decodeCounterValue">—</strong>
+            </p>
 
             <div id="errorMsg" class="error-msg"></div>
             <div id="warnBanner" class="warn-banner"></div>
@@ -1021,13 +1038,27 @@
         if (el) el.textContent = text == null ? '' : String(text);
     }
 
+    const decodeCounter = (typeof DecodeCounter !== 'undefined')
+        ? DecodeCounter.mount({
+            brand: 'garlock',
+            root: '#decodeCounter',
+            valueEl: '#decodeCounterValue',
+            getLanguage: function () {
+                if (typeof I18n !== 'undefined' && I18n.currentLang) return I18n.currentLang;
+                return 'en';
+            }
+        })
+        : null;
+
     function fillExample(val) {
         const input = document.getElementById('garlockInput');
         input.value = val;
         decodeGarlockUI();
     }
 
-    function decodeGarlockUI() {
+    function decodeGarlockUI(options) {
+        const opts = options || {};
+        const shouldRecord = opts.record !== false;
         const input = document.getElementById('garlockInput').value;
         const errorDiv = document.getElementById('errorMsg');
         const warnDiv = document.getElementById('warnBanner');
@@ -1128,10 +1159,16 @@
         }
 
         resultDiv.style.display = 'block';
-        saveQueryToDatabase(currentPartNumber, 'garlock', result);
+        if (shouldRecord) {
+            saveQueryToDatabase(currentPartNumber, 'garlock', result);
+        }
     }
 
     async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        if (decodeCounter) {
+            await decodeCounter.recordSuccessfulDecode(partNumber, decodedData);
+            return;
+        }
         try {
             const currentLang = (typeof I18n !== 'undefined' && I18n.currentLang) ? I18n.currentLang : 'en';
             await fetch('/api/save-query.js', {
@@ -1290,7 +1327,7 @@
         const resultDiv = document.getElementById('result');
         const input = document.getElementById('garlockInput');
         if (resultDiv && resultDiv.style.display !== 'none' && input && input.value.trim()) {
-            decodeGarlockUI();
+            decodeGarlockUI({ record: false });
         }
     });
 

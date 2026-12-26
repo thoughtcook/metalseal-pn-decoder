@@ -52,5 +52,6 @@
   "labelPhone": "Teléfono",
   "placeholderPhone": "+34 600 000 000",
   "btnCancel": "Cancelar",
-  "btnSubmit": "Enviar consulta"
+  "btnSubmit": "Enviar consulta",
+  "decodeCounterLabel": "Números de pieza decodificados:"
 }

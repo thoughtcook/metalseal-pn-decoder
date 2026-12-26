@@ -64,5 +64,6 @@
   "labelPhone": "Phone",
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Cancel",
-  "btnSubmit": "Submit Inquiry"
+  "btnSubmit": "Submit Inquiry",
+  "decodeCounterLabel": "Part numbers decoded:"
 }

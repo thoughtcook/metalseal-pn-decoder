@@ -72,5 +72,6 @@
   "labelPhone": "Телефон",
   "placeholderPhone": "+7 xxx xxx xxxx",
   "btnCancel": "Отмена",
-  "btnSubmit": "Отправить"
+  "btnSubmit": "Отправить",
+  "decodeCounterLabel": "Расшифровано номеров:"
 }

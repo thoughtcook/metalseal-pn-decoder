@@ -57,5 +57,6 @@
   "labelPhone": "电话",
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "取消",
-  "btnSubmit": "提交询价"
+  "btnSubmit": "提交询价",
+  "decodeCounterLabel": "已解读型号数："
 }
