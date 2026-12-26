@@ -743,15 +743,22 @@
                     <div class="value" id="res_scope"></div>
                 </div>
 
-                <div class="action-buttons">
-                    <button type="button" class="btn-action btn-export-pdf" onclick="exportToPDF()">
-                        <span>📄</span>
-                        <span data-i18n="btnExportPDF">Export PDF</span>
+                <div class="action-buttons" style="flex-direction: column; align-items: center; gap: 15px;">
+                    <button id="btnConvertSonkit" type="button" class="btn-action" onclick="handleSonkitConvert()" style="width: 100%; max-width: 400px; background: #e0f2f1; color: #00695c; border: 2px solid #b2dfdb; justify-content: center;">
+                        <span id="sonkitBtnIcon">🔄</span>
+                        <span id="sonkitBtnText" data-i18n="btnConvertSonkit">Convert to Sonkit PN</span>
                     </button>
-                    <button type="button" class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
-                        <span>✉️</span>
-                        <span data-i18n="btnSendInquiry">Send Inquiry</span>
-                    </button>
+                    <div id="sonkitNote" class="desc" style="display:none; max-width: 520px; text-align: center; margin: 0;"></div>
+                    <div style="display: flex; gap: 15px; width: 100%; justify-content: center; flex-wrap: wrap;">
+                        <button type="button" class="btn-action btn-export-pdf" onclick="exportToPDF()">
+                            <span>📄</span>
+                            <span data-i18n="btnExportPDF">Export PDF</span>
+                        </button>
+                        <button type="button" class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
+                            <span>✉️</span>
+                            <span data-i18n="btnSendInquiry">Send Inquiry</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -918,10 +925,95 @@
 <script>
     let lastDecode = null;
     let currentPartNumber = '';
+    window.currentSonkitPN = '';
 
     function t(key) {
         if (typeof I18n !== 'undefined' && I18n.t) return I18n.t(key);
         return key;
+    }
+
+    function resetSonkitConvertButton() {
+        const sonkitBtnText = document.getElementById('sonkitBtnText');
+        const sonkitBtnIcon = document.getElementById('sonkitBtnIcon');
+        const sonkitNote = document.getElementById('sonkitNote');
+        if (sonkitBtnText) {
+            sonkitBtnText.setAttribute('data-i18n', 'btnConvertSonkit');
+            sonkitBtnText.innerText = t('btnConvertSonkit') || 'Convert to Sonkit PN';
+        }
+        if (sonkitBtnIcon) sonkitBtnIcon.innerText = '🔄';
+        if (sonkitNote) {
+            sonkitNote.style.display = 'none';
+            sonkitNote.textContent = '';
+        }
+        window.currentSonkitPN = '';
+    }
+
+    function handleSonkitConvert() {
+        const btn = document.getElementById('btnConvertSonkit');
+        const icon = document.getElementById('sonkitBtnIcon');
+        const text = document.getElementById('sonkitBtnText');
+        const noteEl = document.getElementById('sonkitNote');
+
+        if (window.currentSonkitPN && text.innerText === window.currentSonkitPN) {
+            navigator.clipboard.writeText(window.currentSonkitPN).then(function () {
+                icon.innerText = '✅';
+                const oldBg = btn.style.background;
+                btn.style.background = '#c8e6c9';
+                setTimeout(function () {
+                    icon.innerText = '📋';
+                    btn.style.background = oldBg;
+                }, 1000);
+            }).catch(function (err) {
+                console.error('Failed to copy text: ', err);
+            });
+            return;
+        }
+
+        const partNumberInput = document.getElementById('garlockInput').value.trim();
+        if (!partNumberInput) {
+            alert(t('errorMessage') || 'Please enter and decode a Garlock Part Number first.');
+            return;
+        }
+
+        const converted = GarlockDecoder.generateSonkitPN(partNumberInput);
+        if (!converted || !converted.ok || !converted.pn) {
+            alert((converted && converted.error) || t('errorMessage'));
+            return;
+        }
+
+        window.currentSonkitPN = converted.pn;
+        icon.innerText = '📋';
+        text.innerText = converted.pn;
+        text.removeAttribute('data-i18n');
+
+        const noteParts = [];
+        if (converted.unmapped && converted.unmapped.length) {
+            noteParts.push(t('sonkitUnmappedPrefix') || 'Confirm with Sonkit:');
+            converted.unmapped.forEach(function (u) {
+                noteParts.push((u.garlockCode || '') + ' — ' + (u.reason || ''));
+            });
+        }
+        // Surface mapping caveats (PF→OP, OE size OD) but skip the always-on HT default note
+        if (converted.notes && converted.notes.length) {
+            converted.notes.forEach(function (n) {
+                if (/Heat treatment defaults to AH/i.test(n)) return;
+                noteParts.push(n);
+            });
+        }
+        if (noteEl) {
+            if (noteParts.length) {
+                noteEl.textContent = noteParts.join(' ');
+                noteEl.style.display = 'block';
+            } else {
+                noteEl.textContent = '';
+                noteEl.style.display = 'none';
+            }
+        }
+
+        btn.style.transform = 'scale(1.02)';
+        setTimeout(function () {
+            btn.style.transform = 'scale(1)';
+        }, 200);
     }
 
     function setText(id, text) {
@@ -945,6 +1037,7 @@
         warnDiv.textContent = '';
         resultDiv.style.display = 'none';
         lastDecode = null;
+        resetSonkitConvertButton();
 
         const result = GarlockDecoder.decodeGarlock(input);
         if (!result.ok) {

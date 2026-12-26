@@ -31,6 +31,8 @@
   "warnCoating": "Coating code is not listed in MOR 4 — contact engineering.",
   "unitMetric": "Metric",
   "unitImperial": "Imperial",
+  "btnConvertSonkit": "Convert to Sonkit PN",
+  "sonkitUnmappedPrefix": "Confirm with Sonkit:",
   "btnExportPDF": "Export PDF",
   "btnSendInquiry": "Send Inquiry",
   "inquiryModalTitle": "Send Inquiry",

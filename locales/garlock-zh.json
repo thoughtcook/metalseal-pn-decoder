@@ -31,6 +31,8 @@
   "warnCoating": "镀层代码未在 MOR 4 中列出 — 请联系工程部门。",
   "unitMetric": "公制",
   "unitImperial": "英制",
+  "btnConvertSonkit": "转换为 Sonkit 料号",
+  "sonkitUnmappedPrefix": "请与 Sonkit 确认：",
   "btnExportPDF": "导出 PDF",
   "btnSendInquiry": "发送询价",
   "inquiryModalTitle": "发送询价",

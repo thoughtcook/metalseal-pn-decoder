@@ -31,6 +31,8 @@
   "warnCoating": "Код покрытия не указан в MOR 4 — обратитесь в инженерный отдел.",
   "unitMetric": "Метрическая",
   "unitImperial": "Дюймовая",
+  "btnConvertSonkit": "Преобразовать в Sonkit PN",
+  "sonkitUnmappedPrefix": "Подтвердите у Sonkit:",
   "btnExportPDF": "Экспорт PDF",
   "btnSendInquiry": "Отправить запрос",
   "inquiryModalTitle": "Отправить запрос",

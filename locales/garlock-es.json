@@ -31,6 +31,8 @@
   "warnCoating": "Código de revestimiento no listado en MOR 4 — contacte a ingeniería.",
   "unitMetric": "Métrico",
   "unitImperial": "Imperial",
+  "btnConvertSonkit": "Convertir a Sonkit PN",
+  "sonkitUnmappedPrefix": "Confirme con Sonkit:",
   "btnExportPDF": "Exportar PDF",
   "btnSendInquiry": "Enviar consulta",
   "inquiryModalTitle": "Enviar consulta",
