@@ -36,3 +36,6 @@ Temporary Items
 
 # Local recording scratch
 .tmp-preview-record/
+
+# Dependencies
+node_modules/
