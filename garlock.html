@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EG5JYXY44"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9EG5JYXY44');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garlock Helicoflex Metal O-Rings Part Number Decoder (MOR 4)</title>
+    <meta name="description" content="Decode Garlock Helicoflex Metal O-Ring part numbers from Catalog Reference MOR 4. Instant lookup of materials, tubing OD, wall thickness, load class, type, and coatings.">
+    <meta name="keywords" content="Garlock decoder, Helicoflex, Metal O-Ring, MOR 4, Garlock part number, metal seal decoder">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Garlock Helicoflex Metal O-Rings Part Number Decoder (MOR 4)">
+    <meta property="og:description" content="Decode Garlock Helicoflex Metal O-Rings from Catalog Reference MOR 4 — materials, tubing, wall, type, and coatings.">
+    <meta property="og:url" content="https://www.metalseal-pn-decoder.com/garlock.html">
+    <meta property="og:image" content="icon-512.png">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <style>
+        :root {
+            --primary-color: #059669;
+            --primary-dark: #047857;
+            --secondary-color: #0d9488;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #e1e4e8;
+            --header-bg: #2c3e50;
+            --warn-bg: #fff8e6;
+            --warn-border: #f0d78c;
+            --warn-text: #8a6d1b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .logo img {
+            height: 40px;
+            width: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .logo span { color: #ddd; font-weight: 300; }
+        .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 12px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary-color); }
+        .back-home-btn {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-left: 0 !important;
+        }
+        .back-home-btn:hover { background-color: rgba(255,255,255,0.2); }
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #065f46 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 0;
+        }
+        .hero h1 { margin: 0; font-size: 2rem; font-weight: 300; }
+        .hero p { margin-top: 10px; font-size: 1.1rem; opacity: 0.9; }
+        .main-content {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 80px);
+        }
+        .decoder-wrapper { padding: 20px; display: flex; justify-content: center; }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary-color);
+        }
+        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        input[type="text"]#garlockInput {
+            flex: 1;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        input[type="text"]#garlockInput:focus { border-color: var(--secondary-color); }
+        .decode-btn {
+            padding: 0 35px;
+            font-size: 18px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .decode-btn:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
+        .examples { text-align: center; margin-bottom: 18px; font-size: 0.9em; color: #666; line-height: 1.8; }
+        .example-link {
+            color: var(--secondary-color);
+            cursor: pointer;
+            margin: 0 6px;
+            text-decoration: none;
+            border-bottom: 1px dashed var(--secondary-color);
+            white-space: nowrap;
+        }
+        .example-link:hover { border-bottom-style: solid; }
+        .catalog-cite {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .catalog-cite a { color: var(--primary-color); font-weight: 600; }
+        .error-msg {
+            background: #fde8e8;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            border: 1px solid #cbd5e0;
+            display: none;
+        }
+        .warn-banner {
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            border: 1px solid var(--warn-border);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin: 12px 0 0;
+            font-size: 0.9em;
+            display: none;
+        }
+        .result-section { display: none; animation: slideUp 0.4s ease-out; }
+        .section-header {
+            background: #f8f9fa;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border-left: 5px solid var(--primary-color);
+            font-weight: 700;
+            color: #2c3e50;
+            border-bottom: 1px solid var(--border-color);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-radius: 0 6px 6px 0;
+        }
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1.4fr 2fr;
+            padding: 14px 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        .label { font-weight: 600; color: #555; font-size: 0.95em; }
+        .value { color: #222; }
+        .highlight { color: var(--primary-color); font-weight: bold; }
+        .desc { font-size: 0.85em; color: #666; margin-left: 8px; }
+        .unit-container { display: flex; gap: 15px; margin-top: 5px; flex-wrap: wrap; }
+        .unit-box {
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.95em;
+            border: 1px solid #e2e8f0;
+            min-width: 100px;
+        }
+        .unit-label {
+            font-size: 0.75em;
+            color: #64748b;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .tag {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .tag-green { background: #d1fae5; color: #065f46; }
+        .tag-gray { background: #eceff1; color: #546e7a; }
+        .tag-warn { background: #fef3c7; color: #92400e; }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-action {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-export-pdf {
+            background: white;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+        .btn-export-pdf:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+            transform: translateY(-2px);
+        }
+        .btn-send-inquiry {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        .btn-send-inquiry:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9998;
+            backdrop-filter: blur(3px);
+        }
+        .modal-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 { margin: 0; color: var(--header-bg); font-size: 1.3rem; }
+        .modal-close {
+            background: none; border: none; font-size: 1.8rem; color: #999;
+            cursor: pointer; width: 30px; height: 30px; border-radius: 50%;
+        }
+        .modal-body { padding: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 6px; font-weight: 600; color: #333; font-size: 0.9rem; }
+        .form-label .required { color: #c62828; margin-left: 3px; }
+        .form-label .optional { color: #999; font-weight: 400; font-size: 0.85rem; margin-left: 5px; }
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+        .form-input:focus { outline: none; border-color: var(--primary-color); }
+        .part-number-list {
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px;
+            background: #fafafa;
+        }
+        .part-number-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .part-number-item input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .part-number-item input:first-child { flex: 2; }
+        .part-number-item button {
+            background: #f44336; color: white; border: none; border-radius: 4px;
+            padding: 6px 12px; cursor: pointer; font-size: 0.85rem;
+        }
+        .btn-add-part {
+            background: #4caf50; color: white; border: none; border-radius: 4px;
+            padding: 8px 16px; cursor: pointer; font-size: 0.9rem; margin-top: 5px;
+        }
+        .recaptcha-container { margin: 20px 0; display: flex; justify-content: center; }
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .btn-submit {
+            background: var(--primary-color); color: #fff; border: none;
+            padding: 12px 30px; border-radius: 50px; font-size: 0.95rem;
+            font-weight: 600; cursor: pointer;
+        }
+        .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+        .btn-cancel {
+            background: white; color: #666; border: 2px solid #ddd;
+            padding: 12px 30px; border-radius: 50px; font-size: 0.95rem;
+            font-weight: 600; cursor: pointer;
+        }
+        #language-switcher {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .lang-btn {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            color: #333;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .lang-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        .lang-flag { font-size: 16px; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 12px; padding: 1rem; }
+            .nav-links { justify-content: center; }
+            .input-group { flex-direction: column; }
+            .decode-btn { padding: 14px; width: 100%; }
+            .grid-row { grid-template-columns: 1fr; gap: 6px; }
+            .hero h1 { font-size: 1.5rem; }
+        }
+    </style>
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/garlock-decoder.js"></script>
+</head>
+<body data-translation-file="garlock">
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="icon-192.png" alt="MetalSeal Decoder Icon">
+        MetalSeal<span>PN Decoder</span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html" class="back-home-btn">← Back to Home</a>
+        <a href="parker.html">Parker Decoder</a>
+        <a href="htms.html">HTMS Decoder</a>
+        <a href="technetics.html">Technetics Decoder</a>
+    </nav>
+</header>
+
+<div class="main-content">
+    <div class="hero">
+        <h1 data-i18n="pageTitle">Garlock Helicoflex Metal O-Rings Decoder (MOR 4)</h1>
+        <p data-i18n="pageSubtitle">Decode commercial Metal O-Ring part numbers from Catalog Reference MOR 4</p>
+    </div>
+
+    <div id="language-switcher">
+        <a href="#" class="lang-btn" data-lang="en"><span class="lang-flag">🇬🇧</span> English</a>
+        <a href="#" class="lang-btn" data-lang="zh"><span class="lang-flag">🇨🇳</span> 中文</a>
+        <a href="#" class="lang-btn" data-lang="ru"><span class="lang-flag">🇷🇺</span> Русский</a>
+        <a href="#" class="lang-btn" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</a>
+        <a href="#" class="lang-btn" data-lang="es"><span class="lang-flag">🇪🇸</span> Español</a>
+    </div>
+
+    <div class="decoder-wrapper">
+        <div class="container">
+            <div class="catalog-cite">
+                <span data-i18n="catalogCiteLabel">Official catalog:</span>
+                <strong data-i18n="catalogCiteLink">Garlock Helicoflex Metal O-Rings — Catalog Reference MOR 4</strong>
+                <span data-i18n="catalogCiteNote"> — Commercial O-Ring Specification (PDF page 8). Metal C-Rings (MCR 2A) are not covered (no published positional code table).</span>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="garlockInput" data-i18n="inputPlaceholder" placeholder="U2312-03625SEA" autocomplete="off" spellcheck="false">
+                <button type="button" class="decode-btn" onclick="decodeGarlockUI()" data-i18n="decodeButton">Decode Now</button>
+            </div>
+            <div class="examples">
+                <span data-i18n="examplesLabel">Try catalog examples:</span>
+                <span class="example-link" onclick="fillExample('U2312-03625SEA')" data-i18n="exampleVerbatim">U2312-03625SEA</span>
+                <span class="example-link" onclick="fillExample('U6312-03625PFD')" data-i18n="examplePF">U6312-03625PFD</span>
+                <span class="example-link" onclick="fillExample('U8312-03625SON')" data-i18n="exampleSO">U8312-03625SON</span>
+                <span class="example-link" onclick="fillExample('U8420-05000SON')" data-i18n="exampleTubing4">U8420-05000SON</span>
+            </div>
+
+            <div id="errorMsg" class="error-msg"></div>
+            <div id="warnBanner" class="warn-banner"></div>
+
+            <div id="result" class="result-section">
+                <div class="section-header" data-i18n="section1Title">1. Seal Type &amp; Size</div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelPrefix">Prefix</div>
+                    <div class="value">
+                        <span id="res_prefix" class="highlight"></span>
+                        <span id="res_prefix_name" class="desc"></span>
+                    </div>
+                </div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelCanonical">Canonical PN</div>
+                    <div class="value"><span id="res_canonical" class="highlight"></span></div>
+                </div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelTubingOd">Tubing OD (Thirty Seconds)</div>
+                    <div class="value">
+                        <span id="res_tubing_code" class="highlight"></span>
+                        <span id="res_tubing_frac" class="desc"></span>
+                        <div class="unit-container">
+                            <div class="unit-box">
+                                <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                                <span id="res_tubing_in" style="font-weight:bold; color:#059669;"></span>
+                            </div>
+                            <div class="unit-box">
+                                <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                                <span id="res_tubing_mm"></span> mm
+                            </div>
+                        </div>
+                        <div id="res_tubing_note" class="desc" style="margin-left:0; margin-top:6px;"></div>
+                    </div>
+                </div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelWall">Wall Thickness (Thousandths)</div>
+                    <div class="value">
+                        <span id="res_wall_code" class="highlight"></span>
+                        <div class="unit-container">
+                            <div class="unit-box">
+                                <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                                <span id="res_wall_in" style="font-weight:bold; color:#059669;"></span>
+                            </div>
+                            <div class="unit-box">
+                                <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                                <span id="res_wall_mm"></span> mm
+                            </div>
+                        </div>
+                        <span id="res_load_class" class="tag tag-green"></span>
+                    </div>
+                </div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelOd">Metal O-Ring OD</div>
+                    <div class="value">
+                        <span id="res_od_code" class="highlight"></span>
+                        <div class="unit-container">
+                            <div class="unit-box">
+                                <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                                <span id="res_od_in" style="font-weight:bold; color:#059669;"></span>
+                            </div>
+                            <div class="unit-box">
+                                <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                                <span id="res_od_mm"></span> mm
+                            </div>
+                        </div>
+                        <div id="res_od_note" class="desc" style="margin-left:0; margin-top:6px;"></div>
+                    </div>
+                </div>
+
+                <div class="section-header" data-i18n="section2Title">2. Material, Type &amp; Coating</div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelMaterial">Material</div>
+                    <div class="value">
+                        <span id="res_mat_code" class="highlight"></span>
+                        <span id="res_mat_name" class="desc"></span>
+                        <span id="res_mat_flag" class="tag tag-warn" style="display:none;"></span>
+                    </div>
+                </div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelType">Type</div>
+                    <div class="value">
+                        <span id="res_type_code" class="highlight"></span>
+                        <span id="res_type_name" class="desc"></span>
+                        <div id="res_type_guidance" class="desc" style="margin-left:0; margin-top:6px; display:block;"></div>
+                        <span id="res_type_flag" class="tag tag-warn" style="display:none;"></span>
+                    </div>
+                </div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelCoating">Coating / Plating</div>
+                    <div class="value">
+                        <span id="res_coat_code" class="highlight"></span>
+                        <span id="res_coat_name" class="desc"></span>
+                        <span id="res_coat_thick" class="tag tag-gray"></span>
+                        <span id="res_coat_flag" class="tag tag-warn" style="display:none;"></span>
+                    </div>
+                </div>
+                <div class="grid-row">
+                    <div class="label" data-i18n="labelScope">Catalog Scope</div>
+                    <div class="value" id="res_scope"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-action btn-export-pdf" onclick="exportToPDF()">
+                        <span>📄</span>
+                        <span data-i18n="btnExportPDF">Export PDF</span>
+                    </button>
+                    <button type="button" class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
+                        <span>✉️</span>
+                        <span data-i18n="btnSendInquiry">Send Inquiry</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="inquiryModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 data-i18n="inquiryModalTitle">Send Inquiry</h3>
+            <button type="button" class="modal-close" onclick="closeInquiryModal()">&times;</button>
+        </div>
+        <form id="inquiryForm" onsubmit="submitInquiry(event)">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelPartNumbers">Part Numbers &amp; Quantities</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div class="part-number-list" id="partNumberList">
+                        <div class="part-number-item">
+                            <input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>
+                            <input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>
+                            <button type="button" onclick="removePartNumber(this)" style="visibility: hidden;">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-part" onclick="addPartNumber()" data-i18n="btnAddPartNumber">+ Add Another Part Number</button>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="labelCompanyName">Company Name</span><span class="required">*</span></label>
+                    <input type="text" name="company_name" class="form-input" required data-i18n-placeholder="placeholderCompanyName">
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="labelContactName">Contact Name</span><span class="required">*</span></label>
+                    <input type="text" name="contact_name" class="form-input" required data-i18n-placeholder="placeholderContactName">
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="labelPosition">Position</span><span class="optional" data-i18n="labelOptional">(Optional)</span></label>
+                    <input type="text" name="contact_position" class="form-input" data-i18n-placeholder="placeholderPosition">
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="labelEmail">Email</span><span class="required">*</span></label>
+                    <input type="email" name="email" class="form-input" required data-i18n-placeholder="placeholderEmail">
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span data-i18n="labelPhone">Phone</span><span class="optional" data-i18n="labelOptional">(Optional)</span></label>
+                    <input type="tel" name="phone" class="form-input" data-i18n-placeholder="placeholderPhone">
+                </div>
+                <div class="recaptcha-container">
+                    <div class="g-recaptcha" data-sitekey="6LeU9iIsAAAAABJTULfVUgZJ6Dm_9jXf5Mk_1HMG"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeInquiryModal()" data-i18n="btnCancel">Cancel</button>
+                <button type="submit" class="btn-submit" data-i18n="btnSubmit">Submit Inquiry</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let lastDecode = null;
+    let currentPartNumber = '';
+
+    function t(key) {
+        if (typeof I18n !== 'undefined' && I18n.t) return I18n.t(key);
+        return key;
+    }
+
+    function setText(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text == null ? '' : String(text);
+    }
+
+    function fillExample(val) {
+        const input = document.getElementById('garlockInput');
+        input.value = val;
+        decodeGarlockUI();
+    }
+
+    function decodeGarlockUI() {
+        const input = document.getElementById('garlockInput').value;
+        const errorDiv = document.getElementById('errorMsg');
+        const warnDiv = document.getElementById('warnBanner');
+        const resultDiv = document.getElementById('result');
+        errorDiv.style.display = 'none';
+        warnDiv.style.display = 'none';
+        warnDiv.textContent = '';
+        resultDiv.style.display = 'none';
+        lastDecode = null;
+
+        const result = GarlockDecoder.decodeGarlock(input);
+        if (!result.ok) {
+            errorDiv.innerHTML = '<strong>' + t('errorTitle') + '</strong> ' + (result.error || t('errorMessage'));
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        lastDecode = result;
+        currentPartNumber = String(input).trim();
+
+        setText('res_prefix', result.prefix);
+        setText('res_prefix_name', result.prefixName);
+        setText('res_canonical', result.canonical);
+
+        setText('res_tubing_code', result.tubingOdCode);
+        setText('res_tubing_frac', result.tubingOdFraction);
+        setText('res_tubing_in', result.tubingOdInches);
+        setText('res_tubing_mm', result.tubingOdMm);
+        setText('res_tubing_note', result.tubingOdNote || (result.tubingOdInStandardTable ? '' : ''));
+
+        setText('res_wall_code', result.wallCode);
+        setText('res_wall_in', result.wallInches);
+        setText('res_wall_mm', result.wallMm);
+        const loadEl = document.getElementById('res_load_class');
+        if (result.loadClass) {
+            loadEl.textContent = t('labelLoadClass') + ': ' + result.loadClass;
+            loadEl.style.display = '';
+        } else {
+            loadEl.textContent = '';
+            loadEl.style.display = 'none';
+        }
+
+        setText('res_od_code', result.odCode);
+        setText('res_od_in', result.odInches);
+        setText('res_od_mm', result.odMm);
+        setText('res_od_note', result.odNote || '');
+
+        setText('res_mat_code', result.materialCode);
+        setText('res_mat_name', result.material);
+        const matFlag = document.getElementById('res_mat_flag');
+        if (!result.materialListed) {
+            matFlag.textContent = t('flagUnlisted');
+            matFlag.style.display = '';
+        } else {
+            matFlag.style.display = 'none';
+        }
+
+        setText('res_type_code', result.typeCode);
+        setText('res_type_name', result.type);
+        setText('res_type_guidance', result.typeGuidance || '');
+        const typeFlag = document.getElementById('res_type_flag');
+        if (!result.typeListed) {
+            typeFlag.textContent = t('flagUnlisted');
+            typeFlag.style.display = '';
+        } else {
+            typeFlag.style.display = 'none';
+        }
+
+        setText('res_coat_code', result.coatingCode);
+        setText('res_coat_name', result.coating);
+        const thickEl = document.getElementById('res_coat_thick');
+        if (result.coatingThicknessIn) {
+            thickEl.textContent = result.coatingThicknessIn + (result.coatingThicknessMm ? ' (' + result.coatingThicknessMm + ')' : '');
+            thickEl.style.display = '';
+        } else {
+            thickEl.textContent = '';
+            thickEl.style.display = 'none';
+        }
+        const coatFlag = document.getElementById('res_coat_flag');
+        if (!result.coatingListed) {
+            coatFlag.textContent = t('flagUnlisted');
+            coatFlag.style.display = '';
+        } else {
+            coatFlag.style.display = 'none';
+        }
+
+        setText('res_scope', result.scopeNote || '');
+
+        const warnings = [];
+        if (!result.materialListed) warnings.push(t('warnMaterial'));
+        if (!result.typeListed) warnings.push(t('warnType'));
+        if (!result.coatingListed) warnings.push(t('warnCoating'));
+        if (result.tubingOdNote) warnings.push(result.tubingOdNote);
+        if (warnings.length) {
+            warnDiv.textContent = warnings.join(' ');
+            warnDiv.style.display = 'block';
+        }
+
+        resultDiv.style.display = 'block';
+        saveQueryToDatabase(currentPartNumber, 'garlock', result);
+    }
+
+    async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        try {
+            const currentLang = (typeof I18n !== 'undefined' && I18n.currentLang) ? I18n.currentLang : 'en';
+            await fetch('/api/save-query.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    part_number: partNumber,
+                    decoder_type: decoderType,
+                    language: currentLang,
+                    decoded_data: decodedData
+                })
+            });
+        } catch (e) {
+            console.warn('Error saving query:', e);
+        }
+    }
+
+    function exportToPDF() {
+        if (!lastDecode || !window.jspdf) {
+            alert(t('errorMessage'));
+            return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const pn = document.getElementById('garlockInput').value.trim();
+        let y = 20;
+        doc.setFontSize(16);
+        doc.text('Garlock Helicoflex Metal O-Ring Decode (MOR 4)', 14, y);
+        y += 10;
+        doc.setFontSize(11);
+        doc.text('Part Number: ' + pn, 14, y); y += 8;
+        const lines = [
+            ['Canonical', lastDecode.canonical],
+            ['Material', (lastDecode.materialCode || '') + ' — ' + (lastDecode.material || '')],
+            ['Tubing OD', (lastDecode.tubingOdCode || '') + ' — ' + (lastDecode.tubingOdFraction || '') + ' / ' + (lastDecode.tubingOdInches || '') + ' / ' + (lastDecode.tubingOdMm || '') + ' mm'],
+            ['Wall', (lastDecode.wallInches || '') + ' / ' + (lastDecode.wallMm || '') + ' mm' + (lastDecode.loadClass ? ' (' + lastDecode.loadClass + ')' : '')],
+            ['O-Ring OD', (lastDecode.odInches || '') + ' / ' + (lastDecode.odMm || '') + ' mm'],
+            ['Type', (lastDecode.typeCode || '') + ' — ' + (lastDecode.type || '')],
+            ['Type guidance', lastDecode.typeGuidance || ''],
+            ['Coating', (lastDecode.coatingCode || '') + ' — ' + (lastDecode.coating || '') + (lastDecode.coatingThicknessIn ? ' (' + lastDecode.coatingThicknessIn + ')' : '')],
+            ['Catalog', lastDecode.catalogRef || 'MOR 4']
+        ];
+        lines.forEach(function (pair) {
+            const text = pair[0] + ': ' + (pair[1] || '');
+            const wrapped = doc.splitTextToSize(text, 180);
+            doc.text(wrapped, 14, y);
+            y += wrapped.length * 6 + 2;
+        });
+        doc.setFontSize(9);
+        doc.text('Powered by MetalSeal PN Decoder — johnny@sonkit.cn', 14, 285);
+        doc.save('garlock-' + pn.replace(/[^\w.-]+/g, '_') + '.pdf');
+    }
+
+    function openInquiryModal() {
+        const input = document.getElementById('garlockInput');
+        currentPartNumber = input.value.trim();
+        if (currentPartNumber) {
+            const firstPN = document.querySelector('#partNumberList .part-number-item input[type="text"]');
+            if (firstPN) firstPN.value = currentPartNumber;
+        }
+        document.getElementById('inquiryModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeInquiryModal() {
+        document.getElementById('inquiryModal').classList.remove('active');
+        document.body.style.overflow = '';
+        document.getElementById('inquiryForm').reset();
+        document.getElementById('partNumberList').innerHTML =
+            '<div class="part-number-item">' +
+            '<input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>' +
+            '<input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>' +
+            '<button type="button" onclick="removePartNumber(this)" style="visibility: hidden;">Remove</button>' +
+            '</div>';
+        if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+    }
+
+    function addPartNumber() {
+        const list = document.getElementById('partNumberList');
+        const item = document.createElement('div');
+        item.className = 'part-number-item';
+        item.innerHTML =
+            '<input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>' +
+            '<input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>' +
+            '<button type="button" onclick="removePartNumber(this)">Remove</button>';
+        list.appendChild(item);
+        if (typeof I18n !== 'undefined' && I18n.applyTranslations) I18n.applyTranslations();
+    }
+
+    function removePartNumber(button) {
+        const list = document.getElementById('partNumberList');
+        if (list.children.length > 1) button.closest('.part-number-item').remove();
+    }
+
+    async function submitInquiry(event) {
+        event.preventDefault();
+        const recaptchaResponse = typeof grecaptcha !== 'undefined' ? grecaptcha.getResponse() : '';
+        if (!recaptchaResponse) {
+            alert('Please complete the reCAPTCHA verification.');
+            return;
+        }
+        const partNumberItems = document.querySelectorAll('#partNumberList .part-number-item');
+        const parts = [];
+        partNumberItems.forEach(function (item) {
+            const pn = item.querySelector('input[type="text"]').value.trim();
+            const qty = parseInt(item.querySelector('input[type="number"]').value, 10);
+            if (pn && qty > 0) parts.push({ part_number: pn, quantity: qty });
+        });
+        if (parts.length === 0) {
+            alert('Please add at least one part number with quantity.');
+            return;
+        }
+        const formData = {
+            company_name: document.querySelector('input[name="company_name"]').value.trim(),
+            contact_name: document.querySelector('input[name="contact_name"]').value.trim(),
+            contact_position: document.querySelector('input[name="contact_position"]').value.trim(),
+            email: document.querySelector('input[name="email"]').value.trim(),
+            phone: document.querySelector('input[name="phone"]').value.trim(),
+            decoder_type: 'garlock',
+            parts: parts,
+            language: typeof I18n !== 'undefined' ? I18n.currentLang : 'en',
+            recaptcha_token: recaptchaResponse
+        };
+        const submitBtn = event.target.querySelector('.btn-submit');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        try {
+            const response = await fetch('/api/submit-inquiry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            const result = await response.json();
+            if (response.ok) {
+                alert('Thank you! Your inquiry has been submitted successfully. We will contact you soon.');
+                closeInquiryModal();
+            } else {
+                alert('Error: ' + (result.error || 'Failed to submit inquiry. Please try again.'));
+                if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+            }
+        } catch (error) {
+            alert('Network error. Please check your connection and try again.');
+            if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    }
+
+    document.getElementById('garlockInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') decodeGarlockUI();
+    });
+
+    window.addEventListener('languageChanged', function () {
+        const resultDiv = document.getElementById('result');
+        const input = document.getElementById('garlockInput');
+        if (resultDiv && resultDiv.style.display !== 'none' && input && input.value.trim()) {
+            decodeGarlockUI();
+        }
+    });
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

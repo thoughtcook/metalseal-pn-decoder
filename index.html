@@ -13,13 +13,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Metal Seal Part Number Decoder | The Industry Standard Tool</title>
-    <meta name="description" content="Free online tool to decode Parker, HTMS, and Technetics metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, and Technetics machined static metal seals with material specs and dimensions.">
-    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
+    <meta name="description" content="Free online tool to decode Parker, HTMS, Technetics, and Garlock Helicoflex metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, machined static metal seals, and MOR 4 Metal O-Rings.">
+    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, Garlock decoder, Helicoflex, MOR 4, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Metal Seal Part Number Decoder | The Industry Standard Tool">
-    <meta property="og:description" content="Decode Parker, HTMS, and Technetics metal seal part numbers instantly. Get dimensions, materials, and performance data.">
+    <meta property="og:description" content="Decode Parker, HTMS, Technetics, and Garlock Helicoflex metal seal part numbers instantly. Get dimensions, materials, and performance data.">
     <meta property="og:url" content="https://github.com/thoughtcook/metalseal-pn-decoder">
     <meta property="og:image" content="icon-512.png">
 
@@ -34,7 +34,8 @@
             --header-bg: #2c3e50;
             --parker-gold: #fdb913;
             --htms-blue: #005ca9;
-            --technetics-red: #e31b23; /* 示例其他品牌颜色 */
+            --technetics-red: #e31b23;
+            --garlock-emerald: #059669;
             --text-main: #333;
             --text-light: #f4f4f9;
             --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -135,6 +136,7 @@
         .brand-card.parker { border-top-color: var(--parker-gold); }
         .brand-card.htms { border-top-color: var(--htms-blue); }
         .brand-card.tech { border-top-color: var(--technetics-red); }
+        .brand-card.garlock { border-top-color: var(--garlock-emerald); }
 
         .brand-logo-area {
             height: 60px;
@@ -165,7 +167,9 @@
         .parker .btn-select { background: var(--parker-gold); color: #000; }
         .htms .btn-select { background: var(--htms-blue); color: #fff; }
         .tech .btn-select { background: var(--technetics-red); color: #fff; }
+        .garlock .btn-select { background: var(--garlock-emerald); color: #fff; }
         .brand-tech-text { color: var(--technetics-red); font-family: sans-serif; font-weight: 700; letter-spacing: 0.5px; }
+        .brand-garlock-text { color: var(--garlock-emerald); font-family: sans-serif; font-weight: 700; letter-spacing: 0.5px; }
 
         /* --- Decoder Application Area (Hidden by default) --- */
         #app-container {
@@ -347,6 +351,11 @@
 
         .preview-item.tech .preview-btn {
             background: var(--technetics-red);
+            color: #fff;
+        }
+
+        .preview-item.garlock .preview-btn {
+            background: var(--garlock-emerald);
             color: #fff;
         }
 
@@ -967,6 +976,15 @@
             <p>Decode Machined Static Metal Seals (Series 1100, 8100, 9100, 9200, 9300).</p>
             <span class="btn-select">Launch Decoder</span>
         </a>
+
+        <a href="garlock.html" class="brand-card garlock" style="text-decoration: none; color: inherit;">
+            <div class="brand-logo-area">
+                <span class="brand-garlock-text">Garlock</span>
+            </div>
+            <h3>Garlock Helicoflex</h3>
+            <p>Decode Metal O-Rings from Catalog Reference MOR 4 — materials, tubing, wall, type, and coatings.</p>
+            <span class="btn-select">Launch Decoder</span>
+        </a>
     </div>
 </div>
 
@@ -1004,9 +1022,9 @@
     <div class="container">
         <div class="stats-grid">
             <div class="stat-item">
-                <h3>2</h3>
+                <h3>4</h3>
                 <p>Manufacturers</p>
-                <small>More Coming Soon</small>
+                <small>Parker · HTMS · Technetics · Garlock</small>
             </div>
             <div class="stat-item">
                 <h3>35+</h3>
@@ -1057,6 +1075,16 @@
             </div>
             <div class="preview-media">
                 <img src="technetics-preview.gif" alt="Technetics PN Decoder Preview" class="preview-gif">
+            </div>
+        </a>
+
+        <a href="garlock.html" class="preview-item garlock">
+            <div class="preview-text">
+                <div class="preview-caption">Garlock PN Decoder Preview</div>
+                <div class="preview-btn">Launch Decoder</div>
+            </div>
+            <div class="preview-media">
+                <img src="garlock-preview.gif" alt="Garlock PN Decoder Preview" class="preview-gif">
             </div>
         </a>
     </div>
