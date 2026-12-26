@@ -12,6 +12,7 @@ const {
   C_SEAL_TYPES,
   E_SEAL_TYPES,
   BOSS_SONKIT_TYPE,
+  SONKIT_PLATING_MAP,
   SERIES80,
 } = require('../js/eaton-decoder.js');
 
@@ -84,8 +85,10 @@ test('C-Seal 63 face external decodes with CE Sonkit eligibility', () => {
   assert.strictEqual(s.ok, true);
   assert.ok(s.pn.startsWith('CE-ID'));
   assert.ok(/Alloy718/.test(s.pn));
-  assert.ok(s.unmapped.some((u) => u.segment === 'ht'));
-  assert.ok(s.unmapped.some((u) => u.segment === 'plating'));
+  assert.strictEqual(s.parts.ht, 'WH');
+  assert.strictEqual(s.parts.coating, 'Ag13/38');
+  assert.ok(!s.unmapped.some((u) => u.segment === 'ht'));
+  assert.ok(!s.unmapped.some((u) => u.segment === 'plating'));
 });
 
 // --- C-Seal 62 radial + material 5 ---
@@ -289,15 +292,60 @@ test('Series 80 table has 19 dashes from spec', () => {
 });
 
 // --- Sonkit face C-Seal ---
-test('Sonkit conversion for 61→CI material 9 flags HT and plating', () => {
+test('Sonkit conversion for 61→CI uses WH + Ag13/38 (no ? / CONFIRM)', () => {
   const s = generateSonkitPN('614A91-0036-C');
   assert.strictEqual(s.ok, true);
   assert.ok(s.pn.startsWith('CI-OD'));
   assert.ok(/Alloy718/.test(s.pn));
-  assert.ok(/-\?-$/.test(s.pn.replace(/CONFIRM$/, 'CONFIRM')) || s.parts.ht === '?');
-  assert.strictEqual(s.parts.coating, 'CONFIRM');
-  assert.ok(s.unmapped.length >= 2);
-  assert.ok(!/Ag25\/38|Ag50\/63|Ag75\/88/.test(JSON.stringify(s)));
+  assert.strictEqual(s.parts.ht, 'WH');
+  assert.strictEqual(s.parts.coating, 'Ag13/38');
+  assert.ok(!/\?/.test(s.pn), s.pn);
+  assert.ok(!/CONFIRM/.test(s.pn), s.pn);
+});
+
+test('Sonkit HT: C-Seal A/B→WH, R/S→SAAH; E-Seal→SAAH; Boss→WH', () => {
+  assert.strictEqual(generateSonkitPN('614A91-0036-C').parts.ht, 'WH');
+  assert.strictEqual(generateSonkitPN('614B91-0036-C').parts.ht, 'WH');
+  assert.strictEqual(generateSonkitPN('614R91-0036-C').parts.ht, 'SAAH');
+  assert.strictEqual(generateSonkitPN('614S91-0036-C').parts.ht, 'SAAH');
+  assert.strictEqual(generateSonkitPN('664-90-0036-C').parts.ht, 'SAAH');
+  assert.strictEqual(generateSonkitPN('684-W0-0036-C').parts.ht, 'SAAH');
+  assert.strictEqual(generateSonkitPN('801A91-0008-C').parts.ht, 'WH');
+});
+
+test('Sonkit plating maps all catalog codes to element+µm ranges', () => {
+  const expected = {
+    'Ø': '00',
+    '0': '00',
+    '1': 'Ag13/38',
+    X: 'Ag38/64',
+    '2': 'Au8/20',
+    Y: 'Au18/30',
+    N: 'Ni13/51',
+    '5': 'Ni38/76',
+    '6': 'Pb25/64',
+    P: 'Pb51/102',
+    F: 'Ag38/64+Au8/20',
+  };
+  Object.keys(expected).forEach((code) => {
+    assert.strictEqual(SONKIT_PLATING_MAP[code], expected[code], 'map ' + code);
+  });
+  assert.strictEqual(generateSonkitPN('614A9Ø-0036-C').parts.coating, '00');
+  assert.strictEqual(generateSonkitPN('614A90-0036-C').parts.coating, '00');
+  assert.strictEqual(generateSonkitPN('614A91-0036-C').parts.coating, 'Ag13/38');
+  assert.strictEqual(generateSonkitPN('614A9X-0036-C').parts.coating, 'Ag38/64');
+  assert.strictEqual(generateSonkitPN('614A92-0036-C').parts.coating, 'Au8/20');
+  assert.strictEqual(generateSonkitPN('614A9Y-0036-C').parts.coating, 'Au18/30');
+  assert.strictEqual(generateSonkitPN('614A9N-0036-C').parts.coating, 'Ni13/51');
+  assert.strictEqual(generateSonkitPN('614A95-0036-C').parts.coating, 'Ni38/76');
+  assert.strictEqual(generateSonkitPN('614A96-0036-C').parts.coating, 'Pb25/64');
+  assert.strictEqual(generateSonkitPN('614A9P-0036-C').parts.coating, 'Pb51/102');
+  assert.strictEqual(generateSonkitPN('614A9F-0036-C').parts.coating, 'Ag38/64+Au8/20');
+  const rx = generateSonkitPN('624R9X-0036-C');
+  assert.strictEqual(rx.ok, true);
+  assert.strictEqual(rx.parts.type, 'CA');
+  assert.strictEqual(rx.parts.ht, 'SAAH');
+  assert.strictEqual(rx.parts.coating, 'Ag38/64');
 });
 
 test('Sonkit maps 62→CA, E-Seal→WI/WE, W→Waspaloy; material 5 stays flagged', () => {

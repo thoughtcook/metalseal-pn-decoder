@@ -31,8 +31,7 @@
 
   // Sonkit type maps (Johnny-confirmed review on PR #8):
   // 61→CI, 62→CA, 63→CE, 66/68→WI, 67/69→WE (W-Seal), 80→BI.
-  // Note: Parker already uses WI/WE for Wire Rings; no separate W-Seal type
-  // code existed in-repo, so Eaton E-Seal→W-Seal uses WI/WE (I=internal, E=external).
+  // Parker Wire Rings map to OWI/OWE in Sonkit (WI/WE are reserved for W-Seal).
   var C_SEAL_TYPES = {
     '61': {
       family: 'C-Seal',
@@ -739,8 +738,23 @@
    * Sonkit cross-reference (Johnny-confirmed PR #8 review):
    * 61→CI, 62→CA, 63→CE, 66/68→WI (W-Seal internal), 67/69→WE (W-Seal external),
    * 80→BI, material 9→Alloy718, W→Waspaloy. Material 5 stays undefined/flagged.
-   * Heat-treat / plating AMS-MIL ranges stay transparent when not directly mapped.
+   * HT: C A/B→WH, R/S→SAAH; E-Seal→SAAH; Boss→WH.
+   * Plating: chemical element + µm range (Ag13/38 style), Ø/0→00.
    */
+  var SONKIT_PLATING_MAP = {
+    'Ø': '00',
+    '0': '00',
+    '1': 'Ag13/38',
+    X: 'Ag38/64',
+    '2': 'Au8/20',
+    Y: 'Au18/30',
+    N: 'Ni13/51',
+    '5': 'Ni38/76',
+    '6': 'Pb25/64',
+    P: 'Pb51/102',
+    F: 'Ag38/64+Au8/20',
+  };
+
   function resolveSonkitType(decoded) {
     if (!decoded) return null;
     if (decoded.series === '80') {
@@ -801,69 +815,69 @@
   }
 
   function sonkitPlatingFromDecoded(decoded, notes, unmapped) {
-    if (decoded.platingCode === 'Ø' || decoded.platingCode === '0') {
-      notes.push('Unplated mapped to Sonkit coating 00.');
-      return '00';
+    var code = decoded.platingCode;
+    if (Object.prototype.hasOwnProperty.call(SONKIT_PLATING_MAP, code)) {
+      var coat = SONKIT_PLATING_MAP[code];
+      if (coat === '00') {
+        notes.push('Unplated (Ø/0) mapped to Sonkit coating 00.');
+      } else if (code === 'F') {
+        notes.push(
+          'Special Silver F (Eaton spec 0900) mapped to Sonkit Ag38/64+Au8/20 (Ag .0015–.0025" + Au .0003–.0008").'
+        );
+      } else {
+        notes.push(
+          'Eaton plating ' +
+            code +
+            ' (' +
+            (decoded.plating || '') +
+            ') mapped to Sonkit ' +
+            coat +
+            (decoded.platingSpec ? ' per ' + decoded.platingSpec : '') +
+            '.'
+        );
+      }
+      return coat;
     }
-    var rangeNote = decoded.platingMicron
-      ? ' Catalog range ≈ ' +
-        decoded.platingMicron +
-        ' µm (' +
-        (decoded.platingThinIn || decoded.platingThickIn || '') +
-        ' in' +
-        (decoded.platingSpec ? ', ' + decoded.platingSpec : '') +
-        ').'
-      : decoded.platingThinIn || decoded.platingThickIn
-        ? ' Catalog range ' +
-          (decoded.platingThinIn || decoded.platingThickIn) +
-          ' in' +
-          (decoded.platingSpec ? ' (' + decoded.platingSpec + ')' : '') +
-          '.'
-        : '';
     unmapped.push({
       segment: 'plating',
-      eatonCode: decoded.platingCode,
+      eatonCode: code,
       reason:
         'Eaton plating "' +
-        (decoded.plating || decoded.platingCode) +
-        '" AMS/MIL ranges are not mapped to Sonkit Ag/Au/Ni codes.' +
-        rangeNote,
+        (decoded.plating || code) +
+        '" has no confirmed Sonkit coating code.',
     });
     return 'CONFIRM';
   }
 
-  function sonkitHtFromDecoded(decoded, unmapped) {
+  function sonkitHtFromDecoded(decoded, notes) {
     if (decoded.family === 'C-Seal' && decoded.thicknessHeatCode) {
-      unmapped.push({
-        segment: 'ht',
-        eatonCode: decoded.thicknessHeatCode,
-        reason:
-          'Eaton heat treat "' +
-          decoded.heatTreat +
-          '" (' +
-          decoded.thicknessClass +
-          ') has no verified Sonkit HT mapping (WH/AH/SAAH) — confirm with Sonkit.',
-      });
-      return '?';
+      var letter = decoded.thicknessHeatCode;
+      if (letter === 'A' || letter === 'B') {
+        notes.push(
+          'Eaton heat treat None (' + letter + ') → Sonkit WH (Johnny-confirmed).'
+        );
+        return 'WH';
+      }
+      if (letter === 'R' || letter === 'S') {
+        notes.push(
+          'Eaton heat treat Full (' + letter + ') → Sonkit SAAH (Johnny-confirmed).'
+        );
+        return 'SAAH';
+      }
+      notes.push('Unrecognized Eaton thickness/heat letter "' + letter + '".');
+      return 'WH';
     }
     if (decoded.series === '80') {
-      unmapped.push({
-        segment: 'ht',
-        eatonCode: decoded.unlabeledSegment || '1A',
-        reason:
-          'Boss segment "' +
+      notes.push(
+        'Boss Series 80 → Sonkit HT WH (Johnny-confirmed). Segment "' +
           (decoded.unlabeledSegment || '1A') +
-          '" is unlabeled in TF100-35D — no Sonkit HT mapping.',
-      });
-      return '?';
+          '" remains unlabeled in TF100-35D.'
+      );
+      return 'WH';
     }
-    // E-Seal PN has no heat-treat digit.
-    unmapped.push({
-      segment: 'ht',
-      eatonCode: '',
-      reason: 'Eaton E-Seal part numbers do not encode heat treatment — confirm Sonkit HT with engineering.',
-    });
-    return '?';
+    // E-Seal: no HT digit in PN; Johnny-confirmed default SAAH.
+    notes.push('Eaton E-Seal → Sonkit HT SAAH (Johnny-confirmed; PN has no HT digit).');
+    return 'SAAH';
   }
 
   function toSonkitPN(decoded) {
@@ -920,7 +934,7 @@
           typeInfo.label +
           ' using type code ' +
           sonkitType +
-          ' (Johnny-confirmed). Parker also uses WI/WE for Wire Rings — confirm naming with Sonkit if needed.'
+          ' (Johnny-confirmed). Parker Wire Rings use OWI/OWE in Sonkit.'
       );
     }
     if (sonkitType === 'CA') {
@@ -928,13 +942,6 @@
     }
     if (sonkitType === 'BI') {
       notes.push('Eaton Series 80 Boss C-Seal → Sonkit BI (Johnny-confirmed).');
-      if (decoded.unlabeledSegment) {
-        notes.push(
-          'Boss segment "' +
-            decoded.unlabeledSegment +
-            '" remains unlabeled in TF100-35D.'
-        );
-      }
     }
 
     // Diameter role: external CE/WE → ID; others (CI/CA/WI/BI) → OD.
@@ -963,7 +970,7 @@
     sizeStr += 'mm';
 
     var sonkitMat = sonkitMaterialFromDecoded(decoded, notes, unmapped);
-    var sonkitHT = sonkitHtFromDecoded(decoded, unmapped);
+    var sonkitHT = sonkitHtFromDecoded(decoded, notes);
     var sonkitCoating = sonkitPlatingFromDecoded(decoded, notes, unmapped);
 
     var pn = sonkitType + '-' + sizeStr + '-' + sonkitMat + '-' + sonkitHT + '-' + sonkitCoating;
@@ -1003,6 +1010,7 @@
     C_SEAL_TYPES: C_SEAL_TYPES,
     E_SEAL_TYPES: E_SEAL_TYPES,
     BOSS_SONKIT_TYPE: BOSS_SONKIT_TYPE,
+    SONKIT_PLATING_MAP: SONKIT_PLATING_MAP,
     C_FREE_HEIGHT: C_FREE_HEIGHT,
     C_THICKNESS_HEAT: C_THICKNESS_HEAT,
     C_PLATINGS: C_PLATINGS,
