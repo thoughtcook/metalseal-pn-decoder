@@ -13,6 +13,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTMS Metal Seal Part Number Decoder (Pro v2)</title>
+    <meta name="description" content="Free online HTMS (High Tech Metal Seals) part number decoder for CI, CE, OVI, JCE and other resilient metal seals with materials, heat treatment, plating, and dual unit conversion.">
+    <link rel="canonical" href="https://www.metalseal-pn-decoder.com/htms.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HTMS Metal Seal Part Number Decoder (Pro v2)">
+    <meta property="og:description" content="Free online HTMS (High Tech Metal Seals) part number decoder for CI, CE, OVI, JCE and other resilient metal seals with materials, heat treatment, plating, and dual unit conversion.">
+    <meta property="og:url" content="https://www.metalseal-pn-decoder.com/htms.html">
+    <meta property="og:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+    <meta property="og:site_name" content="Metal Seal Part Number Decoder">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HTMS Metal Seal Part Number Decoder (Pro v2)">
+    <meta name="twitter:description" content="Free online HTMS (High Tech Metal Seals) part number decoder for CI, CE, OVI, JCE and other resilient metal seals with materials, heat treatment, plating, and dual unit conversion.">
+    <meta name="twitter:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "HTMS Metal Seal Part Number Decoder (Pro v2)",
+          "url": "https://www.metalseal-pn-decoder.com/htms.html",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "description": "Free online HTMS (High Tech Metal Seals) part number decoder for CI, CE, OVI, JCE and other resilient metal seals with materials, heat treatment, plating, and dual unit conversion.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which HTMS seal types does this decoder cover?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All type codes in the seal descriptions table on this page — including CI, CE, CSI, CSE, OVI, OVE, OGI, OGE, OSI, OSE, OI, OE, YI, YE, JCE, CA, CSA, COI, and COE — parsed from the HTMS product catalog PDF tables used by this tool."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does JCE dual-layer wall thickness work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For type JCE, the decoder looks up axial section height (AS) in the JCE Seal Dimensions table (catalog page 22). Each AS key returns jacket thickness and aluminum layer thickness in millimeters, shown as dual metric/imperial values instead of the standard single-wall map."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What do HTMS plating codes like S, SN, and G mean?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The plating segment is a material code (S Silver, SN Tin, G Gold, C Copper, N Nickel, T PTFE, X unplated) plus a thickness code (30 = 10–30 µm, 50 = 30–50 µm, 70 = 50–70 µm). For example SN50 is tin plating in the 30–50 µm range."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I request a quote for a decoded HTMS part number?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "After decoding, click Send Inquiry in the results. The inquiry form prefills your part number so you can add quantities and contact details."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -730,6 +800,94 @@
                 padding: 10px 15px;
             }
         }
+        .other-decoders-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 14px;
+            padding: 14px 20px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            color: #555;
+        }
+        .other-decoders-strip a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .other-decoders-strip a:hover { text-decoration: underline; }
+        .geo-reference {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+            box-sizing: border-box;
+        }
+        .geo-reference h2 {
+            color: #2c3e50;
+            font-size: 1.35rem;
+            margin: 0 0 12px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 12px;
+        }
+        .geo-reference h3 {
+            color: #2c3e50;
+            font-size: 1.05rem;
+            margin: 28px 0 10px;
+        }
+        .geo-reference p,
+        .geo-reference li {
+            line-height: 1.65;
+            color: #444;
+        }
+        .geo-reference a { color: var(--primary-color); font-weight: 600; }
+        .geo-reference table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 8px;
+            font-size: 0.88rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .geo-reference th,
+        .geo-reference td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .geo-reference th {
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        .geo-reference code {
+            font-family: 'Consolas', monospace;
+            font-size: 0.92em;
+            color: var(--primary-color);
+        }
+        .geo-reference .geo-examples { padding-left: 1.25rem; }
+        .geo-reference .geo-examples li { margin-bottom: 10px; }
+        .geo-reference .faq-item {
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        .geo-reference .faq-item:last-child { border-bottom: none; }
+        .geo-reference .faq-q {
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0 0 6px;
+        }
+        .geo-reference .faq-a { margin: 0; color: #555; }
+        @media (max-width: 768px) {
+            .geo-reference table { font-size: 0.8rem; }
+        }
     </style>
 
     <!-- External Libraries -->
@@ -918,6 +1076,150 @@
     </div>
         </div>
     </div>
+
+    <nav class="other-decoders-strip" aria-label="Other Metal Seal Decoders">
+        <span>Other Metal Seal Decoders:</span>
+        <a href="index.html">Home</a>
+        <a href="parker.html">Parker</a>
+        <a href="technetics.html">Technetics</a>
+        <a href="garlock.html">Garlock</a>
+    </nav>
+
+    <section id="geo-reference" class="geo-reference" aria-labelledby="geo-reference-heading">
+        <h2 id="geo-reference-heading">HTMS Metal Seal Part Number Reference</h2>
+        <p>High Tech Metal Seals (HTMS) resilient metal seal part numbers use the positional format <code>Type-Diameter-Section-Base/Spring-HeatTreat-Plating</code>. Example: <code>CI-009931-3.96M-2/0-1-SN50</code>. Type codes match the seal descriptions table below (CI, CE, OVI, JCE, and others). For jacketed type <strong>JCE</strong>, wall thickness uses the dual-layer map from the HTMS Seal Dimensions table (decoder source: catalog page 22) instead of the standard C-ring/O-ring wall map.</p>
+        <p><strong>Catalog citation:</strong> HTMS product catalog PDF tables (decoder comments: Based on PDF; JCE Page 22 Table Seal Dimensions).</p>
+
+        <h3>Seal types (sealDescriptions)</h3>
+        <table>
+            <thead><tr><th>Code</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td>CI</td><td>Metal C-Ring, Internal Pressure</td></tr>
+                <tr><td>CE</td><td>Metal C-Ring, External Pressure</td></tr>
+                <tr><td>CSI</td><td>Spring Energised C-Ring, Internal Pressure</td></tr>
+                <tr><td>CSE</td><td>Spring Energised C-Ring, External Pressure</td></tr>
+                <tr><td>OVI</td><td>Metal O-Ring, Vented (Internal Pressure)</td></tr>
+                <tr><td>OVE</td><td>Metal O-Ring, Vented (External Pressure)</td></tr>
+                <tr><td>OGI</td><td>Gas Filled O-Ring (Internal Pressure)</td></tr>
+                <tr><td>OGE</td><td>Gas Filled O-Ring (External Pressure)</td></tr>
+                <tr><td>OSI</td><td>Spring Energised O-Ring (Internal Pressure)</td></tr>
+                <tr><td>OSE</td><td>Spring Energised O-Ring (External Pressure)</td></tr>
+                <tr><td>OI</td><td>Metal O-Ring, Internal Pressure</td></tr>
+                <tr><td>OE</td><td>Metal O-Ring, External Pressure</td></tr>
+                <tr><td>YI</td><td>Oysterseal®, Internal Pressure</td></tr>
+                <tr><td>YE</td><td>Oysterseal®, External Pressure</td></tr>
+                <tr><td>JCE</td><td>Jacketed C-Ring (Al), Spring Energised</td></tr>
+                <tr><td>CA</td><td>Metal C-Ring, Axial</td></tr>
+                <tr><td>CSA</td><td>Spring Energised C-Ring, Axial</td></tr>
+                <tr><td>COI</td><td>Commaseal®, Shaft Sealing</td></tr>
+                <tr><td>COE</td><td>Commaseal®, Bore Sealing</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Materials (base and spring codes)</h3>
+        <table>
+            <thead><tr><th>Code</th><th>Material</th></tr></thead>
+            <tbody>
+                <tr><td>0</td><td>None (No Spring)</td></tr>
+                <tr><td>1</td><td>Alloy X-750 / Inconel® X-750</td></tr>
+                <tr><td>2</td><td>Alloy 718 / Inconel® 718</td></tr>
+                <tr><td>3</td><td>SS 321</td></tr>
+                <tr><td>4</td><td>Alloy 600 / Inconel® 600</td></tr>
+                <tr><td>5</td><td>SS 304 L</td></tr>
+                <tr><td>6</td><td>SS 304 High Tensile</td></tr>
+                <tr><td>7</td><td>SS 316 / 316 Ti</td></tr>
+                <tr><td>9</td><td>SS 302</td></tr>
+                <tr><td>A</td><td>Elgiloy® / Phynox</td></tr>
+                <tr><td>B</td><td>Haynes 214</td></tr>
+                <tr><td>C</td><td>Aluminum 1050</td></tr>
+                <tr><td>D</td><td>Alloy 625 / Inconel® 625</td></tr>
+                <tr><td>E</td><td>Nimonic 90</td></tr>
+                <tr><td>F</td><td>Hastelloy C-276</td></tr>
+                <tr><td>G</td><td>Haynes 188</td></tr>
+                <tr><td>H</td><td>Aluminum 6060</td></tr>
+                <tr><td>K</td><td>Alloy A-286</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Heat treatment</h3>
+        <table>
+            <thead><tr><th>Code</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Work Hardened (加工硬化)</td></tr>
+                <tr><td>2</td><td>Age Hardened (时效硬化)</td></tr>
+                <tr><td>3</td><td>Soft Annealing (软退火)</td></tr>
+                <tr><td>4</td><td>Solution + Precipitation Hardened</td></tr>
+                <tr><td>5</td><td>Solution + Precipitation (NACE MR 0175)</td></tr>
+                <tr><td>6</td><td>Solution Annealing (固溶退火)</td></tr>
+                <tr><td>7</td><td>Stress Annealing (去应力退火)</td></tr>
+                <tr><td>8</td><td>Solution + Short Cycle Precipitation</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Plating materials</h3>
+        <table>
+            <thead><tr><th>Code</th><th>Plating</th></tr></thead>
+            <tbody>
+                <tr><td>S</td><td>Silver (银) - max 430°C</td></tr>
+                <tr><td>G</td><td>Gold (金) - max 930°C</td></tr>
+                <tr><td>C</td><td>Copper (铜) - max 930°C</td></tr>
+                <tr><td>N</td><td>Nickel (镍) - max 1200°C</td></tr>
+                <tr><td>T</td><td>PTFE - max 290°C</td></tr>
+                <tr><td>SN</td><td>Tin (锡) - max 200°C</td></tr>
+                <tr><td>X</td><td>None / Unplated</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Plating thickness codes</h3>
+        <table>
+            <thead><tr><th>Code</th><th>Thickness (µm)</th></tr></thead>
+            <tbody>
+                <tr><td>30</td><td>10 - 30</td></tr>
+                <tr><td>50</td><td>30 - 50</td></tr>
+                <tr><td>70</td><td>50 - 70</td></tr>
+            </tbody>
+        </table>
+
+        <h3>JCE dual-layer thickness (page 22 Seal Dimensions)</h3>
+        <table>
+            <thead><tr><th>Axial section AS (mm)</th><th>Jacket (mm)</th><th>Al layer (mm)</th></tr></thead>
+            <tbody>
+                <tr><td>2.00</td><td>0.15</td><td>0.20</td></tr>
+                <tr><td>2.60</td><td>0.25</td><td>0.20</td></tr>
+                <tr><td>3.50</td><td>0.38</td><td>0.20</td></tr>
+                <tr><td>4.00</td><td>0.41</td><td>0.20</td></tr>
+                <tr><td>4.50</td><td>0.41</td><td>0.30</td></tr>
+                <tr><td>4.80</td><td>0.41</td><td>0.20</td></tr>
+                <tr><td>5.60</td><td>0.51</td><td>0.30</td></tr>
+                <tr><td>6.20</td><td>0.51</td><td>0.30</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Worked examples</h3>
+        <ul class="geo-examples">
+            <li><code>CI-009931-3.96M-2/0-1-SN50</code> — Type <strong>CI</strong> Metal C-Ring, Internal Pressure; diameter field <strong>009931</strong> (99.31 mm); section <strong>3.96</strong> with wall code <strong>M</strong> (standard wall 0.41 mm from wall map); materials <strong>2/0</strong> = Alloy 718 / Inconel® 718 base, None spring; heat treatment <strong>1</strong> Work Hardened; plating <strong>SN50</strong> = Tin + thickness code 50 (30–50 µm).</li>
+            <li><code>OVI-009965-3.18M-3/0-1-S50</code> — Type <strong>OVI</strong> Metal O-Ring, Vented (Internal Pressure); diameter <strong>009965</strong> (99.65 mm); section <strong>3.18</strong> <strong>M</strong>; materials <strong>3/0</strong> = SS 321 / None; heat treatment <strong>1</strong>; plating <strong>S50</strong> = Silver (银) + code 50 (30–50 µm).</li>
+            <li><code>JCE-005000-4.00M-2/E-1-S50</code> — Type <strong>JCE</strong> Jacketed C-Ring (Al), Spring Energised; diameter <strong>005000</strong> (50.00 mm); section AS <strong>4.00</strong> <strong>M</strong> uses JCE map: jacket <strong>0.41 mm</strong>, aluminum layer <strong>0.20 mm</strong>; materials <strong>2/E</strong> = Alloy 718 / Nimonic 90; heat treatment <strong>1</strong>; plating <strong>S50</strong> = Silver + 50 (30–50 µm).</li>
+        </ul>
+
+        <h3>FAQ</h3>
+        <div class="faq-item">
+            <p class="faq-q">Which HTMS seal types does this decoder cover?</p>
+            <p class="faq-a">All type codes in the seal descriptions table on this page — including CI, CE, CSI, CSE, OVI, OVE, OGI, OGE, OSI, OSE, OI, OE, YI, YE, JCE, CA, CSA, COI, and COE — parsed from the HTMS product catalog PDF tables used by this tool.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-q">How does JCE dual-layer wall thickness work?</p>
+            <p class="faq-a">For type JCE, the decoder looks up axial section height (AS) in the JCE Seal Dimensions table (catalog page 22). Each AS key returns jacket thickness and aluminum layer thickness in millimeters, shown as dual metric/imperial values instead of the standard single-wall map.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-q">What do HTMS plating codes like S, SN, and G mean?</p>
+            <p class="faq-a">The plating segment is a material code (S Silver, SN Tin, G Gold, C Copper, N Nickel, T PTFE, X unplated) plus a thickness code (30 = 10–30 µm, 50 = 30–50 µm, 70 = 50–70 µm). For example SN50 is tin plating in the 30–50 µm range.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-q">How can I request a quote for a decoded HTMS part number?</p>
+            <p class="faq-a">After decoding, click Send Inquiry in the results. The inquiry form prefills your part number so you can add quantities and contact details.</p>
+        </div>
+    </section>
 </div>
 
 <!-- Inquiry Modal -->
@@ -2187,6 +2489,17 @@
 
         return `${sonkitType}-${sizeStr}-${sonkitMat}-${sonkitHT}-${sonkitCoating}`;
     }
+
+    (function applyPnQueryParam() {
+        try {
+            const pn = new URLSearchParams(window.location.search).get('pn');
+            if (!pn) return;
+            const input = document.getElementById('htmsInput');
+            if (!input) return;
+            input.value = pn;
+            decodeHTMS();
+        } catch (e) {}
+    })();
 </script>
 
 <script src="i18n.js"></script>
