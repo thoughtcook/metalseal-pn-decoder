@@ -4,7 +4,7 @@ const { createClient } = require('@supabase/supabase-js');
 const SUPABASE_URL = 'https://kjykztufxokekrmxxoia.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqeWt6dHVmeG9rZWtybXh4b2lhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ5MTY2MjcsImV4cCI6MjA4MDQ5MjYyN30.55eM1NUe73mWX7Hro_-Su0SVLngbHibUd4y-sb2jd0g';
 
-const ALLOWED_TYPES = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg'];
+const ALLOWED_TYPES = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton'];
 
 function createSupabase() {
   return createClient(SUPABASE_URL, SUPABASE_ANON_KEY);

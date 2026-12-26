@@ -57,5 +57,10 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Cancel",
   "btnSubmit": "Submit Inquiry",
-  "decodeCounterLabel": "Part numbers decoded:"
+  "decodeCounterLabel": "Part numbers decoded:",
+  "exampleUnplated0": "614A90-0036-C",
+  "labelFamily": "Product Family",
+  "flagUndefined": "Not defined in TF100-35D material table (confirm with Eaton)",
+  "flagUnlisted": "Not listed in catalog table",
+  "warnMaterial": "Material code needs confirmation with Eaton."
 }

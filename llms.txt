@@ -1,15 +1,16 @@
 # Metal Seal Part Number Decoder
 
-> Free browser-based tool for engineers to decode industrial metal seal part numbers from Parker, HTMS, Technetics Group, Garlock Helicoflex, and Trelleborg Wills Rings®. Instant dimensions, materials, coatings, and catalog-scoped reference data. Site: https://www.metalseal-pn-decoder.com/
+> Free browser-based tool for engineers to decode industrial metal seal part numbers from Parker, HTMS, Technetics Group, Garlock Helicoflex, Trelleborg Wills Rings®, and Eaton Resilient Metallic Seals. Instant dimensions, materials, coatings, and catalog-scoped reference data. Site: https://www.metalseal-pn-decoder.com/
 
 ## Decoders
 
-- [Home](https://www.metalseal-pn-decoder.com/): Manufacturer selection for all five decoders
+- [Home](https://www.metalseal-pn-decoder.com/): Manufacturer selection for all six decoders
 - [Parker Engineered Seals](https://www.metalseal-pn-decoder.com/parker.html): C-Rings, Spring C-Rings, E-Rings, O-Rings, U-Rings, Wire Rings, Axial C-Rings (English E / Metric M series)
 - [High Tech Metal Seals (HTMS)](https://www.metalseal-pn-decoder.com/htms.html): Resilient metal seals including CI/CE, OVI/OVE, JCE, and related types
 - [Technetics Group](https://www.metalseal-pn-decoder.com/technetics.html): Machined Static Metal Seals series 1100, 8100/8101, 9100/9101, 9200/9201, 9300/9301
 - [Garlock Helicoflex](https://www.metalseal-pn-decoder.com/garlock.html): Metal O-Rings only (Catalog Reference MOR 4)
 - [Trelleborg Wills Rings®](https://www.metalseal-pn-decoder.com/trelleborg.html): Wills Rings O (MOT/MOV/MOW) and C (MCX/MCY), metric and inch (Tables 19–20 & 24–25)
+- [Eaton Resilient Metallic Seals](https://www.metalseal-pn-decoder.com/eaton.html): C-Seals 61/62/63, E-Seals 66–69, Boss C-Seals 80 (Form No. TF100-35D, October 2013)
 
 Shareable deep links: append `?pn=<part_number>` to any brand decoder URL (canonical URLs stay clean without the query string).
 
@@ -65,6 +66,19 @@ Example syntax: `MOTCG1000-1HS`
 
 **Catalog citation in tool:** Trelleborg Sealing Solutions — Wills Rings®, Edition April 2025, Version 9900247GBGA0425, Tables 19–20 & 24–25.
 
+### Eaton Resilient Metallic Seals
+C-Seals: `SS H T M P - DDDD - C` (series 61 face internal, 62 radial, 63 face external). Example: `614A91-0036-C`.
+
+E-Seals: `SS H - M P - DDDD - C` (series 66/67 standard, 68/69 high-flex). Example: `664-90-0036-C`.
+
+Boss C-Seals series 80: partial decode (unlabeled `1A` segment; dash must be in the Series 80 table).
+
+**Covered:** Tabulated dash/free-height combinations from TF100-35D diameter tables. Material `9` = Inconel 718; E-Seal `W` = Waspaloy. Material `5` appears in catalog examples but is not defined in the material table.
+
+**Not covered:** Special 8 E-Seals, U-Plex (ordering numbers only), Microplex, Twist-Flex, Wave-Seal (no segmented part-number system). Tin plating has no P/N code. `***` free-height/dash cells are unavailable.
+
+**Catalog citation in tool:** Eaton Aerospace Group — Resilient Metallic Seals, Form No. TF100-35D (October 2013).
+
 ## Verified worked examples (UI sample buttons)
 
 ### Parker
@@ -99,6 +113,14 @@ Example syntax: `MOTCG1000-1HS`
 - `MCYOR1050-1LR2` — Metric C external; 718; silver 1 layer; treatment 2
 - `MOTBS1000-1HS` — Inch O; ring Øda 1.000"; 316L; silver 3 layers
 - `MCXCS5000-1NU2` — Inch C; ring Øda 5.000"; X750; silver 2 layers; treatment 2
+
+### Eaton
+- `614A91-0036-C` — Series 61 face internal C-Seal; 1/8"; standard thickness, heat treat None; Inconel 718; silver thin AMS 2411
+- `624A51-0036-C` — Series 62 radial; material code 5 not defined in TF100-35D material table
+- `664-90-0036-C` — Series 66 standard internal E-Seal; 1/8"; Inconel 718; unplated
+- `684-W0-0036-C` — Series 68 high-flex; Waspaloy; unplated
+- `801A51-0008-C` — Series 80 Boss C-Seal; dash 0008 tabulated (catalog example dash 0036 is not in the Series 80 table)
+- `614A90-0036-C` — Unplated (keyboard 0 accepted; catalog symbol is Ø)
 
 ## Optional features on decoder pages
 - Five UI languages: English, Chinese, Russian, French, Spanish (localStorage preference)

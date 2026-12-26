@@ -57,5 +57,10 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "取消",
   "btnSubmit": "提交询价",
-  "decodeCounterLabel": "已解码料号："
+  "decodeCounterLabel": "已解码料号：",
+  "exampleUnplated0": "614A90-0036-C",
+  "labelFamily": "产品系列",
+  "flagUndefined": "TF100-35D 材料表未定义（请向 Eaton 确认）",
+  "flagUnlisted": "未列入目录表",
+  "warnMaterial": "材料代码需向 Eaton 确认。"
 }

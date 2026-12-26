@@ -57,5 +57,10 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Отмена",
   "btnSubmit": "Отправить запрос",
-  "decodeCounterLabel": "Расшифровано номеров:"
+  "decodeCounterLabel": "Расшифровано номеров:",
+  "exampleUnplated0": "614A90-0036-C",
+  "labelFamily": "Семейство изделий",
+  "flagUndefined": "Не определено в таблице материалов TF100-35D (уточните у Eaton)",
+  "flagUnlisted": "Не указано в таблице каталога",
+  "warnMaterial": "Код материала требует подтверждения у Eaton."
 }
