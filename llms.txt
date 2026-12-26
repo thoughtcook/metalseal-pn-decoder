@@ -75,6 +75,8 @@ Boss C-Seals series 80: partial decode (unlabeled `1A` segment; dash must be in 
 
 **Covered:** Tabulated dash/free-height combinations from TF100-35D diameter tables. Material `9` = Inconel 718; E-Seal `W` = Waspaloy. Material `5` appears in catalog examples but is not defined in the material table.
 
+**Sonkit cross-reference (confirmed):** `61→CI`, `62→CA`, `63→CE`, E-Seal `66/68→WI` and `67/69→WE` (W-Seal internal/external), Boss `80→BI` when dash is tabulated, `9→Alloy718`, `W→Waspaloy`. Material `5` remains flagged undefined. Heat-treat / AMS-MIL plating ranges stay unmapped notes where not directly coded.
+
 **Not covered:** Special 8 E-Seals, U-Plex (ordering numbers only), Microplex, Twist-Flex, Wave-Seal (no segmented part-number system). Tin plating has no P/N code. `***` free-height/dash cells are unavailable.
 
 **Catalog citation in tool:** Eaton Aerospace Group — Resilient Metallic Seals, Form No. TF100-35D (October 2013).

@@ -11,6 +11,7 @@ const {
   CUSTOM_SONKIT_NOTE,
   C_SEAL_TYPES,
   E_SEAL_TYPES,
+  BOSS_SONKIT_TYPE,
   SERIES80,
 } = require('../js/eaton-decoder.js');
 
@@ -88,7 +89,7 @@ test('C-Seal 63 face external decodes with CE Sonkit eligibility', () => {
 });
 
 // --- C-Seal 62 radial + material 5 ---
-test('624A51-0036-C — radial; material 5 undefined; dash available at 1/8"', () => {
+test('624A51-0036-C — radial; material 5 undefined; Sonkit CA with material flagged', () => {
   const r = assertOk('624A51-0036-C');
   assert.strictEqual(r.series, '62');
   assert.strictEqual(r.materialCode, '5');
@@ -96,11 +97,20 @@ test('624A51-0036-C — radial; material 5 undefined; dash available at 1/8"', (
   assert.strictEqual(r.material, MATERIAL_5_NOTE);
   assert.ok(r.warnings.some((w) => /Not defined in TF100-35D/.test(w)));
   assert.strictEqual(r.dashAvailable, true);
-  assert.strictEqual(r.sonkitEligible, false);
+  assert.strictEqual(r.sonkitEligible, true);
   assert.ok(r.sealAxialGMaxIn != null);
   const s = toSonkitPN(r);
-  assert.strictEqual(s.custom, true);
-  assert.strictEqual(s.message, CUSTOM_SONKIT_NOTE);
+  assert.strictEqual(s.ok, true);
+  assert.ok(s.pn.startsWith('CA-OD'), s.pn);
+  assert.ok(s.unmapped.some((u) => u.segment === 'material' && /Not defined in TF100-35D/.test(u.reason)));
+});
+
+test('624A91-0036-C — radial Series 62 → Sonkit CA with Alloy718', () => {
+  const s = generateSonkitPN('624A91-0036-C');
+  assert.strictEqual(s.ok, true);
+  assert.strictEqual(s.parts.type, 'CA');
+  assert.ok(s.pn.startsWith('CA-OD'));
+  assert.ok(/Alloy718/.test(s.pn));
 });
 
 test('Series 62 *** unavailable free-height combinations fail', () => {
@@ -161,7 +171,7 @@ test('C-Seal plating codes 1/X/2/Y/N/5/6/P/F decode', () => {
 });
 
 // --- E-Seals ---
-test('664-90-0036-C — standard internal E-Seal catalog example', () => {
+test('664-90-0036-C — standard internal E-Seal → Sonkit WI (W-Seal)', () => {
   const r = assertOk('664-90-0036-C');
   assert.strictEqual(r.family, 'E-Seal');
   assert.strictEqual(r.series, '66');
@@ -171,12 +181,16 @@ test('664-90-0036-C — standard internal E-Seal catalog example', () => {
   assert.strictEqual(r.platingCode, '0');
   assert.ok(/unplated|None/i.test(r.plating));
   assert.strictEqual(r.dashAvailable, true);
-  assert.strictEqual(r.sonkitEligible, false);
+  assert.strictEqual(r.sonkitEligible, true);
   // 0036 tabulated for 3/32 and 1/8, not 3/16
   assert.ok(r.sealOdIn > 2);
   const s = toSonkitPN(r);
-  assert.strictEqual(s.custom, true);
-  assert.ok(/not metal O-rings/i.test(s.reason));
+  assert.strictEqual(s.ok, true);
+  assert.strictEqual(s.parts.type, 'WI');
+  assert.ok(s.pn.startsWith('WI-OD'), s.pn);
+  assert.ok(/Alloy718/.test(s.pn));
+  assert.ok(s.pn.endsWith('-00'));
+  assert.ok(/W-Seal/i.test(s.sonkitLabel || ''));
 });
 
 test('663-90-0010-C — series 66 dash 0010 is 3/32" only', () => {
@@ -186,14 +200,20 @@ test('663-90-0010-C — series 66 dash 0010 is 3/32" only', () => {
   assertFail('664-90-0010-C'); // 1/8" not tabulated for 0010
 });
 
-test('684-W0-0036-C — high-flex Waspaloy; no Sonkit map', () => {
+test('684-W0-0036-C — high-flex Waspaloy → Sonkit WI with Waspaloy', () => {
   const r = assertOk('684-W0-0036-C');
   assert.strictEqual(r.series, '68');
   assert.strictEqual(r.highFlex, true);
   assert.strictEqual(r.materialCode, 'W');
   assert.strictEqual(r.material, 'Waspaloy');
+  assert.strictEqual(r.sonkitEligible, true);
   const s = toSonkitPN(r);
-  assert.strictEqual(s.custom, true);
+  assert.strictEqual(s.ok, true);
+  assert.strictEqual(s.parts.type, 'WI');
+  assert.strictEqual(s.parts.material, 'Waspaloy');
+  assert.ok(s.pn.startsWith('WI-OD'));
+  assert.ok(/Waspaloy/.test(s.pn));
+  assert.ok(s.pn.endsWith('-00'));
 });
 
 test('685-90-0036-C invalid — free height 5 N/A on 68/69', () => {
@@ -209,9 +229,15 @@ test('E-Seal accepts O and Ø as unplated with notes', () => {
   assert.strictEqual(rØ.platingCode, '0');
 });
 
-test('Series 67/69 external E-Seals decode', () => {
-  assertOk('674-90-0036-C');
-  assertOk('694-90-0036-C');
+test('Series 67/69 external E-Seals → Sonkit WE (W-Seal external)', () => {
+  const s67 = generateSonkitPN('674-90-0036-C');
+  assert.strictEqual(s67.ok, true);
+  assert.strictEqual(s67.parts.type, 'WE');
+  assert.ok(s67.pn.startsWith('WE-ID'), s67.pn);
+  const s69 = generateSonkitPN('694-90-0036-C');
+  assert.strictEqual(s69.ok, true);
+  assert.strictEqual(s69.parts.type, 'WE');
+  assert.ok(s69.pn.startsWith('WE-ID'), s69.pn);
 });
 
 // --- Boss 80 ---
@@ -231,14 +257,28 @@ test('801A51-0036-C — catalog example: unlabeled 1A, material 5, dash not in t
   assert.strictEqual(s.message, CUSTOM_SONKIT_NOTE);
 });
 
-test('801A51-0008-C — boss dash in Series 80 table', () => {
+test('801A51-0008-C — boss dash in Series 80 table; material 5 flagged on BI', () => {
   const r = assertOk('801A51-0008-C');
   assert.strictEqual(r.dash, '0008');
   assert.strictEqual(r.bossSize, 8);
   assert.strictEqual(r.sealOdIn, SERIES80['0008'].od);
   assert.strictEqual(r.minTorqueInLbs, 430);
   assert.ok(/X-750/.test(r.torqueNote));
-  assert.strictEqual(r.sonkitEligible, false);
+  assert.strictEqual(r.sonkitEligible, true);
+  const s = toSonkitPN(r);
+  assert.strictEqual(s.ok, true);
+  assert.strictEqual(s.parts.type, 'BI');
+  assert.ok(s.pn.startsWith('BI-OD'), s.pn);
+  assert.ok(s.unmapped.some((u) => u.segment === 'material'));
+  assert.ok(s.notes.some((n) => /unlabeled/i.test(n)));
+});
+
+test('801A91-0008-C — Boss 80 → Sonkit BI with Alloy718', () => {
+  const s = generateSonkitPN('801A91-0008-C');
+  assert.strictEqual(s.ok, true);
+  assert.strictEqual(s.parts.type, 'BI');
+  assert.ok(s.pn.startsWith('BI-OD'));
+  assert.ok(/Alloy718/.test(s.pn));
 });
 
 test('Series 80 table has 19 dashes from spec', () => {
@@ -260,13 +300,33 @@ test('Sonkit conversion for 61→CI material 9 flags HT and plating', () => {
   assert.ok(!/Ag25\/38|Ag50\/63|Ag75\/88/.test(JSON.stringify(s)));
 });
 
-test('Sonkit does not map radial / E-Seal / Waspaloy / material 5', () => {
-  for (const pn of ['624A51-0036-C', '664-90-0036-C', '684-W0-0036-C']) {
-    const s = generateSonkitPN(pn);
-    assert.strictEqual(s.ok, false, pn);
-    assert.strictEqual(s.custom, true, pn);
-    assert.strictEqual(s.message, CUSTOM_SONKIT_NOTE, pn);
-  }
+test('Sonkit maps 62→CA, E-Seal→WI/WE, W→Waspaloy; material 5 stays flagged', () => {
+  const ca = generateSonkitPN('624A91-0036-C');
+  assert.strictEqual(ca.ok, true);
+  assert.strictEqual(ca.parts.type, 'CA');
+
+  const wi = generateSonkitPN('664-90-0036-C');
+  assert.strictEqual(wi.ok, true);
+  assert.strictEqual(wi.parts.type, 'WI');
+
+  const wasp = generateSonkitPN('684-W0-0036-C');
+  assert.strictEqual(wasp.ok, true);
+  assert.strictEqual(wasp.parts.material, 'Waspaloy');
+
+  const mat5 = generateSonkitPN('624A51-0036-C');
+  assert.strictEqual(mat5.ok, true);
+  assert.ok(mat5.unmapped.some((u) => u.segment === 'material'));
+});
+
+test('Sonkit type table exports CA / WI / WE / BI codes', () => {
+  assert.strictEqual(C_SEAL_TYPES['61'].sonkitType, 'CI');
+  assert.strictEqual(C_SEAL_TYPES['62'].sonkitType, 'CA');
+  assert.strictEqual(C_SEAL_TYPES['63'].sonkitType, 'CE');
+  assert.strictEqual(E_SEAL_TYPES['66'].sonkitType, 'WI');
+  assert.strictEqual(E_SEAL_TYPES['67'].sonkitType, 'WE');
+  assert.strictEqual(E_SEAL_TYPES['68'].sonkitType, 'WI');
+  assert.strictEqual(E_SEAL_TYPES['69'].sonkitType, 'WE');
+  assert.strictEqual(BOSS_SONKIT_TYPE, 'BI');
 });
 
 // --- Normalization ---

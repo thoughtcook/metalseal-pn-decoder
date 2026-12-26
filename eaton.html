@@ -918,16 +918,34 @@
             <code>614A9Ø-0036-C</code> — Same as above with catalog unplated symbol <code>Ø</code> instead of digit <code>1</code> (decoder also accepts <code>614A90-0036-C</code> for keyboard 0).
         </div>
         <div class="geo-example">
-            <code>624A51-0036-C</code> — Series 62 radial; material code <code>5</code> is not defined in the TF100-35D material table — confirm with Eaton.
+            <code>624A51-0036-C</code> — Series 62 radial; material code <code>5</code> is not defined in the TF100-35D material table — confirm with Eaton. Sonkit cross-reference type is <code>CA</code> (material remains flagged).
         </div>
         <div class="geo-example">
-            <code>664-90-0036-C</code> — Series 66 standard internal E-Seal; free height 4; material 9; unplated <code>0</code>; dash 0036.
+            <code>664-90-0036-C</code> — Series 66 standard internal E-Seal; free height 4; material 9; unplated  Sonkit W-Seal type <code>WI</code>.<code>0</code>; dash 0036.
         </div>
         <div class="geo-example">
-            <code>684-W0-0036-C</code> — Series 68 high-flex internal; Waspaloy <code>W</code>; unplated.
+            <code>684-W0-0036-C</code> — Series 68 high-flex internal; Waspaloy <code>W</code>; unplated. Sonkit W-Seal type <code>WI</code> with material <code>Waspaloy</code>.
         </div>
         <div class="geo-example">
-            <code>801A51-0008-C</code> — Boss Series 80; tabulated dash 0008 with boss size, torque, and liner ID per p. 19. Catalog prose example <code>801A51-0036-C</code> uses dash 0036, which is not in the Series 80 table.
+            <code>801A51-0008-C</code> — Boss Series 80; tabulated dash 0008 with boss size, torque, and liner ID per p. 19. Sonkit type <code>BI</code> when dash succeeds (<code>1A</code> unlabeled; material <code>5</code> flagged). Catalog prose example <code>801A51-0036-C</code> uses dash 0036, which is not in the Series 80 table.
+        </div>
+
+        <h3>Sonkit cross-reference (Johnny-confirmed)</h3>
+        <div class="geo-table-wrap">
+            <table>
+                <thead><tr><th scope="col">Eaton</th><th scope="col">Sonkit type</th><th scope="col">Notes</th></tr></thead>
+                <tbody>
+                    <tr><td>61</td><td>CI</td><td>Face internal</td></tr>
+                    <tr><td>62</td><td>CA</td><td>Radial → axial CA</td></tr>
+                    <tr><td>63</td><td>CE</td><td>Face external</td></tr>
+                    <tr><td>66 / 68</td><td>WI</td><td>W-Seal internal (WI/WE also mean Wire Ring in Parker)</td></tr>
+                    <tr><td>67 / 69</td><td>WE</td><td>W-Seal external</td></tr>
+                    <tr><td>80</td><td>BI</td><td>Boss; requires tabulated dash</td></tr>
+                    <tr><td>Material 9</td><td>Alloy718</td><td>—</td></tr>
+                    <tr><td>Material W</td><td>Waspaloy</td><td>Standard Sonkit material name</td></tr>
+                    <tr><td>Material 5</td><td>flagged</td><td>Not defined in TF100-35D</td></tr>
+                </tbody>
+            </table>
         </div>
 
         <h3>FAQ</h3>
