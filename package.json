@@ -10,15 +10,18 @@
     "deploy:preview": "vercel",
     "vercel:login": "vercel login",
     "vercel:status": "./scripts/vercel-status.sh",
-    "test": "node tests/technetics-decoder.test.js",
-    "test:technetics": "node tests/technetics-decoder.test.js"
+    "test": "node tests/technetics-decoder.test.js && node tests/garlock-decoder.test.js",
+    "test:technetics": "node tests/technetics-decoder.test.js",
+    "test:garlock": "node tests/garlock-decoder.test.js",
+    "record:garlock-preview": "node scripts/record-garlock-preview.mjs"
   },
   "keywords": [
     "metal-seal",
     "decoder",
     "parker",
     "htms",
-    "technetics"
+    "technetics",
+    "garlock"
   ],
   "author": "Johnny",
   "license": "MIT",
@@ -27,4 +30,3 @@
     "nodemailer": "^6.9.7"
   }
 }
-
