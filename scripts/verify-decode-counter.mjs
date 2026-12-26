@@ -55,6 +55,11 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/api/save-query.js' || url.pathname === '/api/save-query') {
     if (req.method === 'GET') {
       const brand = String(url.searchParams.get('brand') || '').toLowerCase();
+      if (brand === 'all') {
+        let total = 0;
+        for (const k of Object.keys(counts)) total += counts[k];
+        return sendJson(res, 200, { success: true, counts: { ...counts }, total, source: 'mock' });
+      }
       if (!(brand in counts)) return sendJson(res, 400, { success: false, error: 'bad brand' });
       return sendJson(res, 200, { success: true, brand, count: counts[brand], source: 'mock' });
     }
@@ -96,13 +101,14 @@ async function waitForCounter(page) {
   await page.waitForFunction(() => {
     const root = document.getElementById('decodeCounter');
     const val = document.getElementById('decodeCounterValue');
-    return root && !root.hidden && val && val.textContent && val.textContent !== '—';
+    const flap = val && val.getAttribute('data-flap-value');
+    return root && !root.hidden && val && flap && /^\d+$/.test(flap);
   }, { timeout: 8000 });
-  return page.$eval('#decodeCounterValue', (el) => el.textContent.trim());
+  return page.$eval('#decodeCounterValue', (el) => el.getAttribute('data-flap-value') || '');
 }
 
 async function readCounter(page) {
-  return page.$eval('#decodeCounterValue', (el) => el.textContent.trim());
+  return page.$eval('#decodeCounterValue', (el) => el.getAttribute('data-flap-value') || '');
 }
 
 async function main() {
@@ -140,7 +146,8 @@ async function main() {
       await page.waitForFunction((prev) => {
         const val = document.getElementById('decodeCounterValue');
         if (!val) return false;
-        const n = Number(String(val.textContent).replace(/,/g, ''));
+        const flap = val.getAttribute('data-flap-value') || '';
+        const n = Number(flap);
         return Number.isFinite(n) && n === prev + 1;
       }, { timeout: 8000 }, initialNum);
 
