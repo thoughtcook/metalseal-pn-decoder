@@ -320,7 +320,7 @@ test('Sonkit type map: MOT→OGI, MOV→OVI, MOW→OVE, MCX→CI, MCY→CE', () 
   assert.strictEqual(SONKIT_TYPE_MAP.MCY, 'CE');
 });
 
-test('Sonkit MOTCG1000-1HS → OGI with groove-size caveat and SS316L pass-through', () => {
+test('Sonkit MOTCG1000-1HS → OGI with confirmed SS316L and groove-size caveat', () => {
   const s = generateSonkitPN('MOTCG1000-1HS');
   assert.strictEqual(s.ok, true);
   assert.ok(s.pn.startsWith('OGI-'));
@@ -328,7 +328,7 @@ test('Sonkit MOTCG1000-1HS → OGI with groove-size caveat and SS316L pass-throu
   assert.ok(/SS316L/.test(s.pn), s.pn);
   assert.ok(/AH/.test(s.pn));
   assert.ok(/Ag75\/88/.test(s.pn), s.pn); // 0.075–0.088 mm → microns
-  assert.ok(s.unmapped.some((u) => u.segment === 'material' && u.willsCode === 'H'));
+  assert.ok(!s.unmapped.some((u) => u.segment === 'material' && u.willsCode === 'H'));
   assert.ok(s.unmapped.some((u) => u.segment === 'size'));
 });
 
@@ -346,7 +346,8 @@ test('Sonkit MCXCG1500-1NU2 → CI with AH and Ag50/63', () => {
   assert.ok(/Alloy750/.test(s.pn), s.pn);
   assert.ok(/-AH-/.test(s.pn), s.pn);
   assert.ok(/Ag50\/63/.test(s.pn), s.pn);
-  assert.ok(s.notes.some((n) => /CI\/CE|not yet confirmed/i.test(n)));
+  assert.ok(!s.notes.some((n) => /not yet confirmed/i.test(n)));
+  assert.ok(!s.unmapped.some((u) => u.segment === 'type'));
 });
 
 test('Sonkit MCYOR1050-1LR2 → CE ID Alloy718', () => {
@@ -362,13 +363,22 @@ test('Sonkit non-plated → coating 00', () => {
   assert.ok(/-00$/.test(s.pn), s.pn);
 });
 
-test('Sonkit treatment 1→WH, 4→SAAH, 5→NACE; 3 pass-through', () => {
+test('Sonkit treatment 1→WH, 4→SAAH, 5→SAAH; 3 pass-through', () => {
   assert.ok(/-WH-/.test(generateSonkitPN('MCXCG1500-1NU1').pn));
   assert.ok(/-SAAH-/.test(generateSonkitPN('MCXCG1500-1NU4').pn));
-  assert.ok(/-NACE-/.test(generateSonkitPN('MCXCG1500-1LU5').pn));
+  const t5 = generateSonkitPN('MCXCG1500-1LU5');
+  assert.ok(/-SAAH-/.test(t5.pn), t5.pn);
+  assert.ok(!/-NACE-/.test(t5.pn), t5.pn);
+  assert.ok(!t5.unmapped.some((u) => u.segment === 'ht'));
   const t3 = generateSonkitPN('MCXCG1500-1NU3');
   assert.ok(/-3-/.test(t3.pn), t3.pn);
   assert.ok(t3.unmapped.some((u) => u.segment === 'ht' && u.willsCode === '3'));
+});
+
+test('Sonkit material H → confirmed SS316L (no unmapped flag)', () => {
+  const s = generateSonkitPN('MOTBS1000-1HS');
+  assert.ok(/SS316L/.test(s.pn), s.pn);
+  assert.ok(!s.unmapped.some((u) => u.segment === 'material'));
 });
 
 test('Sonkit MOTBS1000-1HS inch converts diameter to mm', () => {

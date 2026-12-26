@@ -202,7 +202,7 @@
   /**
    * Sonkit PN format (identical to Parker/HTMS/Garlock converters):
    *   TYPE-SIZE-MATERIAL-HT-COATING
-   * Type map: Johnny-confirmed for MOT/MOV/MOW; CI/CE proposed from Parker/HTMS pages.
+   * Type map: Johnny-confirmed for MOT/MOV/MOW and MCX/MCY (CI/CE).
    */
   const SONKIT_TYPE_MAP = {
     MOT: 'OGI',
@@ -212,22 +212,22 @@
     MCY: 'CE',
   };
 
-  // Exact Sonkit material names from Parker matMap / HTMS sonkitMatMap
+  // Johnny-confirmed Sonkit material names (Parker/HTMS tokens + Wills H → SS316L)
   const SONKIT_MATERIAL_MAP = {
+    H: 'SS316L', // AISI 316L (1.4435) — Johnny-confirmed keep SS316L
     E: 'SS321', // AISI 321 — Parker 03 / HTMS 3
     M: 'Alloy600', // Inconel 600 — Parker 06 / HTMS 4
     N: 'Alloy750', // Inconel X750 — Parker 07 / HTMS 1
     L: 'Alloy718', // Inconel 718 — Parker 14 / HTMS 2
-    // H = AISI 316L — no exact SS316L token in Parker/HTMS maps (only SS316)
   };
 
-  // Wills C treatment → Sonkit HT (Parker htMap / HTMS htMap verified tokens only)
+  // Wills C treatment → Sonkit HT (Johnny-confirmed; treatment 3 remains unmapped)
   const SONKIT_HT_MAP = {
     '1': 'WH', // Work hardened — Parker 1 / HTMS 1
     '2': 'AH', // Standard age hardened — Parker 2 / HTMS 2
-    // '3' Age hardened (long cycle) — no exact Sonkit token (HTMS 3 = Soft Annealing)
-    '4': 'SAAH', // Solution annealed & age hardened — Parker 6 → SAAH
-    '5': 'NACE', // NACE MR0175 — Parker 8 → NACE
+    // '3' Age hardened (long cycle) — no exact Sonkit token; pass through
+    '4': 'SAAH', // Solution annealed & age hardened
+    '5': 'SAAH', // NACE MR0175 catalog treatment → Sonkit SAAH (Johnny-confirmed; same as 4)
   };
 
   const SONKIT_DEFAULT_HT = 'AH';
@@ -740,13 +740,6 @@
     const typeCode = decoded.typeCode;
     if (Object.prototype.hasOwnProperty.call(SONKIT_TYPE_MAP, typeCode)) {
       sonkitType = SONKIT_TYPE_MAP[typeCode];
-      if (typeCode === 'MCX' || typeCode === 'MCY') {
-        notes.push(
-          'Sonkit C-ring type ' +
-            sonkitType +
-            ' is proposed from Parker/HTMS convention (CI/CE) — not yet confirmed by Johnny for Wills Rings®.'
-        );
-      }
     } else {
       sonkitType = typeCode || '?';
       unmapped.push({
@@ -797,21 +790,12 @@
       });
     } else if (Object.prototype.hasOwnProperty.call(SONKIT_MATERIAL_MAP, matCode)) {
       sonkitMat = SONKIT_MATERIAL_MAP[matCode];
-    } else if (matCode === 'H') {
-      // AISI 316L — Parker/HTMS maps only list SS316, not SS316L
-      sonkitMat = 'SS316L';
-      unmapped.push({
-        segment: 'material',
-        willsCode: 'H',
-        reason:
-          'Wills Rings H is AISI 316L (1.4435). Parker/HTMS Sonkit maps list SS316 only — SS316L is a pass-through; confirm with Johnny/Sonkit.',
-      });
     } else {
       sonkitMat = String(decoded.material || matCode).replace(/\s+/g, '') || 'Unknown';
       unmapped.push({
         segment: 'material',
         willsCode: matCode,
-        reason: 'No verified Sonkit material name in Parker/HTMS maps — confirm with Sonkit.',
+        reason: 'No verified Sonkit material name — confirm with Sonkit.',
       });
     }
 
