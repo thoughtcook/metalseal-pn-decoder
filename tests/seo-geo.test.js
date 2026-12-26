@@ -8,6 +8,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const { decodeTechnetics } = require('../js/technetics-decoder.js');
 const { decodeGarlock } = require('../js/garlock-decoder.js');
+const { decodeTrelleborg } = require('../js/trelleborg-decoder.js');
 
 let passed = 0;
 let failed = 0;
@@ -83,6 +84,7 @@ function extractWorkedExampleCodes(html, brand) {
     if (brand === 'htms' && /^[A-Z]{2,3}-/.test(v)) codes.add(v);
     if (brand === 'technetics' && /^\d{4}-/.test(v)) codes.add(v);
     if (brand === 'garlock' && /^U[0-9A-X]/i.test(v)) codes.add(v);
+    if (brand === 'trelleborg' && /^M[OC][TVWXY]/i.test(v)) codes.add(v);
   }
   return [...codes];
 }
@@ -156,7 +158,7 @@ test('robots.txt allows bots and declares sitemap', () => {
   assert.ok(txt.includes('Sitemap: https://www.metalseal-pn-decoder.com/sitemap.xml'));
 });
 
-test('sitemap.xml lists all five URLs with lastmod 2026-12-26', () => {
+test('sitemap.xml lists all six URLs with lastmod 2026-12-26', () => {
   const xml = read('sitemap.xml');
   for (const loc of [
     'https://www.metalseal-pn-decoder.com/',
@@ -164,6 +166,7 @@ test('sitemap.xml lists all five URLs with lastmod 2026-12-26', () => {
     'https://www.metalseal-pn-decoder.com/htms.html',
     'https://www.metalseal-pn-decoder.com/technetics.html',
     'https://www.metalseal-pn-decoder.com/garlock.html',
+    'https://www.metalseal-pn-decoder.com/trelleborg.html',
   ]) {
     assert.ok(xml.includes(`<loc>${loc}</loc>`), `Missing ${loc}`);
   }
@@ -172,7 +175,7 @@ test('sitemap.xml lists all five URLs with lastmod 2026-12-26', () => {
 
 test('llms.txt indexes all brand decoders and verified examples', () => {
   const txt = read('llms.txt');
-  for (const brand of ['Parker', 'HTMS', 'Technetics', 'Garlock']) {
+  for (const brand of ['Parker', 'HTMS', 'Technetics', 'Garlock', 'Trelleborg']) {
     assert.ok(txt.includes(brand), `llms.txt missing ${brand}`);
   }
   for (const pn of [
@@ -180,11 +183,13 @@ test('llms.txt indexes all brand decoders and verified examples', () => {
     'CI-009931-3.96M-2/0-1-SN50',
     '9200-187-10250-12 08-(T)',
     'U2312-03625SEA',
+    'MOTCG1000-1HS',
   ]) {
     assert.ok(txt.includes(pn), `llms.txt missing example ${pn}`);
   }
   assert.ok(txt.includes('https://www.metalseal-pn-decoder.com/parker.html'));
   assert.ok(txt.includes('MOR 4'));
+  assert.ok(txt.includes('9900247GBGA0425'));
 });
 
 // --- Page SEO ---
@@ -194,6 +199,7 @@ const pages = [
   { file: 'htms.html', canonical: 'https://www.metalseal-pn-decoder.com/htms.html', faq: true, types: ['WebApplication', 'FAQPage'] },
   { file: 'technetics.html', canonical: 'https://www.metalseal-pn-decoder.com/technetics.html', faq: true, types: ['WebApplication', 'FAQPage'] },
   { file: 'garlock.html', canonical: 'https://www.metalseal-pn-decoder.com/garlock.html', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'trelleborg.html', canonical: 'https://www.metalseal-pn-decoder.com/trelleborg.html', faq: true, types: ['WebApplication', 'FAQPage'] },
 ];
 
 for (const page of pages) {
@@ -219,13 +225,15 @@ for (const page of pages) {
 test('index.html preview videos reference existing lightweight assets', () => {
   const html = read('index.html');
   assert.ok(!html.includes('preview.gif'), 'GIF embeds should be removed from index.html');
-  const brands = ['parker', 'htms', 'technetics', 'garlock'];
-  // Original GIF byte sizes (pre-conversion)
+  const brands = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg'];
+  // Original GIF byte sizes (pre-conversion). Trelleborg never shipped a GIF —
+  // use a 2.5 MB baseline so the lightweight video must stay under ~875 KB total.
   const gifBytes = {
     parker: 2593316,
     htms: 5113477,
     technetics: 6742953,
     garlock: 11235007,
+    trelleborg: 2500000,
   };
   for (const b of brands) {
     assert.ok(html.includes(`${b}-preview.webm`));
@@ -244,18 +252,19 @@ test('index.html preview videos reference existing lightweight assets', () => {
 });
 
 test('legacy preview GIFs are removed from the site root', () => {
-  for (const b of ['parker', 'htms', 'technetics', 'garlock']) {
+  for (const b of ['parker', 'htms', 'technetics', 'garlock', 'trelleborg']) {
     assert.ok(!exists(`${b}-preview.gif`), `${b}-preview.gif should be deleted`);
   }
 });
 
 // --- ?pn= wiring ---
-test('?pn= auto-decode is wired on all four brand pages', () => {
+test('?pn= auto-decode is wired on all five brand pages', () => {
   const checks = [
     ['parker.html', 'partNumberInput', 'decodeParker'],
     ['htms.html', 'htmsInput', 'decodeHTMS'],
     ['technetics.html', 'techneticsInput', 'decodeTechneticsUI'],
     ['garlock.html', 'garlockInput', 'decodeGarlockUI'],
+    ['trelleborg.html', 'trelleborgInput', 'decodeTrelleborgUI'],
   ];
   for (const [file, inputId, decodeFn] of checks) {
     const html = read(file);
@@ -310,11 +319,22 @@ test('Garlock worked / fill examples decode via GarlockDecoder', () => {
   }
 });
 
+test('Trelleborg worked / fill examples decode via TrelleborgDecoder', () => {
+  const html = read('trelleborg.html');
+  const examples = [...new Set([...extractFillExamples(html), ...extractWorkedExampleCodes(html, 'trelleborg')])];
+  assert.ok(examples.length >= 7, 'expected >=7 Trelleborg examples');
+  for (const pn of examples) {
+    const result = decodeTrelleborg(pn);
+    assert.ok(result.ok, `Trelleborg decode failed for ${pn}: ${result.error}`);
+  }
+});
+
 test('brand pages include cross-links and inquiry CTA', () => {
-  for (const file of ['parker.html', 'htms.html', 'technetics.html', 'garlock.html']) {
+  for (const file of ['parker.html', 'htms.html', 'technetics.html', 'garlock.html', 'trelleborg.html']) {
     const html = read(file);
     assert.ok(html.includes('index.html'), `${file} missing home link`);
     assert.ok(/openInquiryModal|btn-send-inquiry|Send Inquiry/i.test(html), `${file} missing inquiry CTA`);
+    assert.ok(html.includes('trelleborg.html') || file === 'trelleborg.html', `${file} missing Trelleborg cross-link`);
   }
 });
 
