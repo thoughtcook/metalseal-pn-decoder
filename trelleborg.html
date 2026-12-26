@@ -206,18 +206,8 @@
         }
         .decode-btn:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
         .examples { text-align: center; margin-bottom: 10px; font-size: 0.9em; color: #666; line-height: 1.8; }
-        .decode-counter {
-            text-align: center;
-            margin: 0 0 18px;
-            font-size: 0.85em;
-            color: #888;
-            letter-spacing: 0.01em;
-        }
-        .decode-counter-value {
-            color: var(--primary-color);
-            font-weight: 700;
-            margin-left: 0.3em;
-        }
+        /* Split-flap scoreboard styles injected by js/decode-counter.js */
+        .decode-counter { text-align: center; margin: 0 0 18px; }
         .example-link {
             color: var(--secondary-color);
             cursor: pointer;
@@ -658,10 +648,13 @@
                 <span class="example-link" onclick="fillExample('MOTBS1000-1HS')" data-i18n="exampleMotBs">MOTBS1000-1HS</span>
                 <span class="example-link" onclick="fillExample('MCXCS5000-1NU2')" data-i18n="exampleMcxCs">MCXCS5000-1NU2</span>
             </div>
-            <p id="decodeCounter" class="decode-counter" hidden aria-live="polite">
-                <span data-i18n="decodeCounterLabel">Part numbers decoded:</span>
-                <strong class="decode-counter-value" id="decodeCounterValue">—</strong>
-            </p>
+            <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+                <div class="decode-counter-board">
+                    <span class="decode-counter-live" aria-hidden="true"></span>
+                    <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                    <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
+                </div>
+            </div>
 
             <div id="errorMsg" class="error-msg"></div>
             <div id="warnBanner" class="warn-banner"></div>

@@ -1,14 +1,34 @@
 /**
- * Shared per-brand decode counter.
+ * Shared per-brand decode counter with Solari-style split-flap scoreboard UI.
  * Loads global counts via GET /api/save-query.js?brand=… (Supabase decoder_queries)
  * and persists successful decodes via POST /api/save-query.js.
+ * Homepage uses GET ?brand=all for a unified multi-brand scoreboard.
  *
  * Works in the browser (window.DecodeCounter) and in Node tests (module.exports).
  */
 'use strict';
 
 var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg']);
+var MIN_FLAP_DIGITS = 4;
+var FLIP_MS = 420;
 var DEDUP_MS = 800;
+var STYLE_ID = 'decode-counter-flap-styles';
+
+var BRAND_SCOREBOARD = Object.freeze([
+  { id: 'parker', label: 'Parker', accent: '#fdb913', href: 'parker.html' },
+  { id: 'htms', label: 'HTMS', accent: '#005ca9', href: 'htms.html' },
+  { id: 'technetics', label: 'Technetics', accent: '#e31b23', href: 'technetics.html' },
+  { id: 'garlock', label: 'Garlock', accent: '#059669', href: 'garlock.html' },
+  { id: 'trelleborg', label: 'Trelleborg', accent: '#1d4ed8', href: 'trelleborg.html' }
+]);
+
+var HOME_I18N = Object.freeze({
+  en: { liveDecodes: 'LIVE DECODES', total: 'TOTAL' },
+  zh: { liveDecodes: '实时解码', total: '合计' },
+  ru: { liveDecodes: 'ДЕКОДИРОВАНИЯ', total: 'ИТОГО' },
+  fr: { liveDecodes: 'DÉCODAGES LIVE', total: 'TOTAL' },
+  es: { liveDecodes: 'DECODIFICACIONES', total: 'TOTAL' }
+});
 
 function normalizeBrand(brand) {
   var b = String(brand || '').toLowerCase().trim();
@@ -28,6 +48,42 @@ function formatCount(n, locale) {
   }
 }
 
+/**
+ * Zero-pad integer counts for split-flap tiles (min 4 digits, expands for 5+).
+ */
+function formatFlapDigits(n, minDigits) {
+  var min = typeof minDigits === 'number' && minDigits > 0 ? minDigits : MIN_FLAP_DIGITS;
+  if (n === null || n === undefined || n === '') return null;
+  var num = Number(n);
+  if (!Number.isFinite(num) || num < 0) return null;
+  var whole = Math.floor(num);
+  var s = String(whole);
+  while (s.length < min) s = '0' + s;
+  return s;
+}
+
+/**
+ * Diff two padded digit strings for flip transitions.
+ * Shorter strings are left-padded with '0' to the longer length (min 4).
+ */
+function flapDigitTransitions(fromDigits, toDigits, minDigits) {
+  var min = typeof minDigits === 'number' && minDigits > 0 ? minDigits : MIN_FLAP_DIGITS;
+  var a = fromDigits == null ? '' : String(fromDigits);
+  var b = toDigits == null ? '' : String(toDigits);
+  var len = Math.max(a.length, b.length, min);
+  while (a.length < len) a = '0' + a;
+  while (b.length < len) b = '0' + b;
+  var out = [];
+  for (var i = 0; i < len; i++) {
+    out.push({
+      from: a.charAt(i),
+      to: b.charAt(i),
+      changed: a.charAt(i) !== b.charAt(i)
+    });
+  }
+  return out;
+}
+
 function parseCountResponse(payload) {
   if (!payload || typeof payload !== 'object') return null;
   var raw = payload.count;
@@ -39,6 +95,45 @@ function parseCountResponse(payload) {
     if (Number.isFinite(parsed)) return Math.max(0, Math.floor(parsed));
   }
   return null;
+}
+
+function parseAllCountsResponse(payload) {
+  if (!payload || typeof payload !== 'object' || !payload.counts || typeof payload.counts !== 'object') {
+    return null;
+  }
+  var counts = {};
+  var total = 0;
+  var any = false;
+  for (var i = 0; i < VALID_BRANDS.length; i++) {
+    var brand = VALID_BRANDS[i];
+    var raw = payload.counts[brand];
+    var n = null;
+    if (typeof raw === 'number' && Number.isFinite(raw)) n = Math.max(0, Math.floor(raw));
+    else if (typeof raw === 'string' && raw.trim() !== '') {
+      var parsed = Number(raw);
+      if (Number.isFinite(parsed)) n = Math.max(0, Math.floor(parsed));
+    }
+    counts[brand] = n;
+    if (n !== null) {
+      any = true;
+      total += n;
+    }
+  }
+  if (!any) return null;
+  var declared = payload.total;
+  if (typeof declared === 'number' && Number.isFinite(declared)) {
+    total = Math.max(0, Math.floor(declared));
+  }
+  return { counts: counts, total: total, source: payload.source || null };
+}
+
+function prefersReducedMotion() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) {
+    return false;
+  }
 }
 
 function createDecodeCounter(options) {
@@ -162,6 +257,9 @@ function createDecodeCounter(options) {
     bumpLocal: bumpLocal,
     formatCount: function (n, locale) {
       return formatCount(n === undefined ? count : n, locale);
+    },
+    formatFlapDigits: function (n, minDigits) {
+      return formatFlapDigits(n === undefined ? count : n, minDigits);
     }
   };
 }
@@ -175,10 +273,230 @@ function resolveEl(ref, fallback) {
   return ref;
 }
 
+function ensureStyles() {
+  if (typeof document === 'undefined') return;
+  if (document.getElementById(STYLE_ID)) return;
+  var style = document.createElement('style');
+  style.id = STYLE_ID;
+  style.textContent = [
+    '.decode-counter{text-align:center;margin:0 0 20px;font-size:0.85em;color:#8a93a3;letter-spacing:0.01em;}',
+    '.decode-counter[hidden]{display:none!important;}',
+    '.decode-counter-board{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;',
+    'background:linear-gradient(180deg,#1b2230 0%,#11161f 100%);',
+    'border:1px solid #2a3344;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 6px 16px rgba(0,0,0,0.22);',
+    'max-width:100%;}',
+    '.decode-counter-live{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,0.55);',
+    'flex:0 0 auto;animation:dc-live-pulse 1.6s ease-out infinite;}',
+    '@keyframes dc-live-pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,0.55);}70%{box-shadow:0 0 0 8px rgba(239,68,68,0);}100%{box-shadow:0 0 0 0 rgba(239,68,68,0);}}',
+    '.decode-counter-label{color:#c5ccd8;font-size:0.92em;white-space:nowrap;}',
+    '.decode-counter-value,.sf-digits{display:inline-flex;align-items:center;gap:3px;margin:0;font-weight:700;',
+    'font-variant-numeric:tabular-nums;line-height:1;}',
+    '.sf-digit{position:relative;width:1.15em;height:1.55em;perspective:180px;flex:0 0 auto;',
+    'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;',
+    'font-size:1.15em;color:#f4f7fb;border-radius:3px;background:#0c1018;',
+    'box-shadow:inset 0 0 0 1px #2c3648,0 1px 2px rgba(0,0,0,0.35);overflow:hidden;}',
+    '.sf-digit::before,.sf-digit::after{content:"";position:absolute;top:50%;width:3px;height:6px;margin-top:-3px;',
+    'background:#3a4558;z-index:5;border-radius:1px;}',
+    '.sf-digit::before{left:-1px;}.sf-digit::after{right:-1px;}',
+    '.sf-half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;display:flex;justify-content:center;',
+    'background:linear-gradient(180deg,#1a2230 0%,#141b27 100%);}',
+    '.sf-top{top:0;align-items:flex-end;border-bottom:1px solid rgba(0,0,0,0.55);',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);z-index:1;}',
+    '.sf-bottom{bottom:0;align-items:flex-start;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.03);z-index:1;}',
+    '.sf-char{display:block;height:200%;line-height:1.55em;font-weight:700;letter-spacing:0;}',
+    '.sf-top .sf-char{transform:translateY(0);}.sf-bottom .sf-char{transform:translateY(-50%);}',
+    '.sf-seam{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,0.65);z-index:4;pointer-events:none;}',
+    '.sf-flap{position:absolute;left:0;width:100%;height:50%;overflow:hidden;display:flex;justify-content:center;',
+    'backface-visibility:hidden;transform-style:preserve-3d;transform-origin:center bottom;z-index:3;',
+    'background:linear-gradient(180deg,#222b3b 0%,#171e2b 100%);}',
+    '.sf-flap-top{top:0;align-items:flex-end;border-bottom:1px solid rgba(0,0,0,0.55);transform-origin:center bottom;}',
+    '.sf-flap-bottom{top:50%;align-items:flex-start;transform-origin:center top;transform:rotateX(90deg);',
+    'background:linear-gradient(180deg,#171e2b 0%,#121823 100%);}',
+    '.sf-digit.is-flipping .sf-flap-top{animation:sf-flip-top ' + FLIP_MS + 'ms ease-in forwards;}',
+    '.sf-digit.is-flipping .sf-flap-bottom{animation:sf-flip-bottom ' + FLIP_MS + 'ms ease-out forwards;}',
+    '@keyframes sf-flip-top{0%{transform:rotateX(0deg);}100%{transform:rotateX(-90deg);}}',
+    '@keyframes sf-flip-bottom{0%{transform:rotateX(90deg);}100%{transform:rotateX(0deg);}}',
+    '@media (prefers-reduced-motion:reduce){',
+    '.decode-counter-live{animation:none;}.sf-digit.is-flipping .sf-flap-top,.sf-digit.is-flipping .sf-flap-bottom{animation:none;transform:none;}',
+    '}',
+    /* Homepage unified scoreboard */
+    '.brand-scoreboard{margin:0 0 28px;padding:14px 16px;border-radius:12px;',
+    'background:linear-gradient(180deg,#1b2230 0%,#11161f 100%);border:1px solid #2a3344;',
+    'box-shadow:0 10px 24px rgba(0,0,0,0.18),inset 0 1px 0 rgba(255,255,255,0.05);color:#d7dde8;}',
+    '.brand-scoreboard[hidden]{display:none!important;}',
+    '.brand-scoreboard-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;}',
+    '.brand-scoreboard-title{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;',
+    'letter-spacing:0.12em;text-transform:uppercase;color:#f4f7fb;}',
+    '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#aeb6c5;}',
+    '.brand-scoreboard-total .sf-digits{transform:scale(0.92);transform-origin:right center;}',
+    '.brand-scoreboard-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}',
+    '.brand-score-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:8px;',
+    'text-decoration:none;color:inherit;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);',
+    'transition:transform 0.2s ease,background 0.2s ease,border-color 0.2s ease;min-width:0;}',
+    '.brand-score-cell:hover{transform:translateY(-2px);background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);}',
+    '.brand-score-name{font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;',
+    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;',
+    'border-bottom:2px solid var(--brand-accent,#888);padding-bottom:2px;}',
+    '@media (max-width:900px){.brand-scoreboard-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}',
+    '@media (max-width:560px){',
+    '.brand-scoreboard{padding:12px;margin-bottom:20px;}',
+    '.brand-scoreboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}',
+    '.decode-counter-board{gap:8px;padding:7px 10px;}',
+    '.decode-counter-label{font-size:0.82em;}',
+    '.sf-digit{font-size:1.05em;width:1.1em;height:1.5em;}',
+    '}'
+  ].join('');
+  document.head.appendChild(style);
+}
+
+function createDigitEl(digit) {
+  var el = document.createElement('span');
+  el.className = 'sf-digit';
+  el.setAttribute('data-digit', digit);
+  el.innerHTML =
+    '<span class="sf-half sf-top"><span class="sf-char">' + digit + '</span></span>' +
+    '<span class="sf-half sf-bottom"><span class="sf-char">' + digit + '</span></span>' +
+    '<span class="sf-seam" aria-hidden="true"></span>';
+  return el;
+}
+
+function setDigitStatic(digitEl, digit) {
+  digitEl.setAttribute('data-digit', digit);
+  var chars = digitEl.querySelectorAll('.sf-char');
+  for (var i = 0; i < chars.length; i++) chars[i].textContent = digit;
+  var flaps = digitEl.querySelectorAll('.sf-flap');
+  for (var j = 0; j < flaps.length; j++) {
+    if (flaps[j].parentNode) flaps[j].parentNode.removeChild(flaps[j]);
+  }
+  digitEl.classList.remove('is-flipping');
+}
+
+function flipDigit(digitEl, nextDigit) {
+  var prev = digitEl.getAttribute('data-digit') || '0';
+  if (prev === nextDigit) {
+    setDigitStatic(digitEl, nextDigit);
+    return;
+  }
+  if (prefersReducedMotion()) {
+    setDigitStatic(digitEl, nextDigit);
+    return;
+  }
+
+  // Clear any in-flight flip.
+  var oldFlaps = digitEl.querySelectorAll('.sf-flap');
+  for (var i = 0; i < oldFlaps.length; i++) {
+    if (oldFlaps[i].parentNode) oldFlaps[i].parentNode.removeChild(oldFlaps[i]);
+  }
+
+  // Bottom static shows the new digit immediately (revealed by flap).
+  var bottomChar = digitEl.querySelector('.sf-bottom .sf-char');
+  if (bottomChar) bottomChar.textContent = nextDigit;
+
+  var topFlap = document.createElement('span');
+  topFlap.className = 'sf-flap sf-flap-top';
+  topFlap.innerHTML = '<span class="sf-char">' + prev + '</span>';
+
+  var bottomFlap = document.createElement('span');
+  bottomFlap.className = 'sf-flap sf-flap-bottom';
+  bottomFlap.innerHTML = '<span class="sf-char">' + nextDigit + '</span>';
+
+  digitEl.appendChild(topFlap);
+  digitEl.appendChild(bottomFlap);
+  digitEl.classList.add('is-flipping');
+  digitEl.setAttribute('data-digit', nextDigit);
+
+  window.setTimeout(function () {
+    setDigitStatic(digitEl, nextDigit);
+  }, FLIP_MS + 30);
+}
+
+/**
+ * Render or update a split-flap digit strip inside `container`.
+ * Returns the current digit string shown.
+ */
+function renderFlapDigits(container, nextCount, options) {
+  var opts = options || {};
+  var minDigits = opts.minDigits || MIN_FLAP_DIGITS;
+  var animate = opts.animate !== false;
+  var next = formatFlapDigits(nextCount, minDigits);
+  if (!container || next === null) return null;
+
+  var prev = container.getAttribute('data-flap-value');
+  var transitions = flapDigitTransitions(prev == null ? null : prev, next, minDigits);
+
+  // Rebuild digit nodes when length changes.
+  var digits = container.querySelectorAll('.sf-digit');
+  if (digits.length !== transitions.length) {
+    container.textContent = '';
+    container.classList.add('sf-digits');
+    for (var i = 0; i < transitions.length; i++) {
+      container.appendChild(createDigitEl(transitions[i].from));
+    }
+    digits = container.querySelectorAll('.sf-digit');
+  }
+
+  for (var d = 0; d < transitions.length; d++) {
+    var t = transitions[d];
+    var el = digits[d];
+    if (!el) continue;
+    if (!animate || prev == null || !t.changed) {
+      setDigitStatic(el, t.to);
+    } else {
+      flipDigit(el, t.to);
+    }
+  }
+
+  container.setAttribute('data-flap-value', next);
+  container.setAttribute('aria-label', String(Math.floor(Number(nextCount))));
+  return next;
+}
+
 function mount(options) {
   var opts = options || {};
+  ensureStyles();
+
   var root = resolveEl(opts.root);
   var valueEl = resolveEl(opts.valueEl, root ? root.querySelector('.decode-counter-value') : null);
+
+  // Upgrade plain markup into scoreboard housing if needed.
+  if (root && !root.querySelector('.decode-counter-board')) {
+    var labelEl = root.querySelector('[data-i18n="decodeCounterLabel"]') || root.querySelector('.decode-counter-label');
+    var existingValue = valueEl;
+    var board = document.createElement('div');
+    board.className = 'decode-counter-board';
+
+    var live = document.createElement('span');
+    live.className = 'decode-counter-live';
+    live.setAttribute('aria-hidden', 'true');
+    board.appendChild(live);
+
+    if (labelEl) {
+      labelEl.classList.add('decode-counter-label');
+      board.appendChild(labelEl);
+    }
+
+    if (!existingValue) {
+      existingValue = document.createElement('div');
+      existingValue.className = 'decode-counter-value';
+      existingValue.id = 'decodeCounterValue';
+    } else {
+      // Convert <strong> to a digit host without losing the id.
+      if (existingValue.tagName === 'STRONG') {
+        var host = document.createElement('div');
+        host.className = 'decode-counter-value sf-digits';
+        host.id = existingValue.id || 'decodeCounterValue';
+        existingValue = host;
+      } else {
+        existingValue.classList.add('sf-digits');
+      }
+    }
+    board.appendChild(existingValue);
+    root.textContent = '';
+    root.appendChild(board);
+    valueEl = existingValue;
+  } else if (valueEl) {
+    valueEl.classList.add('sf-digits');
+  }
 
   function hide() {
     if (!root) return;
@@ -188,10 +506,21 @@ function mount(options) {
 
   function show(n) {
     if (valueEl) {
-      valueEl.textContent = formatCount(
-        n,
-        opts.locale || (typeof opts.getLanguage === 'function' ? opts.getLanguage() : undefined)
-      );
+      var prev = valueEl.getAttribute('data-flap-value');
+      // First paint: animate from 0000 → live count for a scoreboard feel.
+      if (prev == null && typeof n === 'number') {
+        renderFlapDigits(valueEl, 0, { animate: false });
+        // Force a frame so the flip animation can run.
+        if (typeof window !== 'undefined' && window.requestAnimationFrame) {
+          window.requestAnimationFrame(function () {
+            renderFlapDigits(valueEl, n, { animate: true });
+          });
+        } else {
+          renderFlapDigits(valueEl, n, { animate: true });
+        }
+      } else {
+        renderFlapDigits(valueEl, n, { animate: true });
+      }
     }
     if (root) {
       root.hidden = false;
@@ -222,14 +551,133 @@ function mount(options) {
   return counter;
 }
 
+function homeLabels(lang) {
+  var key = String(lang || 'en').toLowerCase().slice(0, 2);
+  return HOME_I18N[key] || HOME_I18N.en;
+}
+
+/**
+ * Mount the unified multi-brand scoreboard on the homepage.
+ */
+function mountBrandScoreboard(options) {
+  var opts = options || {};
+  ensureStyles();
+
+  var root = resolveEl(opts.root);
+  if (!root) return null;
+
+  var brands = opts.brands || BRAND_SCOREBOARD;
+  var fetchImpl = opts.fetch;
+  if (!fetchImpl && typeof fetch !== 'undefined') {
+    fetchImpl = fetch.bind(typeof globalThis !== 'undefined' ? globalThis : window);
+  }
+  var countUrl = opts.countUrl || '/api/save-query.js';
+  var lang = opts.lang || (typeof navigator !== 'undefined' && navigator.language) || 'en';
+  var labels = homeLabels(lang);
+
+  root.hidden = true;
+  root.classList.add('brand-scoreboard');
+  root.innerHTML =
+    '<div class="brand-scoreboard-header">' +
+      '<div class="brand-scoreboard-title">' +
+        '<span class="decode-counter-live" aria-hidden="true"></span>' +
+        '<span data-scoreboard-label="live">' + labels.liveDecodes + '</span>' +
+      '</div>' +
+      '<div class="brand-scoreboard-total">' +
+        '<span data-scoreboard-label="total">' + labels.total + '</span>' +
+        '<div class="sf-digits" data-scoreboard-total></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="brand-scoreboard-grid" data-scoreboard-grid></div>';
+
+  var grid = root.querySelector('[data-scoreboard-grid]');
+  var totalEl = root.querySelector('[data-scoreboard-total]');
+  var cellValueEls = {};
+
+  for (var i = 0; i < brands.length; i++) {
+    var b = brands[i];
+    var cell = document.createElement('a');
+    cell.className = 'brand-score-cell';
+    cell.href = b.href;
+    cell.style.setProperty('--brand-accent', b.accent);
+    cell.setAttribute('data-brand', b.id);
+    cell.innerHTML =
+      '<span class="brand-score-name">' + b.label + '</span>' +
+      '<div class="sf-digits" data-brand-value="' + b.id + '"></div>';
+    grid.appendChild(cell);
+    cellValueEls[b.id] = cell.querySelector('[data-brand-value]');
+  }
+
+  async function load() {
+    if (!fetchImpl) return null;
+    try {
+      var res = await fetchImpl(countUrl + '?brand=all', {
+        method: 'GET',
+        headers: { Accept: 'application/json' }
+      });
+      if (!res || !res.ok) return null;
+      var data = await res.json();
+      var parsed = parseAllCountsResponse(data);
+      if (!parsed) return null;
+
+      for (var j = 0; j < brands.length; j++) {
+        var id = brands[j].id;
+        var n = parsed.counts[id];
+        if (n !== null && cellValueEls[id]) {
+          renderFlapDigits(cellValueEls[id], 0, { animate: false });
+          (function (el, value) {
+            if (typeof window !== 'undefined' && window.requestAnimationFrame) {
+              window.requestAnimationFrame(function () {
+                renderFlapDigits(el, value, { animate: true });
+              });
+            } else {
+              renderFlapDigits(el, value, { animate: true });
+            }
+          })(cellValueEls[id], n);
+        }
+      }
+      if (totalEl) {
+        renderFlapDigits(totalEl, 0, { animate: false });
+        if (typeof window !== 'undefined' && window.requestAnimationFrame) {
+          window.requestAnimationFrame(function () {
+            renderFlapDigits(totalEl, parsed.total, { animate: true });
+          });
+        } else {
+          renderFlapDigits(totalEl, parsed.total, { animate: true });
+        }
+      }
+      root.hidden = false;
+      root.setAttribute('aria-hidden', 'false');
+      if (typeof opts.onLoad === 'function') opts.onLoad(parsed);
+      return parsed;
+    } catch (err) {
+      if (typeof opts.onError === 'function') opts.onError(err);
+      root.hidden = true;
+      return null;
+    }
+  }
+
+  load();
+  return { load: load, root: root, brands: brands };
+}
+
 var api = {
   VALID_BRANDS: VALID_BRANDS,
+  BRAND_SCOREBOARD: BRAND_SCOREBOARD,
+  MIN_FLAP_DIGITS: MIN_FLAP_DIGITS,
+  FLIP_MS: FLIP_MS,
   DEDUP_MS: DEDUP_MS,
   normalizeBrand: normalizeBrand,
   formatCount: formatCount,
+  formatFlapDigits: formatFlapDigits,
+  flapDigitTransitions: flapDigitTransitions,
   parseCountResponse: parseCountResponse,
+  parseAllCountsResponse: parseAllCountsResponse,
+  renderFlapDigits: renderFlapDigits,
   createDecodeCounter: createDecodeCounter,
-  mount: mount
+  mount: mount,
+  mountBrandScoreboard: mountBrandScoreboard,
+  homeLabels: homeLabels
 };
 
 if (typeof module !== 'undefined' && module.exports) {

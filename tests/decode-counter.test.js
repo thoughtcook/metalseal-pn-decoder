@@ -1,5 +1,5 @@
 /**
- * Unit tests for the shared per-brand decode counter module.
+ * Unit tests for the shared per-brand decode counter + split-flap scoreboard module.
  */
 'use strict';
 
@@ -77,12 +77,77 @@ async function run() {
     assert.strictEqual(DecodeCounter.formatCount(null), '—');
   });
 
+  await test('formatFlapDigits zero-pads to 4 and expands for 5+', function () {
+    assert.strictEqual(DecodeCounter.formatFlapDigits(0), '0000');
+    assert.strictEqual(DecodeCounter.formatFlapDigits(42), '0042');
+    assert.strictEqual(DecodeCounter.formatFlapDigits(1234), '1234');
+    assert.strictEqual(DecodeCounter.formatFlapDigits(12345), '12345');
+    assert.strictEqual(DecodeCounter.formatFlapDigits(7, 6), '000007');
+    assert.strictEqual(DecodeCounter.formatFlapDigits(null), null);
+    assert.strictEqual(DecodeCounter.formatFlapDigits(-3), null);
+  });
+
+  await test('flapDigitTransitions marks changed digits and pads length', function () {
+    var t = DecodeCounter.flapDigitTransitions('0000', '0042');
+    assert.strictEqual(t.length, 4);
+    assert.strictEqual(t[0].changed, false);
+    assert.strictEqual(t[1].changed, false);
+    assert.strictEqual(t[2].from, '0');
+    assert.strictEqual(t[2].to, '4');
+    assert.strictEqual(t[2].changed, true);
+    assert.strictEqual(t[3].from, '0');
+    assert.strictEqual(t[3].to, '2');
+    assert.strictEqual(t[3].changed, true);
+
+    var expand = DecodeCounter.flapDigitTransitions('9999', '10000');
+    assert.strictEqual(expand.length, 5);
+    assert.strictEqual(expand[0].from, '0');
+    assert.strictEqual(expand[0].to, '1');
+    assert.strictEqual(expand[0].changed, true);
+  });
+
   await test('parseCountResponse reads numeric and string counts', function () {
     assert.strictEqual(DecodeCounter.parseCountResponse({ count: 42 }), 42);
     assert.strictEqual(DecodeCounter.parseCountResponse({ count: '7' }), 7);
     assert.strictEqual(DecodeCounter.parseCountResponse({ count: 'nope' }), null);
     assert.strictEqual(DecodeCounter.parseCountResponse({}), null);
     assert.strictEqual(DecodeCounter.parseCountResponse(null), null);
+  });
+
+  await test('parseAllCountsResponse sums brand counts for homepage scoreboard', function () {
+    var parsed = DecodeCounter.parseAllCountsResponse({
+      success: true,
+      counts: { parker: 10, htms: '20', technetics: 0, garlock: 5, trelleborg: 15 },
+      total: 50,
+      source: 'rpc'
+    });
+    assert.ok(parsed);
+    assert.strictEqual(parsed.counts.parker, 10);
+    assert.strictEqual(parsed.counts.htms, 20);
+    assert.strictEqual(parsed.total, 50);
+    assert.strictEqual(parsed.source, 'rpc');
+    assert.strictEqual(DecodeCounter.parseAllCountsResponse({}), null);
+  });
+
+  await test('BRAND_SCOREBOARD is ordered and data-driven for homepage', function () {
+    assert.deepStrictEqual(
+      DecodeCounter.BRAND_SCOREBOARD.map(function (b) { return b.id; }),
+      ['parker', 'htms', 'technetics', 'garlock', 'trelleborg']
+    );
+    DecodeCounter.BRAND_SCOREBOARD.forEach(function (b) {
+      assert.ok(b.label);
+      assert.ok(b.accent);
+      assert.ok(b.href.endsWith('.html'));
+    });
+  });
+
+  await test('homeLabels covers all five project languages', function () {
+    assert.strictEqual(DecodeCounter.homeLabels('en').liveDecodes, 'LIVE DECODES');
+    assert.ok(DecodeCounter.homeLabels('zh').liveDecodes);
+    assert.ok(DecodeCounter.homeLabels('ru').total);
+    assert.ok(DecodeCounter.homeLabels('fr').liveDecodes);
+    assert.ok(DecodeCounter.homeLabels('es').total);
+    assert.strictEqual(DecodeCounter.homeLabels('de').liveDecodes, 'LIVE DECODES');
   });
 
   await test('initial count load sets count from API', async function () {
@@ -102,6 +167,7 @@ async function run() {
     assert.strictEqual(loaded, 17);
     assert.strictEqual(counter.getCount(), 17);
     assert.deepStrictEqual(changes, [17]);
+    assert.strictEqual(counter.formatFlapDigits(), '0017');
   });
 
   await test('+1 increment on valid/successful decode record', async function () {
@@ -127,6 +193,7 @@ async function run() {
     assert.strictEqual(result.recorded, true);
     assert.strictEqual(result.persisted, true);
     assert.strictEqual(counter.getCount(), 11);
+    assert.strictEqual(counter.formatFlapDigits(), '0011');
     assert.strictEqual(posts.length, 1);
     assert.strictEqual(posts[0].body.decoder_type, 'htms');
     assert.strictEqual(posts[0].body.language, 'zh');
@@ -223,12 +290,26 @@ async function run() {
       assert.ok(html.includes('js/decode-counter.js'), file + ' missing decode-counter.js');
       assert.ok(html.includes('id="decodeCounter"'), file + ' missing counter root');
       assert.ok(html.includes('id="decodeCounterValue"'), file + ' missing counter value');
+      assert.ok(html.includes('decode-counter-board'), file + ' missing split-flap board markup');
       assert.ok(html.includes("brand: '" + brand + "'") || html.includes('brand: "' + brand + '"'), file + ' missing brand mount');
       assert.ok(html.includes('record: false'), file + ' missing language-change skip-record');
       assert.ok(html.includes('decodeCounterLabel'), file + ' missing i18n counter label');
       var locale = JSON.parse(fs.readFileSync(path.join(root, 'locales', brand + '-en.json'), 'utf8'));
       assert.ok(locale.decodeCounterLabel, brand + '-en.json missing decodeCounterLabel');
+      ['zh', 'ru', 'fr', 'es'].forEach(function (lang) {
+        var loc = JSON.parse(fs.readFileSync(path.join(root, 'locales', brand + '-' + lang + '.json'), 'utf8'));
+        assert.ok(loc.decodeCounterLabel, brand + '-' + lang + '.json missing decodeCounterLabel');
+      });
     });
+  });
+
+  await test('index.html mounts unified multi-brand scoreboard', function () {
+    var fs = require('fs');
+    var html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    assert.ok(html.includes('id="brandScoreboard"'), 'missing brandScoreboard root');
+    assert.ok(html.includes('js/decode-counter.js'), 'index missing decode-counter.js');
+    assert.ok(html.includes('mountBrandScoreboard'), 'index missing mountBrandScoreboard call');
+    assert.ok(html.includes('BRAND_SCOREBOARD'), 'index missing BRAND_SCOREBOARD config');
   });
 
   console.log('\nResults: ' + passed + ' passed, ' + failed + ' failed');
