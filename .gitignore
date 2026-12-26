@@ -33,3 +33,6 @@ Temporary Items
 *~
 .vercel
 .env*.local
+
+# Local recording scratch
+.tmp-preview-record/
