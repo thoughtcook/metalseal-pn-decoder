@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EG5JYXY44"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9EG5JYXY44');
+    </script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parker Metal Seal Part Number Decoder (Pro v2.3)</title>
+    <meta name="description" content="Free online Parker Engineered Seals part number decoder for C-Rings, O-Rings, E-Rings, U-Rings, and Spring Energized seals. English (E) and Metric (M) series with materials, temper, finish, and Design Manual reference data.">
+    <link rel="canonical" href="https://www.metalseal-pn-decoder.com/parker.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Parker Metal Seal Part Number Decoder (Pro v2.3)">
+    <meta property="og:description" content="Free online Parker Engineered Seals part number decoder for C-Rings, O-Rings, E-Rings, U-Rings, and Spring Energized seals. English (E) and Metric (M) series with materials, temper, finish, and Design Manual reference data.">
+    <meta property="og:url" content="https://www.metalseal-pn-decoder.com/parker.html">
+    <meta property="og:site_name" content="Metal Seal Part Number Decoder">
+    <meta property="og:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Parker Metal Seal Part Number Decoder (Pro v2.3)">
+    <meta name="twitter:description" content="Free online Parker Engineered Seals part number decoder for C-Rings, O-Rings, E-Rings, U-Rings, and Spring Energized seals. English (E) and Metric (M) series with materials, temper, finish, and Design Manual reference data.">
+    <meta name="twitter:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Parker Metal Seal Part Number Decoder (Pro v2.3)",
+          "url": "https://www.metalseal-pn-decoder.com/parker.html",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "description": "Free online Parker Engineered Seals part number decoder for C-Rings, O-Rings, E-Rings, U-Rings, and Spring Energized seals. English (E) and Metric (M) series with materials, temper, finish, and Design Manual reference data.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What Parker seal types does this decoder cover?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "C-Rings (CI/CE), Spring Energized C-Rings (SI/SE), E-Rings (EI/EE), O-Rings (OI/ON/OP/OE/OM/OR), U-Rings (UI/UE), Wire Rings (WI/WE), and Axial C-Ring (CA)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does the leading E or M mean?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "E = English (inch) series; M = Metric series for the diameter encoding."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where do performance values come from?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Parker Design Manual / Design Guide standard values (Inch E-71 to E-77 in decoder source). Consult Parker engineers for actual applications."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I send an inquiry for a decoded Parker PN?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use Send Inquiry in the result card; the form prefills the part number."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <style>
+        :root {
+            --primary-color: #fdb913; /* Parker Gold */
+            --primary-dark: #e5a700;
+            --secondary-color: #333333;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #e1e4e8;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo span { 
+            color: #ddd; 
+            font-weight: 300; 
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .back-home-btn {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .back-home-btn:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 0;
+        }
+
+        .hero h1 { 
+            margin: 0; 
+            font-size: 2rem; 
+            font-weight: 300; 
+        }
+        .hero p { 
+            margin-top: 10px; 
+            font-size: 1.1rem; 
+            opacity: 0.9; 
+        }
+
+        .main-content {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 80px);
+        }
+
+        .decoder-wrapper {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary-color);
+        }
+        h1 { text-align: center; color: #000; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #666; font-size: 0.9em; margin-bottom: 30px; }
+        
+        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        input[type="text"]:focus { border-color: var(--primary-color); }
+        button {
+            padding: 0 35px;
+            font-size: 18px;
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        button:hover { background-color: #000; transform: translateY(-1px); }
+        
+        .examples { text-align: center; margin-bottom: 12px; font-size: 0.9em; color: #666; }
+        /* Split-flap scoreboard styles injected by js/decode-counter.js */
+        .decode-counter { text-align: center; margin: 0 0 22px; }
+        .example-link {
+            color: var(--secondary-color);
+            cursor: pointer;
+            margin: 0 8px;
+            text-decoration: none;
+            border-bottom: 1px dashed var(--secondary-color);
+            font-weight: 500;
+        }
+        .example-link:hover { border-bottom-style: solid; color: #000; }
+
+        .result-section { display: none; animation: slideUp 0.4s ease-out; }
+        .section-header {
+            background: #fffcf2; 
+            padding: 12px 20px;
+            margin-top: 25px;
+            border-left: 5px solid var(--primary-color);
+            font-weight: 700;
+            color: #2c3e50;
+            border-bottom: 1px solid var(--border-color);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-radius: 0 6px 6px 0;
+        }
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1.4fr 2fr;
+            padding: 14px 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        .grid-row:last-child { border-bottom: none; }
+        .label { font-weight: 600; color: #555; font-size: 0.95em; }
+        .value { color: #222; position: relative; }
+        .highlight { color: #000; font-weight: bold; background-color: #fff5cc; padding: 2px 5px; border-radius: 3px; }
+        .desc { font-size: 0.85em; color: #666; margin-left: 8px; }
+        
+        .unit-container { display: flex; gap: 15px; margin-top: 5px; }
+        .unit-box {
+            background: #f9f9f9;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.95em;
+            border: 1px solid #e2e8f0;
+            min-width: 100px;
+        }
+        .unit-label {
+            font-size: 0.75em;
+            color: #888;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .tag {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .tag-gold { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
+        .tag-green { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .tag-blue { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+        
+        .perf-note {
+            font-size: 0.85em;
+            color: #555;
+            margin-top: 6px;
+            padding-top: 4px;
+            border-top: 1px dashed #eee;
+        }
+
+        .error-msg {
+            background: #fde8e8;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border: 1px solid #ef9a9a;
+            display: none;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-export-pdf {
+            background: white;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-export-pdf:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn-send-inquiry {
+            background: var(--parker-gold);
+            color: #000;
+        }
+
+        .btn-send-inquiry:hover {
+            background: #e5a80d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(253, 185, 19, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9998;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--header-bg);
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .form-label .required {
+            color: #c62828;
+            margin-left: 3px;
+        }
+
+        .form-label .optional {
+            color: #999;
+            font-weight: 400;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--parker-gold);
+        }
+
+        .form-input.error {
+            border-color: #c62828;
+        }
+
+        .part-number-list {
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px;
+            background: #fafafa;
+        }
+
+        .part-number-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .part-number-item input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .part-number-item input:first-child {
+            flex: 2;
+        }
+
+        .part-number-item button {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .part-number-item button:hover {
+            background: #d32f2f;
+        }
+
+        .btn-add-part {
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            transition: background 0.2s;
+        }
+
+        .btn-add-part:hover {
+            background: #45a049;
+        }
+
+        .recaptcha-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-submit {
+            background: var(--parker-gold);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #e5a80d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(253, 185, 19, 0.4);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: #666;
+            border: 2px solid #ddd;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-height: 95vh;
+            }
+
+            .part-number-item {
+                flex-wrap: wrap;
+            }
+
+            .part-number-item input {
+                min-width: 120px;
+            }
+        }
+
+        /* Language Switcher */
+        #language-switcher {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .lang-btn {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lang-btn:hover {
+            background: #fff;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .lang-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-dark);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .lang-flag {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 6px 12px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo img {
+                height: 32px;
+                width: 32px;
+            }
+
+            #language-switcher {
+                padding: 15px;
+                gap: 6px;
+            }
+
+            .lang-btn {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .decoder-wrapper {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .input-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            input[type="text"] {
+                font-size: 16px;
+                padding: 12px;
+            }
+
+            button {
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+            }
+
+            .examples {
+                font-size: 0.85em;
+            }
+
+            .example-link {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .grid-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 12px 15px;
+            }
+
+            .label {
+                font-size: 0.9em;
+                margin-bottom: 5px;
+            }
+
+            .unit-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .unit-box {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .section-header {
+                font-size: 0.95em;
+                padding: 10px 15px;
+            }
+        }
+        .other-decoders-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 14px;
+            padding: 14px 20px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            color: #555;
+        }
+        .other-decoders-strip a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .other-decoders-strip a:hover { text-decoration: underline; }
+        .geo-reference {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+            box-sizing: border-box;
+        }
+        .geo-reference h2 {
+            color: #2c3e50;
+            font-size: 1.35rem;
+            margin: 0 0 12px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 12px;
+        }
+        .geo-reference h3 {
+            color: #2c3e50;
+            font-size: 1.05rem;
+            margin: 28px 0 10px;
+        }
+        .geo-reference p,
+        .geo-reference li {
+            line-height: 1.65;
+            color: #444;
+        }
+        .geo-reference a { color: var(--primary-color); font-weight: 600; }
+        .geo-table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 12px 0 8px;
+        }
+        .geo-reference table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background: var(--card-bg);
+            min-width: 280px;
+        }
+        .geo-reference th,
+        .geo-reference td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .geo-reference th {
+            background: #fffcf2;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        .geo-reference code {
+            font-family: 'Consolas', monospace;
+            font-size: 0.92em;
+            color: var(--primary-dark);
+        }
+        .geo-reference .geo-examples { padding-left: 1.25rem; }
+        .geo-reference .geo-examples li { margin-bottom: 10px; }
+        .geo-reference .geo-cite {
+            background: #fffcf2;
+            border-left: 4px solid var(--primary-color);
+            padding: 12px 16px;
+            margin: 16px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .geo-reference .faq-item {
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        .geo-reference .faq-item:last-child { border-bottom: none; }
+        .geo-reference .faq-q {
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0 0 6px;
+        }
+        .geo-reference .faq-a { margin: 0; color: #555; }
+        @media (max-width: 768px) {
+            .geo-reference table { font-size: 0.8rem; }
+        }
+    </style>
+
+    <!-- External Libraries -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="css/sonkit-common.css">
+</head>
+<body data-translation-file="parker">
+
+<!-- Navigation Bar -->
+<header>
+    <a href="index.html" class="logo">
+        <img src="icon-192.png" alt="MetalSeal Decoder Icon">
+        MetalSeal<span>PN Decoder</span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html" class="back-home-btn">← Back to Home</a>
+        <a href="htms.html">HTMS Decoder</a>
+        <a href="technetics.html">Technetics Decoder</a>
+        <a href="garlock.html">Garlock Decoder</a>
+        <a href="trelleborg.html">Trelleborg Decoder</a>
+            <a href="eaton.html">Eaton Decoder</a>
+    </nav>
+</header>
+
+<div class="main-content">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1 data-i18n="pageTitle">Parker Metal Seal Part Number Decoder</h1>
+        <p data-i18n="pageSubtitle">Decode Parker Engineered Seals specifications instantly</p>
+        <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+    </div>
+
+    <!-- Language Switcher -->
+    <div id="language-switcher">
+        <a href="#" class="lang-btn" data-lang="en">
+            <span class="lang-flag">🇬🇧</span> English
+        </a>
+        <a href="#" class="lang-btn" data-lang="zh">
+            <span class="lang-flag">🇨🇳</span> 中文
+        </a>
+        <a href="#" class="lang-btn" data-lang="ru">
+            <span class="lang-flag">🇷🇺</span> Русский
+        </a>
+        <a href="#" class="lang-btn" data-lang="fr">
+            <span class="lang-flag">🇫🇷</span> Français
+        </a>
+        <a href="#" class="lang-btn" data-lang="es">
+            <span class="lang-flag">🇪🇸</span> Español
+        </a>
+    </div>
+
+    <!-- Decoder Content -->
+    <div class="decoder-wrapper">
+        <div class="container">
+    <div class="input-group">
+        <input type="text" id="partNumberInput" data-i18n="inputPlaceholder" placeholder="EOI-002500-05-01-1-CPC">
+        <button onclick="decodeParker()" data-i18n="decodeButton">Decode Now</button>
+    </div>
+    <div class="examples">
+        <span data-i18n="examplesLabel">Examples:</span>
+        <span class="example-link" onclick="fillExample('ECI-003160-12-14-6-CPC')" data-i18n="exampleCRing">C-Ring (718)</span>
+        <span class="example-link" onclick="fillExample('EOI-002500-05-01-1-CPC')" data-i18n="exampleORingVented">O-Ring (Vented)</span>
+        <span class="example-link" onclick="fillExample('EON-002500-05-01-1-CPC')" data-i18n="exampleORingNonVented">O-Ring (Non-Vented)</span>
+        <span class="example-link" onclick="fillExample('ESI-003000-11-14-1-X')" data-i18n="exampleSpringCRing">Spring C-Ring</span>
+    </div>
+    <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+        <div class="decode-counter-board">
+            <span class="decode-counter-live" aria-hidden="true"></span>
+            <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+            <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
+        </div>
+    </div>
+
+    <div id="errorMsg" class="error-msg"></div>
+
+    <div id="result" class="result-section">
+        <div class="section-header" data-i18n="section1Title">1. Seal Type & Size</div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelSealType">Seal Type</div>
+            <div class="value">
+                <span id="res_type_code" class="highlight"></span>
+                <span id="res_type_desc" class="desc"></span>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelPressureDir">Pressure Direction</div>
+            <div class="value" id="res_pressure_dir"></div>
+        </div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelSealDiameter">Seal Diameter
+                <span id="res_dia_label" class="tag tag-gold" style="font-size:0.7em;">OD</span>
+            </div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_dia_in" style="font-weight:bold; color:#333;"></span>"
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_dia_mm"></span> mm
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" data-i18n="section2Title">2. Section & Wall Thickness</div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelNominalSection">Nominal Section</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_nom_in" style="font-weight:bold;"></span>"
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span> (<span data-i18n="unitApprox">Approx</span>)
+                        <span id="res_nom_mm"></span> mm
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelFreeHeight">Free Height</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_free_h_in"></span>"
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_free_h_mm"></span> mm
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelMaterialThickness">Material Thickness</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_thick_in" style="font-weight:bold; color:#d32f2f;"></span>"
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_thick_mm"></span> mm
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-row" id="res_max_radial_width_row" style="display: none;">
+            <div class="label" data-i18n="labelMaximumRadialWidth">Maximum Radial Width</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_max_radial_width_in"></span>"
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_max_radial_width_mm"></span> mm
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" data-i18n="section3Title">3. Material & Temper</div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelBaseMaterial">Base Material</div>
+            <div class="value">
+                <span class="tag tag-gold" id="res_mat_code"></span>
+                <span id="res_mat_desc" style="margin-left: 8px;"></span>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelTemper">Temper</div>
+            <div class="value">
+                <span class="tag tag-gold" id="res_temp_code"></span>
+                <span id="res_temp_desc" style="margin-left: 8px;"></span>
+            </div>
+        </div>
+
+        <div class="section-header" data-i18n="section4Title">4. Plating/Coating</div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelPlatingMaterial">Plating</div>
+            <div class="value" id="res_plate_mat"></div>
+        </div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelPlatingThickness">Thickness</div>
+            <div class="value">
+                <div>
+                    <span data-i18n="labelCode">Code</span>: <span id="res_plate_th_code" class="highlight"></span>
+                </div>
+                <div class="unit-container">
+                    <div class="unit-box" style="min-width: 120px;">
+                        <span class="unit-label" data-i18n="unitInch">Inch (Range)</span>
+                        <span id="res_plate_th_in" style="font-weight:bold;"></span>"
+                    </div>
+                    <div class="unit-box" style="min-width: 120px;">
+                        <span class="unit-label" data-i18n="unitMicrons">Microns (Approx)</span>
+                        <span id="res_plate_th_mm"></span> µm
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" data-i18n="section5Title">5. Reference Performance*</div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelSeatingLoad">Reference Seating Load</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_load_in"></span> lbs/in
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_load_mm"></span> N/mm
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-row">
+            <div class="label" data-i18n="labelWorkingPressure">Reference Working Pressure</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_press_in" style="font-weight:bold; color:#005ca9;"></span> psi
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_press_mm"></span> MPa
+                    </div>
+                </div>
+                <div id="res_perf_notes" class="perf-note"></div>
+            </div>
+        </div>
+         <div class="grid-row">
+            <div class="label" data-i18n="labelSpringback">Reference Springback</div>
+            <div class="value">
+                <div class="unit-container">
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitImperial">Imperial</span>
+                        <span id="res_sb_in"></span>"
+                    </div>
+                    <div class="unit-box">
+                        <span class="unit-label" data-i18n="unitMetric">Metric</span>
+                        <span id="res_sb_mm"></span> mm
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p style="font-size: 0.8em; color: #888; margin-top: 10px;" data-i18n="performanceNote">* Note: Performance data based on Parker Design Manual standard values. Please consult Parker engineers for actual applications.</p>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons" style="flex-direction: column; align-items: center; gap: 15px;">
+            <p class="sonkit-xref-label">Sonkit Cross-Reference · Suggested Equivalent</p>
+                    <button id="btnConvertSonkit" class="btn-action" onclick="handleSonkitConvert()" style="width: 100%; max-width: 400px; background: #e0f2f1; color: #00695c; border: 2px solid #b2dfdb; justify-content: center;">
+                <span id="sonkitBtnIcon">🔄</span>
+                <span id="sonkitBtnText" data-i18n="btnConvertSonkit">Sonkit Cross-Reference</span>
+            </button>
+            <div style="display: flex; gap: 15px; width: 100%; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-action btn-export-pdf" onclick="exportToPDF()">
+                    <span>📄</span>
+                    <span data-i18n="btnExportPDF">Export PDF</span>
+                </button>
+                <button class="btn-action btn-send-inquiry btn-sonkit-quote" onclick="openInquiryModal()">
+                    <span>✉️</span>
+                    <span data-i18n="btnSendInquiry">Request Sonkit Quote / Engineering Cross-Check</span>
+                </button>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <nav class="other-decoders-strip" aria-label="Other Metal Seal Decoders">
+        <span>Other Metal Seal Decoders:</span>
+        <a href="index.html">Home</a>
+        <a href="htms.html">HTMS</a>
+        <a href="technetics.html">Technetics</a>
+        <a href="garlock.html">Garlock</a>
+        <a href="trelleborg.html">Trelleborg</a>
+            <a href="eaton.html">Eaton</a>
+    </nav>
+
+    <section id="geo-reference" class="geo-reference" aria-labelledby="geo-reference-heading">
+        <h2 id="geo-reference-heading">Parker Engineered Seals part number reference</h2>
+        <p>Parker part numbers use <code>E</code> or <code>M</code> (unit series) plus a two-letter seal type, six-digit diameter code, two-digit section code, two-digit material code, one-digit temper code, and an optional finish/plating suffix. This tool covers Engineered Seals types in the decoder tables (CI/CE, SI/SE, EI/EE, OI/ON/OP/OE/OM/OR, UI/UE, WI/WE, CA). Performance data is based on Parker Design Manual / Design Guide standard values (decoder source comments reference Inch E-71 to E-77); consult Parker engineers for actual applications.</p>
+
+        <div class="geo-cite">
+            <strong>Catalog citation:</strong> Parker Design Guide / Design Manual (performance tables Inch E-71 to E-77). Performance data based on Parker Design Manual standard values. Please consult Parker engineers for actual applications.
+        </div>
+
+        <h3>Seal types</h3>
+        <div class="geo-table-wrap">
+            <table>
+                <thead><tr><th>Code</th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td>CI</td><td>Metal C-Ring, Internal Pressure</td></tr>
+                    <tr><td>CE</td><td>Metal C-Ring, External Pressure</td></tr>
+                    <tr><td>SI</td><td>Spring Energized C-Ring, Internal</td></tr>
+                    <tr><td>SE</td><td>Spring Energized C-Ring, External</td></tr>
+                    <tr><td>EI</td><td>Metal E-Ring, Internal Pressure</td></tr>
+                    <tr><td>EE</td><td>Metal E-Ring, External Pressure</td></tr>
+                    <tr><td>OI</td><td>Metal O-Ring, ID Vented (Internal Pressure)</td></tr>
+                    <tr><td>ON</td><td>Metal O-Ring, Plain (Internal Pressure)</td></tr>
+                    <tr><td>OP</td><td>Metal O-Ring, Pressure Filled (Internal)</td></tr>
+                    <tr><td>OE</td><td>Metal O-Ring, OD Vented (External Pressure)</td></tr>
+                    <tr><td>OM</td><td>Metal O-Ring, Plain (External Pressure)</td></tr>
+                    <tr><td>OR</td><td>Metal O-Ring, Pressure Filled (External)</td></tr>
+                    <tr><td>UI</td><td>Metal U-Ring, Internal Pressure</td></tr>
+                    <tr><td>UE</td><td>Metal U-Ring, External Pressure</td></tr>
+                    <tr><td>WI</td><td>Metal Wire Ring, Internal Pressure</td></tr>
+                    <tr><td>WE</td><td>Metal Wire Ring, External Pressure</td></tr>
+                    <tr><td>CA</td><td>Metal C-Ring, Axial Seal</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Materials</h3>
+        <div class="geo-table-wrap">
+            <table>
+                <thead><tr><th>Code</th><th>Material</th></tr></thead>
+                <tbody>
+                    <tr><td>01</td><td>304 Stainless Steel</td></tr>
+                    <tr><td>02</td><td>316 Stainless Steel</td></tr>
+                    <tr><td>03</td><td>321 Stainless Steel</td></tr>
+                    <tr><td>04</td><td>347 Stainless Steel</td></tr>
+                    <tr><td>05</td><td>Monel 400</td></tr>
+                    <tr><td>06</td><td>Alloy 600</td></tr>
+                    <tr><td>07</td><td>Alloy X-750</td></tr>
+                    <tr><td>08</td><td>Aluminum Alloy 1100</td></tr>
+                    <tr><td>09</td><td>Haynes 25</td></tr>
+                    <tr><td>10</td><td>Gold</td></tr>
+                    <tr><td>11</td><td>Silver</td></tr>
+                    <tr><td>12</td><td>Copper</td></tr>
+                    <tr><td>13</td><td>Nickel</td></tr>
+                    <tr><td>14</td><td>Alloy 718</td></tr>
+                    <tr><td>15</td><td>Alloy A-286</td></tr>
+                    <tr><td>16</td><td>17-4 PH Stainless Steel</td></tr>
+                    <tr><td>20</td><td>Hastelloy C-276</td></tr>
+                    <tr><td>23</td><td>Waspaloy</td></tr>
+                    <tr><td>25</td><td>Alloy 625</td></tr>
+                    <tr><td>29</td><td>Rene 41</td></tr>
+                    <tr><td>39</td><td>Haynes 188</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Tempers</h3>
+        <div class="geo-table-wrap">
+            <table>
+                <thead><tr><th>Code</th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>Work Hardened</td></tr>
+                    <tr><td>2</td><td>Age Hardened</td></tr>
+                    <tr><td>4</td><td>Annealed</td></tr>
+                    <tr><td>6</td><td>Solution &amp; Precipitation Heat Treat</td></tr>
+                    <tr><td>8</td><td>NACE MR0175 Heat Treat</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Plating materials</h3>
+        <div class="geo-table-wrap">
+            <table>
+                <thead><tr><th>Code</th><th>Material</th></tr></thead>
+                <tbody>
+                    <tr><td>S</td><td>Silver</td></tr>
+                    <tr><td>G</td><td>Gold</td></tr>
+                    <tr><td>C</td><td>Copper</td></tr>
+                    <tr><td>N</td><td>Nickel</td></tr>
+                    <tr><td>L</td><td>Lead</td></tr>
+                    <tr><td>I</td><td>Indium</td></tr>
+                    <tr><td>T</td><td>Teflon/PTFE</td></tr>
+                    <tr><td>A</td><td>Gold under Silver</td></tr>
+                    <tr><td>X</td><td>Unplated</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Plating thickness codes</h3>
+        <div class="geo-table-wrap">
+            <table>
+                <thead><tr><th>Code</th><th>Thickness (in)</th></tr></thead>
+                <tbody>
+                    <tr><td>A</td><td>0.0005 - 0.0010</td></tr>
+                    <tr><td>B</td><td>0.0010 - 0.0015</td></tr>
+                    <tr><td>C</td><td>0.0015 - 0.0025</td></tr>
+                    <tr><td>D</td><td>0.0020 - 0.0030</td></tr>
+                    <tr><td>E</td><td>0.0025 - 0.0035</td></tr>
+                    <tr><td>F</td><td>0.0030 - 0.0040</td></tr>
+                    <tr><td>G</td><td>0.0040 - 0.0060</td></tr>
+                    <tr><td>H</td><td>0.0060 - 0.0090</td></tr>
+                    <tr><td>K</td><td>0.0050 - 0.0070</td></tr>
+                    <tr><td>N</td><td>0.0010 - 0.0020</td></tr>
+                    <tr><td>P</td><td>Specified</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Worked examples</h3>
+        <ul class="geo-examples">
+            <li><code>ECI-003160-12-14-6-CPC</code> — <strong>E</strong> English (inch) series; type <strong>CI</strong> Metal C-Ring, Internal Pressure; diameter code <strong>003160</strong> (3.160 in); section <strong>12</strong>; material <strong>14</strong> Alloy 718; temper <strong>6</strong> Solution &amp; Precipitation Heat Treat; finish <strong>CPC</strong> parses as plating material code CP with thickness code <strong>C</strong>, shown as <strong>Copper</strong> with thickness 0.0015 - 0.0025 in (same logic as the decoder finish fields).</li>
+            <li><code>EOI-002500-05-01-1-CPC</code> — <strong>E</strong> English series; <strong>OI</strong> Metal O-Ring, ID Vented (Internal Pressure); diameter <strong>002500</strong> (2.500 in); section <strong>05</strong>; material <strong>01</strong> 304 Stainless Steel; temper <strong>1</strong> Work Hardened; finish <strong>CPC</strong> → Copper, thickness code C.</li>
+            <li><code>EON-002500-05-01-1-CPC</code> — <strong>E</strong> English series; <strong>ON</strong> Metal O-Ring, Plain (Internal Pressure); diameter <strong>002500</strong>; section <strong>05</strong>; material <strong>01</strong> 304 Stainless Steel; temper <strong>1</strong> Work Hardened; finish <strong>CPC</strong> → Copper, thickness code C.</li>
+            <li><code>ESI-003000-11-14-1-X</code> — <strong>E</strong> English series; <strong>SI</strong> Spring Energized C-Ring, Internal; diameter <strong>003000</strong> (3.000 in); section <strong>11</strong>; material <strong>14</strong> Alloy 718; temper <strong>1</strong> Work Hardened; finish <strong>X</strong> Unplated.</li>
+        </ul>
+
+        <h3>FAQ</h3>
+        <div class="faq-item">
+            <p class="faq-q">What Parker seal types does this decoder cover?</p>
+            <p class="faq-a">C-Rings (CI/CE), Spring Energized C-Rings (SI/SE), E-Rings (EI/EE), O-Rings (OI/ON/OP/OE/OM/OR), U-Rings (UI/UE), Wire Rings (WI/WE), and Axial C-Ring (CA).</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-q">What does the leading E or M mean?</p>
+            <p class="faq-a">E = English (inch) series; M = Metric series for the diameter encoding.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-q">Where do performance values come from?</p>
+            <p class="faq-a">Parker Design Manual / Design Guide standard values (Inch E-71 to E-77 in decoder source). Consult Parker engineers for actual applications.</p>
+        </div>
+        <div class="faq-item">
+            <p class="faq-q">How do I send an inquiry for a decoded Parker PN?</p>
+            <p class="faq-a">Use Send Inquiry in the result card; the form prefills the part number.</p>
+        </div>
+    </section>
+</div>
+
+<!-- Inquiry Modal -->
+<div id="inquiryModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 data-i18n="inquiryModalTitle">Send Inquiry</h3>
+            <button class="modal-close" onclick="closeInquiryModal()">&times;</button>
+        </div>
+        <form id="inquiryForm" onsubmit="submitInquiry(event)">
+            <div class="modal-body">
+                <!-- Part Numbers Section -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelPartNumbers">Part Numbers & Quantities</span>
+                        <span class="required">*</span>
+                    </label>
+                    <div id="partNumberList" class="part-number-list">
+                        <div class="part-number-item">
+                            <input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>
+                            <input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>
+                            <button type="button" onclick="removePartNumber(this)" style="visibility: hidden;">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-part" onclick="addPartNumber()">
+                        <span data-i18n="btnAddPartNumber">+ Add Another Part Number</span>
+                    </button>
+                </div>
+
+                <!-- Company Information -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelCompanyName">Company Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" name="company_name" class="form-input" required data-i18n-placeholder="placeholderCompanyName">
+                </div>
+
+                <!-- Contact Name -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelContactName">Contact Name</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" name="contact_name" class="form-input" required data-i18n-placeholder="placeholderContactName">
+                </div>
+
+                <!-- Position (Optional) -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelPosition">Position</span>
+                        <span class="optional" data-i18n="labelOptional">(Optional)</span>
+                    </label>
+                    <input type="text" name="contact_position" class="form-input" data-i18n-placeholder="placeholderPosition">
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelEmail">Email</span>
+                        <span class="required">*</span>
+                    </label>
+                    <input type="email" name="email" class="form-input" required data-i18n-placeholder="placeholderEmail">
+                </div>
+
+                <!-- Phone (Optional) -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span data-i18n="labelPhone">Phone</span>
+                        <span class="optional" data-i18n="labelOptional">(Optional)</span>
+                    </label>
+                    <input type="tel" name="phone" class="form-input" data-i18n-placeholder="placeholderPhone">
+                </div>
+
+                <!-- reCAPTCHA -->
+                <div class="recaptcha-container">
+                    <div class="g-recaptcha" data-sitekey="6LeU9iIsAAAAABJTULfVUgZJ6Dm_9jXf5Mk_1HMG"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeInquiryModal()" data-i18n="btnCancel">Cancel</button>
+                <button type="submit" class="btn-submit" data-i18n="btnSubmit">Submit Inquiry</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/decode-counter.js"></script>
+<script>
+    // --- Inquiry Modal Functions ---
+    let currentPartNumber = '';
+
+    function openInquiryModal() {
+        // Auto-fill the first part number from the input field
+        const input = document.getElementById('partNumberInput');
+        currentPartNumber = input.value.trim();
+        
+        if (currentPartNumber) {
+            const firstPN = document.querySelector('#partNumberList .part-number-item input[type="text"]');
+            if (firstPN) {
+                firstPN.value = currentPartNumber;
+            }
+        }
+        
+        document.getElementById('inquiryModal').classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+
+    function closeInquiryModal() {
+        document.getElementById('inquiryModal').classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+        document.getElementById('inquiryForm').reset();
+        
+        // Reset to one part number field
+        const partNumberList = document.getElementById('partNumberList');
+        partNumberList.innerHTML = `
+            <div class="part-number-item">
+                <input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>
+                <input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>
+                <button type="button" onclick="removePartNumber(this)" style="visibility: hidden;">Remove</button>
+            </div>
+        `;
+        
+        // Reset reCAPTCHA
+        if (typeof grecaptcha !== 'undefined') {
+            grecaptcha.reset();
+        }
+    }
+
+    function addPartNumber() {
+        const partNumberList = document.getElementById('partNumberList');
+        const newItem = document.createElement('div');
+        newItem.className = 'part-number-item';
+        newItem.innerHTML = `
+            <input type="text" placeholder="Part Number" data-i18n-placeholder="placeholderPartNumber" required>
+            <input type="number" placeholder="Qty" data-i18n-placeholder="placeholderQuantity" min="1" required>
+            <button type="button" onclick="removePartNumber(this)">Remove</button>
+        `;
+        partNumberList.appendChild(newItem);
+        
+        // Apply i18n to new elements if available
+        if (typeof I18n !== 'undefined' && I18n.applyTranslations) {
+            I18n.applyTranslations();
+        }
+    }
+
+    function removePartNumber(button) {
+        const item = button.closest('.part-number-item');
+        const list = document.getElementById('partNumberList');
+        
+        // Don't remove if it's the only item
+        if (list.children.length > 1) {
+            item.remove();
+        }
+    }
+
+    async function submitInquiry(event) {
+        event.preventDefault();
+        
+        // Verify reCAPTCHA
+        const recaptchaResponse = grecaptcha.getResponse();
+        if (!recaptchaResponse) {
+            alert('Please complete the reCAPTCHA verification.');
+            return;
+        }
+        
+        // Collect part numbers and quantities
+        const partNumberItems = document.querySelectorAll('#partNumberList .part-number-item');
+        const parts = [];
+        
+        for (let item of partNumberItems) {
+            const pn = item.querySelector('input[type="text"]').value.trim();
+            const qty = parseInt(item.querySelector('input[type="number"]').value);
+            
+            if (pn && qty > 0) {
+                parts.push({ part_number: pn, quantity: qty });
+            }
+        }
+        
+        if (parts.length === 0) {
+            alert('Please add at least one part number with quantity.');
+            return;
+        }
+        
+        // Collect form data
+        const formData = {
+            company_name: document.querySelector('input[name="company_name"]').value.trim(),
+            contact_name: document.querySelector('input[name="contact_name"]').value.trim(),
+            contact_position: document.querySelector('input[name="contact_position"]').value.trim(),
+            email: document.querySelector('input[name="email"]').value.trim(),
+            phone: document.querySelector('input[name="phone"]').value.trim(),
+            decoder_type: 'parker',
+            parts: parts,
+            language: typeof I18n !== 'undefined' ? I18n.currentLanguage : 'en',
+            recaptcha_token: recaptchaResponse
+        };
+        
+        // Disable submit button
+        const submitBtn = event.target.querySelector('.btn-submit');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        
+        try {
+            const response = await fetch('/api/submit-inquiry', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                alert('Thank you! Your inquiry has been submitted successfully. We will contact you soon.');
+                closeInquiryModal();
+            } else {
+                alert('Error: ' + (result.error || 'Failed to submit inquiry. Please try again.'));
+                grecaptcha.reset();
+            }
+        } catch (error) {
+            console.error('Submit error:', error);
+            alert('Network error. Please check your connection and try again.');
+            grecaptcha.reset();
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    }
+
+    // --- PDF Export Function ---
+    async function exportToPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Get current part number
+        const partNumber = document.getElementById('partNumberInput').value.trim();
+        if (!partNumber) {
+            alert('Please decode a part number first.');
+            return;
+        }
+        
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const margin = 15;
+        const contentWidth = pageWidth - (margin * 2);
+        let yPosition = 20;
+        
+        // Add logo
+        try {
+            const logo = new Image();
+            logo.src = 'icon-192.png';
+            await new Promise((resolve) => {
+                logo.onload = resolve;
+                logo.onerror = resolve; // Continue even if logo fails
+            });
+            doc.addImage(logo, 'PNG', margin, 10, 20, 20);
+        } catch (e) {
+            console.warn('Logo load failed:', e);
+        }
+        
+        // Add header title
+        doc.setFontSize(16);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(51, 51, 51);
+        doc.text('Metal Seal Specification', margin + 25, 20);
+        
+        // Add part number subtitle
+        doc.setFontSize(12);
+        doc.setFont(undefined, 'normal');
+        doc.setTextColor(51, 51, 51);
+        doc.text('P/N: ' + partNumber, margin + 25, 28);
+        
+        yPosition = 45; // Start content below header
+        
+        // Helper function to get text or empty string
+        const getText = (id) => {
+            const el = document.getElementById(id);
+            return el ? el.innerText.trim() : '';
+        };
+        
+        // Helper function to draw section header (matching website style)
+        const drawSectionHeader = (text) => {
+            if (yPosition > 255) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            yPosition += 6;
+            
+            // Draw background (cream color like website: #fffcf2)
+            doc.setFillColor(255, 252, 242);
+            doc.rect(margin, yPosition - 5, contentWidth, 12, 'F');
+            
+            // Draw left border (Parker gold: #fdb913)
+            doc.setFillColor(253, 185, 19);
+            doc.rect(margin, yPosition - 5, 2, 12, 'F');
+            
+            // Draw border lines
+            doc.setDrawColor(225, 228, 232);
+            doc.setLineWidth(0.3);
+            doc.line(margin, yPosition - 5, margin + contentWidth, yPosition - 5); // top
+            doc.line(margin, yPosition + 7, margin + contentWidth, yPosition + 7); // bottom
+            doc.line(margin + contentWidth, yPosition - 5, margin + contentWidth, yPosition + 7); // right
+            
+            doc.setFontSize(11);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(44, 62, 80);
+            doc.text(text, margin + 6, yPosition + 2);
+            yPosition += 12;
+        };
+        
+        // Helper function to draw a simple row (label + value)
+        const drawRow = (label, value, options = {}) => {
+            if (!value || value === '' || value === 'N/A') return;
+            
+            if (yPosition > 265) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            const rowHeight = options.rowHeight || 10;
+            
+            // Draw row with alternating background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, rowHeight, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + rowHeight - 4, margin + contentWidth, yPosition + rowHeight - 4);
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(85, 85, 85);
+            doc.text(label, margin + 5, yPosition + 2);
+            
+            // Draw value
+            doc.setFont(undefined, 'normal');
+            doc.setTextColor(34, 34, 34);
+            const valueX = margin + contentWidth * 0.38;
+            const maxValueWidth = contentWidth * 0.58;
+            const lines = doc.splitTextToSize(value, maxValueWidth);
+            doc.text(lines, valueX, yPosition + 2);
+            
+            yPosition += rowHeight;
+        };
+        
+        // Helper function to draw row with tag (like material/temper codes)
+        const drawTagRow = (label, tagCode, description) => {
+            if ((!tagCode || tagCode === '') && (!description || description === '')) return;
+            
+            if (yPosition > 265) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            // Draw row background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, 10, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + 6, margin + contentWidth, yPosition + 6);
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(85, 85, 85);
+            doc.text(label, margin + 5, yPosition + 2);
+            
+            const valueX = margin + contentWidth * 0.38;
+            
+            // Draw tag box (gold style)
+            if (tagCode && tagCode !== '') {
+                doc.setFillColor(255, 248, 225);
+                doc.setDrawColor(255, 224, 130);
+                doc.setLineWidth(0.3);
+                const tagWidth = doc.getTextWidth(tagCode) + 6;
+                doc.roundedRect(valueX, yPosition - 3, tagWidth, 7, 1, 1, 'FD');
+                
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(245, 127, 23);
+                doc.text(tagCode, valueX + 3, yPosition + 2);
+                
+                // Draw description after tag
+                if (description && description !== '') {
+                    doc.setFontSize(10);
+                doc.setFont(undefined, 'normal');
+                    doc.setTextColor(34, 34, 34);
+                    doc.text(description, valueX + tagWidth + 4, yPosition + 2);
+                }
+            } else if (description && description !== '') {
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(34, 34, 34);
+                doc.text(description, valueX, yPosition + 2);
+            }
+            
+            yPosition += 10;
+        };
+        
+        // Helper function to draw unit container row (Imperial/Metric side by side)
+        const drawUnitRow = (label, imperialValue, imperialUnit, metricValue, metricUnit, options = {}) => {
+            if ((!imperialValue || imperialValue === '' || imperialValue === '-') && 
+                (!metricValue || metricValue === '' || metricValue === '-')) return;
+            
+            if (yPosition > 260) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            const rowHeight = 16;
+            
+            // Draw row background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, rowHeight, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + rowHeight - 4, margin + contentWidth, yPosition + rowHeight - 4);
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(85, 85, 85);
+            doc.text(label, margin + 5, yPosition + 4);
+            
+            // Draw unit boxes (like website)
+            const boxStartX = margin + contentWidth * 0.38;
+            const boxWidth = 55;
+            const boxHeight = 12;
+            const boxGap = 8;
+            
+            // Imperial box
+            if (imperialValue && imperialValue !== '' && imperialValue !== '-') {
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(boxStartX, yPosition - 2, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                // Imperial label
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                doc.text('IMPERIAL', boxStartX + 3, yPosition + 2);
+                
+                // Imperial value
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                const impText = imperialValue + imperialUnit;
+                doc.text(impText, boxStartX + 3, yPosition + 8);
+            }
+            
+            // Metric box
+            if (metricValue && metricValue !== '' && metricValue !== '-') {
+                const metricBoxX = boxStartX + boxWidth + boxGap;
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(metricBoxX, yPosition - 2, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                // Metric label
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                const metricLabel = options.metricLabel || 'METRIC';
+                doc.text(metricLabel, metricBoxX + 3, yPosition + 2);
+                
+                // Metric value
+                doc.setFontSize(10);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                const metText = metricValue + metricUnit;
+                doc.text(metText, metricBoxX + 3, yPosition + 8);
+            }
+            
+            yPosition += rowHeight;
+        };
+        
+        // Title: Part Number (centered, large)
+        doc.setFontSize(18);
+        doc.setFont(undefined, 'bold');
+        doc.setTextColor(51, 51, 51);
+        const titleWidth = doc.getTextWidth(partNumber);
+        doc.text(partNumber, (pageWidth - titleWidth) / 2, yPosition);
+        yPosition += 12;
+        
+        // Section 1: Seal Type & Size
+        drawSectionHeader('1. Seal Type & Size');
+        
+        // Seal Type with tag code
+        const typeCode = getText('res_type_code');
+        const typeDesc = getText('res_type_desc');
+        drawTagRow('Seal Type', typeCode, typeDesc);
+        
+        // Pressure Direction
+        drawRow('Pressure Direction', getText('res_pressure_dir'));
+        
+        // Seal Diameter
+        drawUnitRow('Seal Diameter', getText('res_dia_in'), '"', getText('res_dia_mm'), ' mm');
+        
+        // Section 2: Section & Wall Thickness
+        drawSectionHeader('2. Section & Wall Thickness');
+        
+        // Nominal Section (correct IDs: res_nom_in/mm)
+        const nomIn = getText('res_nom_in');
+        const nomMm = getText('res_nom_mm');
+        drawUnitRow('Nominal Section', nomIn, '"', nomMm, ' mm', { metricLabel: '(APPROX) METRIC' });
+        
+        // Free Height (correct IDs: res_free_h_in/mm)
+        drawUnitRow('Free Height', getText('res_free_h_in'), '', getText('res_free_h_mm'), ' mm');
+        
+        // Material Thickness
+        drawUnitRow('Material Thickness', getText('res_thick_in'), '"', getText('res_thick_mm'), ' mm');
+        
+        // Maximum Radial Width (E-Ring only)
+        const maxRadialWidthRow = document.getElementById('res_max_radial_width_row');
+        if (maxRadialWidthRow && maxRadialWidthRow.style.display !== 'none') {
+            drawUnitRow('Maximum Radial Width', getText('res_max_radial_width_in'), '"', getText('res_max_radial_width_mm'), ' mm');
+        }
+        
+        // Section 3: Material & Temper
+        drawSectionHeader('3. Material & Temper');
+        drawTagRow('Base Material', getText('res_mat_code'), getText('res_mat_desc'));
+        drawTagRow('Temper', getText('res_temp_code'), getText('res_temp_desc'));
+        
+        // Section 4: Plating/Coating
+        drawSectionHeader('4. Plating/Coating');
+        drawRow('Plating', getText('res_plate_mat'));
+        
+        // Plating Thickness with Code
+        const plateThCode = getText('res_plate_th_code');
+        const plateThIn = getText('res_plate_th_in');
+        const plateThMm = getText('res_plate_th_mm');
+        if ((plateThCode && plateThCode !== '-') || plateThIn || plateThMm) {
+            if (yPosition > 260) {
+                doc.addPage();
+                yPosition = 20;
+            }
+            
+            const rowHeight = 20;
+            
+            // Draw row background
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin, yPosition - 4, contentWidth, rowHeight, 'F');
+            
+            // Draw bottom border
+            doc.setDrawColor(238, 238, 238);
+            doc.setLineWidth(0.2);
+            doc.line(margin, yPosition + rowHeight - 4, margin + contentWidth, yPosition + rowHeight - 4);
+            
+            // Draw label
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(85, 85, 85);
+            doc.text('Thickness', margin + 5, yPosition + 4);
+            
+            const valueX = margin + contentWidth * 0.38;
+            
+            // Draw Code label and value
+            if (plateThCode && plateThCode !== '-') {
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(85, 85, 85);
+                doc.text('Code:', valueX, yPosition + 2);
+                
+                doc.setFillColor(255, 245, 204);
+                doc.setDrawColor(255, 224, 130);
+                const codeWidth = doc.getTextWidth(plateThCode) + 6;
+                doc.roundedRect(valueX + 20, yPosition - 2, codeWidth, 7, 1, 1, 'FD');
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(0, 0, 0);
+                doc.text(plateThCode, valueX + 23, yPosition + 2);
+            }
+            
+            // Draw unit boxes for thickness
+            const boxStartX = valueX;
+            const boxWidth = 55;
+            const boxHeight = 10;
+            const boxGap = 8;
+            const boxY = yPosition + 5;
+            
+            // Imperial box
+            if (plateThIn && plateThIn !== '-') {
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(boxStartX, boxY, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                doc.text('INCH (RANGE)', boxStartX + 3, boxY + 3);
+                
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                doc.text(plateThIn + '"', boxStartX + 3, boxY + 8);
+            }
+            
+            // Metric box
+            if (plateThMm && plateThMm !== '-') {
+                const metricBoxX = boxStartX + boxWidth + boxGap;
+                doc.setFillColor(249, 249, 249);
+                doc.setDrawColor(226, 232, 240);
+                doc.setLineWidth(0.3);
+                doc.roundedRect(metricBoxX, boxY, boxWidth, boxHeight, 1, 1, 'FD');
+                
+                doc.setFontSize(7);
+                doc.setFont(undefined, 'normal');
+                doc.setTextColor(136, 136, 136);
+                doc.text('MICRONS (APPROX)', metricBoxX + 3, boxY + 3);
+                
+                doc.setFontSize(9);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(51, 51, 51);
+                doc.text(plateThMm + ' µm', metricBoxX + 3, boxY + 8);
+            }
+            
+            yPosition += rowHeight;
+        }
+        
+        // Section 5: Reference Performance
+        drawSectionHeader('5. Reference Performance*');
+        drawUnitRow('Reference Seating Load', getText('res_load_in'), ' lbs/in', getText('res_load_mm'), ' N/mm');
+        
+        // Reference Working Pressure with Data Source note
+        const pressIn = getText('res_press_in');
+        const pressMm = getText('res_press_mm');
+        const perfNotes = getText('res_perf_notes');
+        
+        if (pressIn || pressMm) {
+            drawUnitRow('Reference Working Pressure', pressIn, ' psi', pressMm, ' MPa');
+            
+            // Add Data Source note if available
+            if (perfNotes && perfNotes.includes('Data Source')) {
+                const dataSourceMatch = perfNotes.match(/Data Source:.*?\[(.*?)\]/);
+                if (dataSourceMatch) {
+                    doc.setFontSize(8);
+                    doc.setFont(undefined, 'normal');
+                    doc.setTextColor(85, 85, 85);
+                    doc.text('• Data Source: Based on material group [' + dataSourceMatch[1] + ']', margin + 5, yPosition - 2);
+                    yPosition += 4;
+                }
+            }
+        }
+        
+        drawUnitRow('Reference Springback', getText('res_sb_in'), '"', getText('res_sb_mm'), ' mm');
+        
+        // Performance note
+        if (yPosition > 265) {
+            doc.addPage();
+            yPosition = 20;
+        }
+        yPosition += 6;
+        doc.setFontSize(8);
+        doc.setFont(undefined, 'italic');
+        doc.setTextColor(136, 136, 136);
+        const noteText = '* Note: Performance data based on Parker Design Manual standard values. Please consult Parker engineers for actual applications.';
+        const noteLines = doc.splitTextToSize(noteText, contentWidth);
+        doc.text(noteLines, margin, yPosition);
+        yPosition += noteLines.length * 4 + 10;
+        
+        // Add footer
+        doc.setFontSize(8);
+        doc.setFont(undefined, 'normal');
+        doc.setTextColor(128, 128, 128);
+        const footerText = 'Powered by MetalSeal PN Decoder, for technical support, contact johnny@sonkit.cn';
+        const footerWidth = doc.getTextWidth(footerText);
+        doc.text(footerText, (pageWidth - footerWidth) / 2, 285);
+        
+        // Generate filename
+        const date = new Date().toISOString().split('T')[0].replace(/-/g, '');
+        const filename = `Parker-${partNumber}-${date}.pdf`;
+        
+        // Save PDF
+        doc.save(filename);
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('click', function(event) {
+        const modal = document.getElementById('inquiryModal');
+        if (event.target === modal) {
+            closeInquiryModal();
+        }
+    });
+
+    // --- Data Definitions ---
+
+    const sealTypes = {
+        "CI": "Metal C-Ring, Internal Pressure",
+        "CE": "Metal C-Ring, External Pressure",
+        "SI": "Spring Energized C-Ring, Internal",
+        "SE": "Spring Energized C-Ring, External",
+        "EI": "Metal E-Ring, Internal Pressure",
+        "EE": "Metal E-Ring, External Pressure",
+        "OI": "Metal O-Ring, ID Vented (Internal Pressure)",
+        "ON": "Metal O-Ring, Plain (Internal Pressure)",
+        "OP": "Metal O-Ring, Pressure Filled (Internal)",
+        "OE": "Metal O-Ring, OD Vented (External Pressure)",
+        "OM": "Metal O-Ring, Plain (External Pressure)",
+        "OR": "Metal O-Ring, Pressure Filled (External)",
+        "UI": "Metal U-Ring, Internal Pressure",
+        "UE": "Metal U-Ring, External Pressure",
+        "WI": "Metal Wire Ring, Internal Pressure",
+        "WE": "Metal Wire Ring, External Pressure",
+        "CA": "Metal C-Ring, Axial Seal"
+    };
+
+    const materials = {
+        "01": "304 Stainless Steel", "02": "316 Stainless Steel",
+        "03": "321 Stainless Steel", "04": "347 Stainless Steel",
+        "05": "Monel 400", "06": "Alloy 600",
+        "07": "Alloy X-750", "08": "Aluminum Alloy 1100",
+        "09": "Haynes 25", "10": "Gold", "11": "Silver", "12": "Copper", "13": "Nickel",
+        "14": "Alloy 718", "15": "Alloy A-286", "16": "17-4 PH Stainless Steel",
+        "20": "Hastelloy C-276", "23": "Waspaloy", "25": "Alloy 625", "29": "Rene 41", "39": "Haynes 188"
+    };
+
+    const tempers = {
+        "1": "Work Hardened", "2": "Age Hardened", "4": "Annealed",
+        "6": "Solution & Precipitation Heat Treat", "8": "NACE MR0175 Heat Treat"
+    };
+
+    const platings = {
+        "S": "Silver", "G": "Gold", "C": "Copper", "N": "Nickel",
+        "L": "Lead", "I": "Indium", "T": "Teflon/PTFE", "A": "Gold under Silver", "X": "Unplated"
+    };
+
+    const platingThickness = {
+        "A": {min: 0.0005, max: 0.0010}, "B": {min: 0.0010, max: 0.0015},
+        "C": {min: 0.0015, max: 0.0025}, "D": {min: 0.0020, max: 0.0030},
+        "E": {min: 0.0025, max: 0.0035}, "F": {min: 0.0030, max: 0.0040},
+        "G": {min: 0.0040, max: 0.0060}, "H": {min: 0.0060, max: 0.0090},
+        "K": {min: 0.0050, max: 0.0070}, "N": {min: 0.0010, max: 0.0020}, "P": "Specified"
+    };
+
+    // --- Performance Data Tables (Parker Design Guide Inch E-71 to E-77) ---
+    
+    // C-Rings (ECI/ECE)
+    const data_CRing = {
+        "01": { nom: "1/32", freeH: 0.031, tol: 0.002, t: 0.006, 
+                perf: { "X750": {l:160, p:66000, s:0.0015}, "718": {l:160, p:76000, s:0.0015}, "Wasp": {l:140, p:58500, s:0.0015} } },
+        "02": { nom: "1/32", freeH: 0.031, tol: 0.002, t: 0.007,
+                perf: { "X750": {l:200, p:86500, s:0.001}, "718": {l:230, p:99000, s:0.001}, "Wasp": {l:200, p:76500, s:0.001} } },
+        "03": { nom: "3/64", freeH: 0.047, tol: 0.002, t: 0.006,
+                perf: { "718": {l:110, p:41000, s:0.002}, "Wasp": {l:90, p:32000, s:0.002} } },
+        "04": { nom: "3/64", freeH: 0.047, tol: 0.002, t: 0.008,
+                perf: { "X750": {l:200, p:54000, s:0.002}, "718": {l:230, p:62000, s:0.002}, "Wasp": {l:200, p:48000, s:0.002} } },
+        "05": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.006,
+                perf: { "X750": {l:70, p:25000, s:0.003}, "718": {l:80, p:29000, s:0.003}, "Wasp": {l:70, p:22500, s:0.003} } },
+        "06": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.010,
+                perf: { "X750": {l:250, p:50000, s:0.002}, "718": {l:280, p:57000, s:0.002}, "Wasp": {l:250, p:44000, s:0.002} } },
+        "07": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.010,
+                perf: { "X750": {l:140, p:28500, s:0.005}, "718": {l:160, p:32500, s:0.006}, "Wasp": {l:140, p:25000, s:0.005} } },
+        "08": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.015,
+                perf: { "X750": {l:400, p:56500, s:0.005}, "718": {l:400, p:56500, s:0.005}, "Wasp": {l:350, p:43500, s:0.004} } },
+        "09": { nom: "1/8", freeH: 0.125, tol: 0.003, t: 0.015,
+                perf: { "X750": {l:260, p:33000, s:0.006}, "718": {l:300, p:38000, s:0.007}, "Wasp": {l:260, p:29500, s:0.006} } },
+        "10": { nom: "1/8", freeH: 0.125, tol: 0.003, t: 0.020,
+                perf: { "X750": {l:550, p:49500, s:0.005}, "718": {l:600, p:56500, s:0.006}, "Wasp": {l:550, p:43500, s:0.005} } },
+        "11": { nom: "5/32", freeH: 0.156, tol: 0.003, t: 0.016,
+                perf: { "X750": {l:220, p:27000, s:0.008}, "718": {l:260, p:31000, s:0.009}, "Wasp": {l:220, p:24000, s:0.008} } },
+        "12": { nom: "5/32", freeH: 0.156, tol: 0.003, t: 0.024,
+                perf: { "X750": {l:550, p:46500, s:0.006}, "718": {l:600, p:53500, s:0.007}, "Wasp": {l:550, p:41000, s:0.006} } },
+        "13": { nom: "3/16", freeH: 0.188, tol: 0.004, t: 0.020,
+                perf: { "X750": {l:300, p:28500, s:0.009}, "718": {l:350, p:32500, s:0.010}, "Wasp": {l:300, p:25000, s:0.009} } },
+        "14": { nom: "3/16", freeH: 0.188, tol: 0.004, t: 0.030,
+                perf: { "X750": {l:650, p:49000, s:0.007}, "718": {l:750, p:56500, s:0.008}, "Wasp": {l:650, p:43500, s:0.007} } },
+        "15": { nom: "1/4", freeH: 0.250, tol: 0.004, t: 0.025,
+                perf: { "X750": {l:350, p:26000, s:0.011}, "718": {l:400, p:30000, s:0.013}, "Wasp": {l:350, p:23000, s:0.011} } },
+        "16": { nom: "1/4", freeH: 0.250, tol: 0.004, t: 0.038,
+                perf: { "X750": {l:850, p:46000, s:0.008}, "718": {l:1000, p:52500, s:0.009}, "Wasp": {l:850, p:40500, s:0.008} } },
+        "17": { nom: "3/8", freeH: 0.375, tol: 0.004, t: 0.038,
+                perf: { "X750": {l:500, p:27500, s:0.017}, "718": {l:600, p:30500, s:0.020}, "Wasp": {l:500, p:24500, s:0.017} } },
+        "18": { nom: "3/8", freeH: 0.375, tol: 0.004, t: 0.050,
+                perf: { "X750": {l:1300, p:39000, s:0.013}, "718": {l:1500, p:43500, s:0.015}, "Wasp": {l:1300, p:35000, s:0.013} } },
+        "19": { nom: "1/2", freeH: 0.500, tol: 0.005, t: 0.050,
+                perf: { "X750": {l:700, p:26000, s:0.022}, "718": {l:800, p:30500, s:0.025}, "Wasp": {l:700, p:23000, s:0.022} } },
+        "20": { nom: "1/2", freeH: 0.500, tol: 0.005, t: 0.065,
+                perf: { "X750": {l:1500, p:37500, s:0.017}, "718": {l:1700, p:42000, s:0.020}, "Wasp": {l:1500, p:33500, s:0.017} } }
+    };
+
+    // O-Rings: pV = Vented Pressure, pNV = Non-Vented Pressure
+    const data_ORing = {
+        "01": { nom: "1/32", freeH: 0.035, tol: 0.002, t: 0.006, 
+                perf: { "SS": {l:400, pV:10000, pNV:700, s:0.0005}, "Ni": {l:550, pV:15000, pNV:1000, s:0.0005} } },
+        "29": { nom: "3/64", freeH: 0.047, tol: 0.002, t: 0.007, 
+                perf: { "SS": {l:400, pV:7000, pNV:700, s:0.001}, "Ni": {l:550, pV:10000, pNV:1000, s:0.001} } },
+        "02": { nom: "3/64", freeH: 0.047, tol: 0.002, t: 0.006, 
+                perf: { "SS": {l:260, pV:4000, pNV:600, s:0.0015}, "Ni": {l:350, pV:6500, pNV:900, s:0.002} } },
+        "03": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.010, 
+                perf: { "SS": {l:550, pV:11000, pNV:700, s:0.001}, "Ni": {l:750, pV:16000, pNV:1000, s:0.0015} } },
+        "31": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.012, 
+                perf: { "SS": {l:800, pV:14000, pNV:700, s:0.001}, "Ni": {l:1100, pV:20000, pNV:1100, s:0.001} } },
+        "04": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.006, 
+                perf: { "SS": {l:150, pV:1400, pNV:700, s:0.002}, "Ni": {l:200, pV:2000, pNV:1000, s:0.002} } },
+        "05": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.010, 
+                perf: { "SS": {l:300, pV:4000, pNV:800, s:0.002}, "Ni": {l:400, pV:6500, pNV:1100, s:0.002} } },
+        "32": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.012, 
+                perf: { "SS": {l:400, pV:6500, pNV:800, s:0.0015}, "Ni": {l:550, pV:10000, pNV:1200, s:0.001} } },
+        "06": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.008, 
+                perf: { "SS": {l:100, pV:2500, pNV:500, s:0.005}, "Ni": {l:140, pV:4000, pNV:700, s:0.004} } },
+        "07": { nom: "1/8", freeH: 0.125, tol: 0.003, t: 0.010, 
+                perf: { "SS": {l:150, pV:4500, pNV:500, s:0.004}, "Ni": {l:200, pV:6500, pNV:800, s:0.003} } },
+        "25": { nom: "1/8", freeH: 0.125, tol: 0.003, t: 0.012, 
+                perf: { "SS": {l:280, pV:6500, pNV:600, s:0.002}, "Ni": {l:400, pV:10000, pNV:900, s:0.003} } },
+        "10": { nom: "1/8", freeH: 0.125, tol: 0.003, t: 0.020, 
+                perf: { "SS": {l:900, pV:16500, pNV:700, s:0.002}, "Ni": {l:1200, pV:25000, pNV:1000, s:0.002} } },
+        "11": { nom: "5/32", freeH: 0.156, tol: 0.003, t: 0.016, 
+                perf: { "SS": {l:400, pV:4000, pNV:700, s:0.004}, "Ni": {l:550, pV:6500, pNV:1000, s:0.005} } },
+        "12": { nom: "5/32", freeH: 0.156, tol: 0.003, t: 0.020, 
+                perf: { "SS": {l:750, pV:13500, pNV:700, s:0.004}, "Ni": {l:1000, pV:20000, pNV:1100, s:0.003} } },
+        "08": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.014, 
+                perf: { "SS": {l:1100, pV:17500, pNV:900, s:0.001}, "Ni": {l:1500, pV:25000, pNV:1200, s:0.001} } },
+        "09": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.018, 
+                perf: { "SS": {l:1200, pV:16000, pNV:900, s:0.001}, "Ni": {l:1600, pV:25000, pNV:1300, s:0.0015} } },
+        "13": { nom: "3/16", freeH: 0.188, tol: 0.004, t: 0.020, 
+                perf: { "SS": {l:450, pV:4500, pNV:700, s:0.004}, "Ni": {l:600, pV:6000, pNV:1000, s:0.005} } },
+        "14": { nom: "3/16", freeH: 0.188, tol: 0.004, t: 0.025, 
+                perf: { "SS": {l:700, pV:14500, pNV:700, s:0.003}, "Ni": {l:1000, pV:22000, pNV:1200, s:0.004} } },
+        "15": { nom: "1/4", freeH: 0.250, tol: 0.005, t: 0.025, 
+                perf: { "SS": {l:450, pV:4500, pNV:700, s:0.005}, "Ni": {l:600, pV:6000, pNV:1000, s:0.006} } },
+        "16": { nom: "1/4", freeH: 0.250, tol: 0.005, t: 0.032, 
+                perf: { "SS": {l:1000, pV:13000, pNV:700, s:0.004}, "Ni": {l:1300, pV:20300, pNV:1200, s:0.005} } }
+    };
+
+    // E-Rings (EEI/EEE)
+    const data_ERing = {
+        "05": { nom: "1/16", freeH: 0.074, tol: 0.003, t: 0.005, maxRadialWidth: 0.066,
+                perf: { "718": {l:30, p:1500, s:0.012} } },
+        "06": { nom: "3/32", freeH: 0.102, tol: 0.005, t: 0.010, maxRadialWidth: 0.091,
+                perf: { "718": {l:30, p:1500, s:0.015} } },
+        "07": { nom: "3/32", freeH: 0.108, tol: 0.005, t: 0.009, maxRadialWidth: 0.145,
+                perf: { "718": {l:40, p:1500, s:0.021} } },
+        "08": { nom: "3/32", freeH: 0.108, tol: 0.005, t: 0.010, maxRadialWidth: 0.091,
+                perf: { "718": {l:90, p:5000, s:0.018} } },
+        "10": { nom: "1/8", freeH: 0.140, tol: 0.004, t: 0.012, maxRadialWidth: 0.122,
+                perf: { "718": {l:60, p:3500, s:0.022} } },
+        "11": { nom: "1/8", freeH: 0.132, tol: 0.005, t: 0.015, maxRadialWidth: 0.122,
+                perf: { "718": {l:75, p:5500, s:0.014} } },
+        "13": { nom: "3/16", freeH: 0.218, tol: 0.005, t: 0.015, maxRadialWidth: 0.190,
+                perf: { "718": {l:50, p:2000, s:0.037} } },
+        "15": { nom: "1/4", freeH: 0.295, tol: 0.006, t: 0.020, maxRadialWidth: 0.267,
+                perf: { "718": {l:80, p:2000, s:0.048} } }
+    };
+
+    // U-Rings (EUI/EUE)
+    const data_URing = {
+        "05": { nom: "1/16", freeH: 0.063, t: 0.005, perf: { "718": {l:30, p:10000, s:0.006} } },
+        "07": { nom: "3/32", freeH: 0.093, t: 0.009, perf: { "718": {l:40, p:12000, s:0.010} } },
+        "09": { nom: "1/8", freeH: 0.125, t: 0.012, perf: { "718": {l:50, p:12000, s:0.014} } },
+        "13": { nom: "3/16", freeH: 0.185, t: 0.015, perf: { "718": {l:50, p:8000, s:0.020} } },
+        "15": { nom: "1/4", freeH: 0.247, t: 0.020, perf: { "718": {l:70, p:8000, s:0.026} } }
+    };
+
+    // Spring Energized C-Rings (ESI/ESE)
+    const data_SpringC = {
+        "05": { nom: "1/16", freeH: 0.062, tol: 0.002, perf: { "SS": {l:450, s:0.003}, "X750": {l:500, s:0.003}, "718": {l:550, s:0.003} } },
+        "07": { nom: "3/32", freeH: 0.094, tol: 0.002, perf: { "SS": {l:800, s:0.004}, "X750": {l:850, s:0.005}, "718": {l:900, s:0.006} } },
+        "09": { nom: "1/8", freeH: 0.125, tol: 0.003, perf: { "SS": {l:900, s:0.005}, "X750": {l:950, s:0.006}, "718": {l:1000, s:0.007} } },
+        "11": { nom: "5/32", freeH: 0.156, tol: 0.003, perf: { "SS": {l:1200, s:0.007}, "X750": {l:1300, s:0.008}, "718": {l:1400, s:0.009} } },
+        "13": { nom: "3/16", freeH: 0.188, tol: 0.004, perf: { "SS": {l:1400, s:0.008}, "X750": {l:1500, s:0.009}, "718": {l:1600, s:0.010} } },
+        "15": { nom: "1/4", freeH: 0.250, tol: 0.004, perf: { "SS": {l:1900, s:0.010}, "X750": {l:2000, s:0.011}, "718": {l:2100, s:0.012} } },
+        "17": { nom: "3/8", freeH: 0.375, tol: 0.004, perf: { "SS": {l:2400, s:0.015}, "X750": {l:2500, s:0.017}, "718": {l:2600, s:0.018} } },
+        "19": { nom: "1/2", freeH: 0.500, tol: 0.005, perf: { "SS": {l:2800, s:0.020}, "X750": {l:2900, s:0.022}, "718": {l:3100, s:0.024} } }
+    };
+
+    // C-Ring Axial (ECA/MCA)
+    const data_CRingAxial = {
+        "05": { nom: "1/16", freeH: 0.062, tol: 0.002, t: 0.006, 
+                perf: { "ALL": {l:null, p:56500, s:null} } },
+        "07": { nom: "3/32", freeH: 0.094, tol: 0.002, t: 0.010, 
+                perf: { "ALL": {l:null, p:23200, s:null} } },
+        "09": { nom: "1/8", freeH: 0.125, tol: 0.003, t: 0.015, 
+                perf: { "ALL": {l:null, p:37700, s:null} } },
+        "11": { nom: "5/32", freeH: 0.156, tol: 0.003, t: 0.016, 
+                perf: { "ALL": {l:null, p:30500, s:null} } },
+        "13": { nom: "3/16", freeH: 0.188, tol: 0.004, t: 0.020, 
+                perf: { "ALL": {l:null, p:31900, s:null} } },
+        "15": { nom: "1/4", freeH: 0.250, tol: 0.004, t: 0.025, 
+                perf: { "ALL": {l:null, p:29000, s:null} } }
+    };
+
+    // --- Helper Functions ---
+    function toMM(inches) { return (inches * 25.4).toFixed(3); }
+    function toMicron(inches) { return (inches * 25400).toFixed(1); }
+    function toNmm(lb_in) { return (lb_in * 0.175127).toFixed(1); }
+    function toMPa(psi) { return (psi * 0.00689476).toFixed(1); }
+    
+    // Safe fraction to decimal converter (replaces eval)
+    function fractionToDecimal(fractionStr) {
+        if (!fractionStr || fractionStr === "?") return null;
+        const parts = fractionStr.split('/');
+        if (parts.length === 2) {
+            const numerator = parseFloat(parts[0]);
+            const denominator = parseFloat(parts[1]);
+            if (!isNaN(numerator) && !isNaN(denominator) && denominator !== 0) {
+                return numerator / denominator;
+            }
+        }
+        return parseFloat(fractionStr) || null;
+    }
+
+    const decodeCounter = (typeof DecodeCounter !== 'undefined')
+        ? DecodeCounter.mount({
+            brand: 'parker',
+            root: '#decodeCounter',
+            valueEl: '#decodeCounterValue',
+            getLanguage: function () {
+                if (typeof I18n !== 'undefined' && I18n.currentLang) return I18n.currentLang;
+                return window.currentLanguage || 'en';
+            }
+        })
+        : null;
+
+    function fillExample(val) {
+        document.getElementById('partNumberInput').value = val;
+        decodeParker();
+    }
+
+    function decodeParker(options) {
+        const opts = options || {};
+        const shouldRecord = opts.record !== false;
+        const input = document.getElementById('partNumberInput').value.trim().toUpperCase();
+        const errorDiv = document.getElementById('errorMsg');
+        const resultDiv = document.getElementById('result');
+        const perfNote = document.getElementById('res_perf_notes');
+        
+        // Helper function to safely get translation
+        const t = (key) => {
+            if (typeof I18n !== 'undefined' && I18n.t) {
+                return I18n.t(key);
+            }
+            return key; // Fallback to key if I18n not ready
+        };
+        
+        errorDiv.style.display = 'none';
+        resultDiv.style.display = 'none';
+        perfNote.innerHTML = "";
+
+        // Reset Sonkit convert button
+        const sonkitBtnText = document.getElementById('sonkitBtnText');
+        const sonkitBtnIcon = document.getElementById('sonkitBtnIcon');
+        if (sonkitBtnText) {
+            sonkitBtnText.setAttribute("data-i18n", "btnConvertSonkit");
+            sonkitBtnText.innerText = typeof I18n !== 'undefined' && I18n.t ? I18n.t("btnConvertSonkit") : 'Sonkit Cross-Reference';
+            sonkitBtnIcon.innerText = "🔄";
+            if (window.currentSonkitPN !== undefined) window.currentSonkitPN = "";
+        }
+
+        // More flexible regex: allows 5-7 digits for diameter, 1-2 digits for section
+        const regex = /^([EM])([A-Z]{2})-?(\d{5,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
+        const match = input.match(regex);
+
+        if (!match) {
+            const errorTitle = t('errorTitle');
+            const errorMessage = t('errorMessage');
+            errorDiv.innerHTML = `<strong>${errorTitle}</strong> ${errorMessage}`;
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        const unit = match[1]; 
+        const type = match[2]; // Two letters, e.g. "OI"
+        let diaStr = match[3];
+        let section = match[4];
+        const material = match[5];
+        const temper = match[6]; // Temper is required
+        const finish = match[7] || ""; // Finish is optional, default to empty string
+        
+        // Normalize diameter: if 7 digits, take last 6 (remove leading zero if present)
+        if (diaStr.length === 7) {
+            diaStr = diaStr.substring(1); // Remove first digit (usually leading zero)
+        }
+        
+        // Normalize section: pad to 2 digits if single digit
+        if (section.length === 1) {
+            section = '0' + section;
+        }
+
+        // 1. Determine Seal Type and Pressure Config
+        let dataSource = null;
+        let sealCategory = t('unknown');
+        let configType = t('standard');
+        let isVented = false;
+        
+        if (type === "CI" || type === "CE") {
+            sealCategory = "C-Ring";
+            dataSource = data_CRing;
+        } else if (type === "SI" || type === "SE") {
+            sealCategory = "Spring Energized C-Ring";
+            dataSource = data_SpringC;
+        } else if (type === "EI" || type === "EE") {
+            sealCategory = "E-Ring";
+            dataSource = data_ERing;
+        } else if (type === "UI" || type === "UE") {
+            sealCategory = "U-Ring";
+            dataSource = data_URing;
+        } else if (type === "CA") {
+            sealCategory = "C-Ring Axial";
+            dataSource = data_CRingAxial;
+        } else if (["OI","ON","OP","OE","OM","OR"].includes(type)) {
+            sealCategory = "O-Ring";
+            dataSource = data_ORing;
+            // Vented Check (OI=Internal Vented, OE=External Vented)
+            if (type === "OI" || type === "OE") {
+                isVented = true;
+                configType = t('ventedHighPressure');
+            } else {
+                isVented = false;
+                configType = t('nonVentedBlind');
+            }
+        }
+
+        // 2. Data Lookup Logic
+        let secData = { nom: "?", freeH: 0, tol: 0, t: 0, maxRadialWidth: 0 };
+        let perfData = { l: "?", p: "?", s: "?" };
+        let matInfo = t('standard');
+
+        if (dataSource && dataSource[section]) {
+            secData = dataSource[section];
+            const perfMap = secData.perf;
+            
+            // Material Specific Performance
+            if (sealCategory === "C-Ring") {
+                if (material === "23") {
+                    perfData = perfMap["Wasp"] || perfMap["718"];
+                    matInfo = "Waspaloy";
+                } else if (material === "07") {
+                    perfData = perfMap["X750"] || perfMap["718"];
+                    matInfo = "Alloy X-750";
+                } else {
+                    perfData = perfMap["718"] || perfMap["X750"];
+                    matInfo = "Alloy 718 (Default)";
+                }
+            } else if (sealCategory === "C-Ring Axial") {
+                perfData = perfMap["ALL"];
+                matInfo = "All Materials";
+            } else if (sealCategory === "O-Ring") {
+                // SS vs Ni
+                let pDataRaw;
+                if (["01","02","03","04"].includes(material)) {
+                    pDataRaw = perfMap["SS"];
+                    matInfo = "Stainless Steel Group";
+                } else {
+                    pDataRaw = perfMap["Ni"] || perfMap["SS"];
+                    matInfo = "Nickel Alloy Group";
+                }
+                
+                if (pDataRaw) {
+                    perfData = {
+                        l: pDataRaw.l,
+                        s: pDataRaw.s,
+                        p: isVented ? pDataRaw.pV : pDataRaw.pNV
+                    };
+                }
+            } else if (sealCategory === "Spring Energized C-Ring") {
+                // SS vs X750 vs 718
+                if (["01","02","03","04"].includes(material)) {
+                    perfData = perfMap["SS"];
+                    matInfo = "Stainless Steel";
+                } else if (material === "07") {
+                    perfData = perfMap["X750"];
+                    matInfo = "Alloy X-750";
+                } else {
+                    perfData = perfMap["718"] || perfMap["X750"];
+                    matInfo = "Alloy 718";
+                }
+                // Note: Spring C-Ring pressure depends on wall/spring, simple lookup used here
+                if(perfData) perfData.p = "30,000+"; 
+            } else {
+                // U-Ring / E-Ring (All use Alloy 718)
+                perfData = perfMap["718"];
+                matInfo = "Alloy 718";
+            }
+        }
+
+        // 3. Diameter & Finish Logic
+        let diaIn, diaMm;
+        if (unit === 'E') {
+            diaIn = parseFloat(diaStr) / 1000;
+            diaMm = diaIn * 25.4;
+        } else {
+            diaMm = parseFloat(diaStr) / 100;
+            diaIn = diaMm / 25.4;
+        }
+
+        let finishMatCode = "";
+        let plateThCode = "";
+        let finishDesc = "";
+        
+        // Handle empty finish (no plating specified)
+        if (!finish || finish === "") {
+            finishMatCode = "X";
+            finishDesc = t('unplated');
+            plateThCode = "";
+        }
+        // Handle Super-Finishing codes (SFX, SSX, SGX, etc.)
+        else if (finish.length === 3 && finish.endsWith("X") && finish !== "X") {
+            // Super-Finishing codes: SFX (unplated), SSX (Silver), SGX (Gold), etc.
+            finishMatCode = finish;
+            if (finish === "SFX") {
+                finishDesc = "Super-Finishing (" + t('unplated') + ")";
+            } else if (finish === "SSX") {
+                finishDesc = "Super-Finishing (" + t('silver') + ")";
+            } else if (finish === "SGX") {
+                finishDesc = "Super-Finishing (" + t('gold') + ")";
+            } else {
+                // Other Super-Finishing codes
+                const baseCode = finish.substring(0, 2);
+                const baseDesc = platings[baseCode] || baseCode;
+                finishDesc = "Super-Finishing (" + baseDesc + ")";
+            }
+            plateThCode = ""; // Super-Finishing doesn't have thickness code
+        }
+        // Handle single digit (unplated, no finish code)
+        else if (finish.length === 1 && /^\d$/.test(finish)) {
+            finishMatCode = "X";
+            finishDesc = t('unplated');
+            plateThCode = "";
+        }
+        // Handle single 'X' (unplated)
+        else if (finish === 'X') {
+            finishMatCode = "X";
+            finishDesc = t('unplated');
+            plateThCode = "";
+        }
+        // Handle 3-character codes (e.g., CPC, SPB)
+        else if (finish.length === 3) {
+            finishMatCode = finish.substring(0, 2);
+            plateThCode = finish.substring(2, 3);
+            finishDesc = platings[finishMatCode] || finishMatCode;
+        }
+        // Handle 2-character codes (e.g., SP, CP)
+        else if (finish.length === 2) {
+            finishMatCode = finish.substring(0, 1);
+            plateThCode = finish.substring(1, 2);
+            finishDesc = platings[finishMatCode] || finishMatCode;
+        }
+        // Handle other cases
+        else {
+            finishMatCode = finish;
+            finishDesc = finish;
+        }
+        
+        // Fallback for common finish codes
+        if (!finishDesc || finishDesc === finishMatCode) {
+            if (finish.startsWith("CP")) finishDesc = t('copper');
+            else if (finish.startsWith("SP")) finishDesc = t('silver');
+            else if (finish.startsWith("GP")) finishDesc = t('gold');
+            else if (finish.startsWith("NP")) finishDesc = "Nickel";
+            else if (finish.startsWith("AP")) finishDesc = "Gold under Silver";
+            else if (finish === "X" || finishMatCode === "X") finishDesc = t('unplated');
+        }
+        let thRangeIn = "-";
+        let thRangeMm = "-";
+        if (platingThickness[plateThCode]) {
+            if (typeof platingThickness[plateThCode] === 'object') {
+                thRangeIn = `${platingThickness[plateThCode].min} - ${platingThickness[plateThCode].max}`;
+                thRangeMm = `${toMicron(platingThickness[plateThCode].min)} - ${toMicron(platingThickness[plateThCode].max)}`;
+            } else {
+                thRangeIn = platingThickness[plateThCode];
+            }
+        }
+
+        // --- Render ---
+        // Helper function to safely set element text
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        };
+        
+        setText('res_type_code', unit + type); // Full type code like ECI
+        setText('res_type_desc', sealTypes[type] || t('customType'));
+        const isInternalType = ["CI", "SI", "EI", "OI", "ON", "OP", "UI", "WI"].includes(type);
+        const isExternalType = ["CE", "SE", "EE", "OE", "OM", "OR", "UE", "WE"].includes(type);
+        let pressDir = isInternalType ? t('internalPressure') : (isExternalType ? t('externalPressure') : t('axialPressure'));
+        setText('res_pressure_dir', pressDir);
+        
+        setText('res_dia_label', isExternalType ? "ID" : "OD");
+        setText('res_dia_in', diaIn.toFixed(3));
+        setText('res_dia_mm', diaMm.toFixed(2));
+
+        setText('res_nom_in', secData.nom || "?");
+        const nomDecimal = fractionToDecimal(secData.nom);
+        setText('res_nom_mm', nomDecimal !== null ? (nomDecimal * 25.4).toFixed(2) : "?");
+        setText('res_free_h_in', secData.freeH ? `${secData.freeH} ± ${secData.tol||0}` : "-");
+        setText('res_free_h_mm', secData.freeH ? `${toMM(secData.freeH)} ± ${toMM(secData.tol||0)}` : "-");
+        setText('res_thick_in', secData.t || "-");
+        setText('res_thick_mm', secData.t ? toMM(secData.t) : "-");
+        
+        // Maximum Radial Width (only for E-Ring)
+        const maxRadialWidthRow = document.getElementById('res_max_radial_width_row');
+        if (maxRadialWidthRow) {
+            if (sealCategory === "E-Ring" && secData.maxRadialWidth) {
+                maxRadialWidthRow.style.display = 'grid';
+                setText('res_max_radial_width_in', secData.maxRadialWidth.toFixed(3));
+                setText('res_max_radial_width_mm', toMM(secData.maxRadialWidth));
+            } else {
+                maxRadialWidthRow.style.display = 'none';
+            }
+        }
+
+        setText('res_mat_code', material);
+        setText('res_mat_desc', materials[material] || t('custom'));
+        setText('res_temp_code', temper);
+        setText('res_temp_desc', tempers[temper] || t('custom'));
+
+        setText('res_plate_mat', finishDesc);
+        setText('res_plate_th_code', plateThCode || "-");
+        setText('res_plate_th_in', thRangeIn);
+        setText('res_plate_th_mm', thRangeMm);
+
+        // Performance
+        const loadVal = perfData && perfData.l && perfData.l !== "?" ? perfData.l : "N/A";
+        const pressVal = perfData && perfData.p && perfData.p !== "?" ? perfData.p : "N/A";
+        const sbVal = perfData && perfData.s && perfData.s !== "?" ? perfData.s : "N/A";
+
+        setText('res_load_in', loadVal);
+        setText('res_load_mm', loadVal === "N/A" ? "-" : toNmm(loadVal));
+        setText('res_press_in', pressVal);
+        setText('res_press_mm', pressVal === "N/A" ? "-" : toMPa(pressVal));
+        setText('res_sb_in', sbVal);
+        setText('res_sb_mm', sbVal === "N/A" ? "-" : toMM(sbVal));
+        
+        // Dynamic Notes
+        let notesHTML = "";
+        if (sealCategory === "O-Ring") {
+            const configTypeLabel = t('configType');
+            notesHTML += `• <b>${configTypeLabel}:</b> <span class="${isVented ? 'tag tag-green' : 'tag tag-blue'}">${configType}</span><br>`;
+        }
+        if (loadVal !== "N/A") {
+            const dataSourceLabel = t('dataSource');
+            const basedOnMaterialLabel = t('basedOnMaterial');
+            notesHTML += `• <b>${dataSourceLabel}:</b> ${basedOnMaterialLabel} [${matInfo}]`;
+        }
+        perfNote.innerHTML = notesHTML;
+
+        resultDiv.style.display = 'block';
+
+        // Save query to database (collect decoded data)
+        const decodedData = {
+            seal_category: sealCategory,
+            seal_type: unit + type,
+            diameter_mm: diaMm.toFixed(2),
+            diameter_in: diaIn.toFixed(3),
+            section: section,
+            material: material,
+            material_desc: materials[material] || t('custom'),
+            temper: temper,
+            temper_desc: tempers[temper] || t('custom'),
+            finish: finish,
+            finish_desc: finishDesc,
+            pressure_direction: pressDir,
+            performance: {
+                load: loadVal,
+                pressure: pressVal,
+                springback: sbVal
+            }
+        };
+        if (shouldRecord) {
+            saveQueryToDatabase(input, 'parker', decodedData);
+        }
+    }
+
+    // Function to save query to database (+ shared decode counter)
+    async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        if (decodeCounter) {
+            await decodeCounter.recordSuccessfulDecode(partNumber, decodedData);
+            return;
+        }
+        try {
+            // Get current language
+            const currentLang = window.currentLanguage || 'en';
+            
+            // Call API to save query
+            const response = await fetch('/api/save-query.js', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    part_number: partNumber,
+                    decoder_type: decoderType,
+                    language: currentLang,
+                    decoded_data: decodedData
+                })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                console.log('Query saved successfully:', result.query_id);
+            } else {
+                console.warn('Failed to save query:', result.warning || result.error);
+            }
+        } catch (error) {
+            // Silently fail - don't interrupt user experience
+            console.warn('Error saving query to database:', error);
+        }
+    }
+
+    // Re-decode on language change if result is visible (do not re-count)
+    window.addEventListener('languageChanged', () => {
+        const resultDiv = document.getElementById('result');
+        const input = document.getElementById('partNumberInput');
+        if (resultDiv && resultDiv.style.display !== 'none' && input && input.value.trim()) {
+            decodeParker({ record: false });
+        }
+    });
+
+    // --- Sonkit PN Conversion ---
+    window.currentSonkitPN = "";
+
+    function handleSonkitConvert() {
+        const btn = document.getElementById("btnConvertSonkit");
+        const icon = document.getElementById("sonkitBtnIcon");
+        const text = document.getElementById("sonkitBtnText");
+
+        if (window.currentSonkitPN && text.innerText === window.currentSonkitPN) {
+            navigator.clipboard.writeText(window.currentSonkitPN).then(() => {
+                icon.innerText = "✅";
+                const oldBg = btn.style.background;
+                btn.style.background = "#c8e6c9";
+                setTimeout(() => {
+                    icon.innerText = "📋";
+                    btn.style.background = oldBg;
+                }, 1000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+            return;
+        }
+
+        const partNumberInput = document.getElementById('partNumberInput').value.trim();
+        if (!partNumberInput) {
+            alert(typeof I18n !== 'undefined' && I18n.t ? I18n.t("errorMessage") : "Please enter and decode a Parker Part Number first.");
+            return;
+        }
+
+        const sonkitPN = generateSonkitPN();
+        if (!sonkitPN) {
+            return;
+        }
+
+        window.currentSonkitPN = sonkitPN;
+        icon.innerText = "📋";
+        text.innerText = sonkitPN;
+        text.removeAttribute("data-i18n");
+        
+        btn.style.transform = "scale(1.02)";
+        setTimeout(() => {
+            btn.style.transform = "scale(1)";
+        }, 200);
+    }
+
+    function generateSonkitPN() {
+        const input = document.getElementById('partNumberInput').value.trim().toUpperCase();
+        const regex = /^([EM])([A-Z]{2})-?(\d{5,7})-?(\d{1,2})-?(\d{2})-?(\d)(?:-?([A-Z0-9]{1,5}))?$/;
+        const match = input.match(regex);
+        if (!match) return "";
+
+        const unit = match[1];
+        const type = match[2]; 
+        let diaStr = match[3];
+        let section = match[4];
+        const material = match[5];
+        const temper = match[6];
+        const finish = match[7] || "";
+
+        if (diaStr.length === 7) diaStr = diaStr.substring(1);
+        if (section.length === 1) section = '0' + section;
+
+        // 1. TYPE — Parker → Sonkit type remapping:
+        //    Vented O-Ring OI/OE → OVI/OVE; Plain O-Ring ON/OM → OI/OE;
+        //    Pressure-Filled O-Ring OP/OR → OGI/OGE; Wire Rings WI/WE → OWI/OWE
+        const sonkitTypeMap = {
+            WI: 'OWI',
+            WE: 'OWE',
+            OI: 'OVI',
+            OE: 'OVE',
+            ON: 'OI',
+            OM: 'OE',
+            OP: 'OGI',
+            OR: 'OGE',
+        };
+        let sonkitType = sonkitTypeMap[type] || type;
+
+        // 2. SIZE
+        let diaMm;
+        if (unit === 'E') {
+            diaMm = (parseFloat(diaStr) / 1000) * 25.4;
+        } else {
+            diaMm = parseFloat(diaStr) / 100;
+        }
+        const isExternalType = ["CE", "SE", "EE", "OE", "OM", "OR", "UE", "WE"].includes(type);
+        const diaType = isExternalType ? "ID" : "OD";
+        
+        let secData = { freeH: 0, t: 0 };
+        let dataSource = null;
+        if (type === "CI" || type === "CE") dataSource = data_CRing;
+        else if (type === "SI" || type === "SE") dataSource = data_SpringC;
+        else if (type === "EI" || type === "EE") dataSource = data_ERing;
+        else if (type === "UI" || type === "UE") dataSource = data_URing;
+        else if (["OI","ON","OP","OE","OM","OR"].includes(type)) dataSource = data_ORing;
+        else if (type === "CA") dataSource = data_CRingAxial;
+
+        if (dataSource && dataSource[section]) {
+            secData = dataSource[section];
+        }
+        
+        const format2Dec = (val) => (Math.round(parseFloat(val) * 100) / 100).toFixed(2);
+        
+        const crossSection = secData.freeH ? format2Dec(toMM(secData.freeH)) : "?";
+        const wallThick = secData.t ? format2Dec(toMM(secData.t)) : "";
+        let sizeStr = `${diaType}${format2Dec(diaMm)}*${crossSection}`;
+        if (wallThick) sizeStr += `*${wallThick}`;
+        sizeStr += "mm";
+
+        // 3. MATERIAL
+        const matMap = {
+            "01": "SS304", "02": "SS316", "03": "SS321", "04": "SS347",
+            "05": "Monel400", "06": "Alloy600", "07": "Alloy750", "14": "Alloy718",
+            "23": "Waspaloy"
+        };
+        let sonkitMat = matMap[material];
+        if (!sonkitMat) {
+            sonkitMat = materials[material] ? materials[material].replace(/\s+/g, '') : "Unknown";
+        }
+
+        // 4. HT
+        const htMap = { "1": "WH", "2": "AH", "4": "AN", "6": "SAAH", "8": "NACE" };
+        const sonkitHT = htMap[temper] || "AH";
+
+        // 5. COATING
+        let finishMatCode = "";
+        let plateThCode = "";
+        if (!finish || finish === "" || finish === "X" || (finish.length === 1 && /^\d$/.test(finish))) {
+            finishMatCode = "X";
+        } else if (finish.length === 3 && finish.endsWith("X") && finish !== "X") {
+            finishMatCode = finish;
+        } else if (finish.length === 3) {
+            finishMatCode = finish.substring(0, 2);
+            plateThCode = finish.substring(2, 3);
+        } else if (finish.length === 2) {
+            finishMatCode = finish.substring(0, 1);
+            plateThCode = finish.substring(1, 2);
+        } else {
+            finishMatCode = finish;
+        }
+
+        const platingElemMap = {
+            "S": "Ag", "SP": "Ag", 
+            "C": "Cu", "CP": "Cu", 
+            "G": "Au", "GP": "Au", 
+            "N": "Ni", "NP": "Ni", 
+            "T": "PTFE", "L": "Pb", "I": "In", "A": "Au/Ag", "AP": "Au/Ag"
+        };
+        
+        let sonkitCoating = "00";
+        if (finishMatCode !== "X") {
+            const elem = platingElemMap[finishMatCode] || finishMatCode;
+            if (elem === "PTFE") {
+                sonkitCoating = "PTFE";
+            } else if (finishMatCode.endsWith("X")) {
+                sonkitCoating = "SF";
+            } else {
+                let thStr = "10/20";
+                if (platingThickness[plateThCode] && typeof platingThickness[plateThCode] === 'object') {
+                    const min = Math.round(platingThickness[plateThCode].min * 25400);
+                    const max = Math.round(platingThickness[plateThCode].max * 25400);
+                    thStr = `${min}/${max}`;
+                } else if (plateThCode === "P") {
+                    thStr = "Spec";
+                }
+                sonkitCoating = `${elem}${thStr}`;
+            }
+        }
+
+        return `${sonkitType}-${sizeStr}-${sonkitMat}-${sonkitHT}-${sonkitCoating}`;
+    }
+
+(function applyPnQueryParam() {
+  try {
+    const pn = new URLSearchParams(window.location.search).get('pn');
+    if (!pn) return;
+    const input = document.getElementById('partNumberInput');
+    if (!input) return;
+    input.value = pn;
+    decodeParker();
+  } catch (e) {}
+})();
+</script>
+
+<script src="i18n.js"></script>
+
+<footer class="site-legal-footer">
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a>
+            <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:johnny@sonkit.cn">Contact</a>
+        </div>
+        <div class="legal-disclaimer">
+            <h3>Trademark &amp; Engineering Cross-Reference Disclaimer</h3>
+            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, or Eaton.</p>
+            <p>All brand names, trademarks, and series designations are the property of their respective owners and are used solely for identification and cross-reference purposes (nominative fair use).</p>
+            <p>Decoded outputs and Sonkit cross-reference part numbers are <strong>Suggested Equivalents</strong> for engineering reference only — not guaranteed drop-in replacements. Final seal selection, groove dimensions, materials, and certifications (aerospace, nuclear, high-pressure, etc.) must be verified against engineering drawings and actual operating conditions.</p>
+        </div>
+        <p class="footer-copy">© <span class="footer-year"></span> MetalSeal PN Decoder · Independent tool by Sonkit Sealing</p>
+    </div>
+</footer>
+<script>
+  document.querySelectorAll('.footer-year').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon source files (keep only optimized versions)
+icon-square.png
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Editor directories and files
+.idea
+.vscode
+*.swp
+*.swo
+*~
+.vercel
+
+# Environment & secrets (never commit; commit .env.example instead)
+.env
+.env.*
+!.env.example
+
+# Copyrighted OEM catalog PDFs (keep official links in Markdown only)
+*.pdf
+
+# Local scratch & recording artifacts
+.tmp-preview-record/
+.tmp-preview-record-eaton/
+temp_script.js
+convert.js
+csv_to_xlsx.py
+Parker_to_Sonkit.csv
+Parker_to_Sonkit.xlsx
+
+# Dependencies
+node_modules/

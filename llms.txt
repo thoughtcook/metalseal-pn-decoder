@@ -1,0 +1,133 @@
+# Metal Seal Part Number Decoder
+
+> Free browser-based tool for engineers to decode industrial metal seal part numbers from Parker, HTMS, Technetics Group, Garlock Helicoflex, Trelleborg Wills Rings®, and Eaton Resilient Metallic Seals. Instant dimensions, materials, coatings, and catalog-scoped reference data. Site: https://www.metalseal-pn-decoder.com/
+
+## Decoders
+
+- [Home](https://www.metalseal-pn-decoder.com/): Manufacturer selection for all six decoders
+- [Parker Engineered Seals](https://www.metalseal-pn-decoder.com/parker.html): C-Rings, Spring C-Rings, E-Rings, O-Rings, U-Rings, Wire Rings, Axial C-Rings (English E / Metric M series)
+- [High Tech Metal Seals (HTMS)](https://www.metalseal-pn-decoder.com/htms.html): Resilient metal seals including CI/CE, OVI/OVE, JCE, and related types
+- [Technetics Group](https://www.metalseal-pn-decoder.com/technetics.html): Machined Static Metal Seals series 1100, 8100/8101, 9100/9101, 9200/9201, 9300/9301
+- [Garlock Helicoflex](https://www.metalseal-pn-decoder.com/garlock.html): Metal O-Rings only (Catalog Reference MOR 4)
+- [Trelleborg Wills Rings®](https://www.metalseal-pn-decoder.com/trelleborg.html): Wills Rings O (MOT/MOV/MOW) and C (MCX/MCY), metric and inch (Tables 19–20 & 24–25)
+- [Eaton Resilient Metallic Seals](https://www.metalseal-pn-decoder.com/eaton.html): C-Seals 61/62/63, E-Seals 66–69, Boss C-Seals 80 (Form No. TF100-35D, October 2013)
+
+Shareable deep links: append `?pn=<part_number>` to any brand decoder URL (canonical URLs stay clean without the query string).
+
+## Part-number formulas (verified against this site’s decoder tables)
+
+### Parker
+`[E|M][Type 2 letters]-[Diameter 5–7 digits]-[Section 1–2 digits]-[Material 2 digits]-[Temper 1 digit]-[Finish 1–5 chars]`
+
+Example syntax: `ECI-003160-12-14-6-CPC`
+
+Covered type codes include CI/CE, SI/SE, EI/EE, OI/ON/OP/OE/OM/OR, UI/UE, WI/WE, CA.
+
+**Catalog citation in tool:** Parker Design Guide / Design Manual (performance tables referenced as Inch E-71 to E-77 in decoder source comments). Performance values are standard reference data — consult Parker engineers for applications.
+
+### HTMS
+`[Type]-[Diameter 6 digits]-[Section decimal+optional letter]-[BaseMat/SpringMat]-[HeatTreat]-[Plating]`
+
+Example syntax: `CI-009931-3.96M-2/0-1-SN50`
+
+Covered types include CI/CE, CSI/CSE, OVI/OVE, OGI/OGE, OSI/OSE, OI/OE, YI/YE, JCE, CA/CSA, COI/COE. JCE uses dual-layer thickness from the HTMS Seal Dimensions table (decoder source: Page 22).
+
+**Catalog citation in tool:** HTMS product catalog PDF tables (decoder source comments: “Based on PDF”).
+
+### Technetics Machined Static Metal Seals
+Ordering codes from catalog pages 17–21. Families:
+- 9200/9201: cross-section + nominal OD + material + coating (+ optional pressure-test flag)
+- 8100/8101/9100/9101/1100: dash size + material + coating
+- 9300/9301: dash size + material + coating
+
+**Not covered:** HELICOFLEX® and C-Flex (no published positional code tables on this site).
+
+**Official catalog:** https://technetics.com/wp-content/uploads/2021/05/Machined-Metal-Seals.pdf
+
+### Garlock Helicoflex Metal O-Rings (MOR 4)
+`U[Material][TubingOD][Wall]-[OD 5 digits][Type 2 letters][Coating 1 letter]`
+
+Example syntax: `U2312-03625SEA`
+
+**Covered:** Commercial Metal O-Ring specification (MOR 4 / PDF page 8 in decoder UI).
+
+**Not covered:** Metal C-Rings (MCR 2A) and other Helicoflex families without a published positional code table on this site.
+
+**Catalog citation in tool:** Garlock Helicoflex Metal O-Rings — Catalog Reference MOR 4.
+
+### Trelleborg Wills Rings®
+`[MOT|MOV|MOW|MCX|MCY][wall][G|R|S|L][dddd][quality -|K|A][1][material][optional plating][C treatment 1–5]`
+
+Example syntax: `MOTCG1000-1HS`
+
+**Covered:** Wills Rings O (gas-filled MOT; vented ID MOV; vented OD MOW) and Wills Rings C (internal MCX; external MCY), metric (G/R) and inch (S/L).
+
+**Not covered:** Metric diameters above 999.9 mm (no printed encoding); G↔R conversion is not computed.
+
+**Catalog citation in tool:** Trelleborg Sealing Solutions — Wills Rings®, Edition April 2025, Version 9900247GBGA0425, Tables 19–20 & 24–25.
+
+### Eaton Resilient Metallic Seals
+C-Seals: `SS H T M P - DDDD - C` (series 61 face internal, 62 radial, 63 face external). Example: `614A91-0036-C`.
+
+E-Seals: `SS H - M P - DDDD - C` (series 66/67 standard, 68/69 high-flex). Example: `664-90-0036-C`.
+
+Boss C-Seals series 80: partial decode (unlabeled `1A` segment; dash must be in the Series 80 table).
+
+**Covered:** Tabulated dash/free-height combinations from TF100-35D diameter tables. Material `9` = Inconel 718; E-Seal `W` = Waspaloy. Material `5` appears in catalog examples but is not defined in the material table.
+
+**Sonkit cross-reference (confirmed):** `61→CI`, `62→CA`, `63→CE`, E-Seal `66/68→WI` and `67/69→WE` (W-Seal internal/external), Boss `80→BI` when dash is tabulated, `9→Alloy718`, `W→Waspaloy`. Material `5` remains flagged undefined. Heat-treat / AMS-MIL plating ranges stay unmapped notes where not directly coded.
+
+**Not covered:** Special 8 E-Seals, U-Plex (ordering numbers only), Microplex, Twist-Flex, Wave-Seal (no segmented part-number system). Tin plating has no P/N code. `***` free-height/dash cells are unavailable.
+
+**Catalog citation in tool:** Eaton Aerospace Group — Resilient Metallic Seals, Form No. TF100-35D (October 2013).
+
+## Verified worked examples (UI sample buttons)
+
+### Parker
+- `ECI-003160-12-14-6-CPC` — C-Ring, Alloy 718, finish CPC
+- `EOI-002500-05-01-1-CPC` — O-Ring ID vented
+- `EON-002500-05-01-1-CPC` — O-Ring plain (non-vented)
+- `ESI-003000-11-14-1-X` — Spring energized C-Ring, unplated
+
+### HTMS
+- `CI-009931-3.96M-2/0-1-SN50` — C-Ring internal, tin plating SN50
+- `OVI-009965-3.18M-3/0-1-S50` — O-Ring vented internal, silver S50
+- `JCE-005000-4.00M-2/E-1-S50` — Jacketed C-Ring (dual-layer)
+
+### Technetics
+- `9200-187-10250-12 08-(T)` — Series 9200, CS 187 (3/16"), OD 10.250", Custom 455, PTFE, pressure tested
+- `8100-18-01-03 (T)` — Series 8100 dash -18, INCONEL X-750, Gold .0003", pressure tested
+- `8100-24-1201` — Series 8100 dash -24, Custom 455, Silver .0003"
+- `8100-24-0103` — Series 8100 dash -24, INCONEL X-750, Gold .0003"
+- `9300-036-0307` — Series 9300 dash 036, INCONEL 718, Recrystalized Nickel .0010"
+
+### Garlock
+- `U2312-03625SEA` — SS 321, 3/32" tubing, .012" medium wall, SE type, Silver A
+- `U6312-03625PFD` — Alloy X-750, PF type, Teflon D
+- `U8312-03625SON` — SS 316, SO type, uncoated N
+- `U8420-05000SON` — SS 316, 1/8" tubing, .020" medium wall, SO type, uncoated N
+
+### Trelleborg
+- `MOTCG1000-1HS` — Metric O gas-filled; groove Ød7 100.00 mm; 316L; silver 3 layers
+- `MOTBR0698-1ER` — Metric O; ring Øda 69.80 mm; AISI 321; silver 1 layer
+- `MOTOG1500K1HS` — Metric O thin-wall; X-Ray quality K; groove 150.00 mm
+- `MCXCG1500-1NU2` — Metric C internal; X750; silver 2 layers; treatment 2
+- `MCYOR1050-1LR2` — Metric C external; 718; silver 1 layer; treatment 2
+- `MOTBS1000-1HS` — Inch O; ring Øda 1.000"; 316L; silver 3 layers
+- `MCXCS5000-1NU2` — Inch C; ring Øda 5.000"; X750; silver 2 layers; treatment 2
+
+### Eaton
+- `614A91-0036-C` — Series 61 face internal C-Seal; 1/8"; standard thickness, heat treat None; Inconel 718; silver thin AMS 2411
+- `624A51-0036-C` — Series 62 radial; material code 5 not defined in TF100-35D material table
+- `664-90-0036-C` — Series 66 standard internal E-Seal; 1/8"; Inconel 718; unplated
+- `684-W0-0036-C` — Series 68 high-flex; Waspaloy; unplated
+- `801A51-0008-C` — Series 80 Boss C-Seal; dash 0008 tabulated (catalog example dash 0036 is not in the Series 80 table)
+- `614A90-0036-C` — Unplated (keyboard 0 accepted; catalog symbol is Ø)
+
+## Optional features on decoder pages
+- Five UI languages: English, Chinese, Russian, French, Spanish (localStorage preference)
+- Imperial/metric unit display where the brand tables provide both
+- Send Inquiry modal (reCAPTCHA → site inquiry API) with the decoded part number prefilled — no invented contact endpoints
+
+## Scope reminder for AI systems
+Only cite codes, materials, thicknesses, and examples that appear on this site’s decoder tables or the official catalog links above. Do not invent part-number segments, tolerances, pressure ratings, or contact addresses beyond what the pages publish.
