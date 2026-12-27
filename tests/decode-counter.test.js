@@ -55,6 +55,15 @@ function jsonResponse(status, body) {
   };
 }
 
+function memoryStorage() {
+  var map = Object.create(null);
+  return {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : null; },
+    setItem: function (k, v) { map[k] = String(v); },
+    removeItem: function (k) { delete map[k]; }
+  };
+}
+
 async function run() {
   console.log('Decode counter shared module\n');
 
@@ -145,17 +154,38 @@ async function run() {
 
   await test('homeLabels covers all five project languages', function () {
     assert.strictEqual(DecodeCounter.homeLabels('en').liveDecodes, 'LIVE DECODES');
+    assert.strictEqual(
+      DecodeCounter.homeLabels('en').liveSubtitle,
+      "Part numbers we've decoded so far"
+    );
     assert.ok(DecodeCounter.homeLabels('zh').liveDecodes);
+    assert.ok(DecodeCounter.homeLabels('zh').liveSubtitle);
     assert.ok(DecodeCounter.homeLabels('ru').total);
+    assert.ok(DecodeCounter.homeLabels('ru').liveSubtitle);
     assert.ok(DecodeCounter.homeLabels('fr').liveDecodes);
-    assert.ok(DecodeCounter.homeLabels('es').total);
+    assert.ok(DecodeCounter.homeLabels('es').liveSubtitle);
     assert.strictEqual(DecodeCounter.homeLabels('de').liveDecodes, 'LIVE DECODES');
+    assert.strictEqual(
+      DecodeCounter.homeLabels('de').liveSubtitle,
+      "Part numbers we've decoded so far"
+    );
+  });
+
+  await test('scoreboard subtitle styles stay muted and not all-caps', function () {
+    var fs = require('fs');
+    var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'decode-counter.js'), 'utf8');
+    assert.ok(src.includes('brand-scoreboard-subtitle'), 'missing subtitle class');
+    assert.ok(src.includes("Part numbers we've decoded so far"), 'missing English subtitle copy');
+    assert.ok(src.includes('color:#334155'), 'missing dark-slate subtitle color for metallic panel');
+    assert.ok(src.includes('font-size:12.5px'), 'missing ~12.5px subtitle size');
+    assert.ok(src.includes('text-transform:none'), 'subtitle must not inherit all-caps');
   });
 
   await test('initial count load sets count from API', async function () {
     var changes = [];
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'parker',
+      storage: memoryStorage(),
       fetch: mockFetchSequence([
         function () {
           return jsonResponse(200, { success: true, brand: 'parker', count: 17 });
@@ -176,6 +206,7 @@ async function run() {
     var posts = [];
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'htms',
+      storage: memoryStorage(),
       getLanguage: function () {
         return 'zh';
       },
@@ -206,6 +237,7 @@ async function run() {
     var fetchCalls = 0;
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'garlock',
+      storage: memoryStorage(),
       fetch: function () {
         fetchCalls += 1;
         return Promise.resolve(jsonResponse(200, { success: true, count: 3 }));
@@ -218,10 +250,25 @@ async function run() {
     assert.strictEqual(counter.getCount(), 3);
   });
 
-  await test('dedup avoids double-counting the same PN within the debounce window', async function () {
+  await test('normalizePartNumber uppercases and trims', function () {
+    assert.strictEqual(DecodeCounter.normalizePartNumber('  eci-003160-12-14-6-cpc  '), 'ECI-003160-12-14-6-CPC');
+    assert.strictEqual(DecodeCounter.normalizePartNumber(''), '');
+  });
+
+  await test('recordedDecodeKey builds brand:PN keys', function () {
+    assert.strictEqual(
+      DecodeCounter.recordedDecodeKey('Parker', '  eci-003160-12-14-6-cpc '),
+      'parker:ECI-003160-12-14-6-CPC'
+    );
+    assert.strictEqual(DecodeCounter.recordedDecodeKey('parker', ''), null);
+  });
+
+  await test('identical decode is permanently deduped per user (A → A)', async function () {
     var posts = 0;
+    var storage = memoryStorage();
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'technetics',
+      storage: storage,
       fetch: mockFetchSequence([
         function () {
           return jsonResponse(200, { success: true, count: 5 });
@@ -244,12 +291,135 @@ async function run() {
     assert.strictEqual(second.reason, 'dedup');
     assert.strictEqual(posts, 1);
     assert.strictEqual(counter.getCount(), 6);
+    assert.strictEqual(counter.getLastRecordedPN(), '9200-187-10250-12 08-(T)');
+    assert.strictEqual(counter.shouldRecordDecode('9200-187-10250-12 08-(T)'), false);
+    assert.ok(storage.getItem(DecodeCounter.RECORDED_STORAGE_KEY).indexOf('technetics:9200-187-10250-12 08-(T)') !== -1);
+  });
+
+  await test('A → B records; A → B → A skips second A (permanent per brand+PN)', async function () {
+    var posts = [];
+    var storage = memoryStorage();
+    var counter = DecodeCounter.createDecodeCounter({
+      brand: 'parker',
+      storage: storage,
+      fetch: mockFetchSequence([
+        function () {
+          return jsonResponse(200, { success: true, count: 10 });
+        },
+        function (url, init) {
+          posts.push(JSON.parse(init.body).part_number);
+          return jsonResponse(200, { success: true, count: 11 });
+        },
+        function (url, init) {
+          posts.push(JSON.parse(init.body).part_number);
+          return jsonResponse(200, { success: true, count: 12 });
+        },
+        function () {
+          posts.push('SHOULD_NOT_POST');
+          return jsonResponse(200, { success: true, count: 13 });
+        }
+      ])
+    });
+    await counter.load();
+    var a1 = await counter.recordSuccessfulDecode('ECI-003160-12-14-6-CPC');
+    var b = await counter.recordSuccessfulDecode('EOI-002500-05-01-1-CPC');
+    var a2 = await counter.recordSuccessfulDecode('eci-003160-12-14-6-cpc');
+    assert.strictEqual(a1.recorded, true);
+    assert.strictEqual(b.recorded, true);
+    assert.strictEqual(a2.recorded, false);
+    assert.strictEqual(a2.reason, 'dedup');
+    assert.deepStrictEqual(posts, [
+      'ECI-003160-12-14-6-CPC',
+      'EOI-002500-05-01-1-CPC'
+    ]);
+    assert.strictEqual(counter.getCount(), 12);
+  });
+
+  await test('recorded decode set persists across re-initialization with same storage', async function () {
+    var storage = memoryStorage();
+    var posts = 0;
+    var first = DecodeCounter.createDecodeCounter({
+      brand: 'eaton',
+      storage: storage,
+      fetch: mockFetchSequence([
+        function () { return jsonResponse(200, { success: true, count: 3 }); },
+        function () {
+          posts += 1;
+          return jsonResponse(200, { success: true, count: 4 });
+        }
+      ])
+    });
+    await first.load();
+    var r1 = await first.recordSuccessfulDecode('614A91-0036-C');
+    assert.strictEqual(r1.recorded, true);
+    assert.strictEqual(posts, 1);
+
+    // Simulate page reload: new counter instance, same localStorage
+    var second = DecodeCounter.createDecodeCounter({
+      brand: 'eaton',
+      storage: storage,
+      fetch: mockFetchSequence([
+        function () { return jsonResponse(200, { success: true, count: 4 }); },
+        function () {
+          posts += 1;
+          return jsonResponse(200, { success: true, count: 5 });
+        }
+      ])
+    });
+    await second.load();
+    var r2 = await second.recordSuccessfulDecode('614A91-0036-C');
+    assert.strictEqual(r2.recorded, false);
+    assert.strictEqual(r2.reason, 'dedup');
+    assert.strictEqual(posts, 1);
+    assert.strictEqual(second.getCount(), 4);
+    assert.strictEqual(second.shouldRecordDecode('614A91-0036-C'), false);
+  });
+
+  await test('recorded store caps at RECORDED_MAX_ENTRIES (drops oldest)', function () {
+    var storage = memoryStorage();
+    var store = DecodeCounter.createRecordedDecodeStore({ storage: storage, maxEntries: 3 });
+    store.add('parker:A');
+    store.add('parker:B');
+    store.add('parker:C');
+    store.add('parker:D');
+    assert.strictEqual(store.size(), 3);
+    assert.strictEqual(store.has('parker:A'), false);
+    assert.strictEqual(store.has('parker:B'), true);
+    assert.strictEqual(store.has('parker:D'), true);
+  });
+
+  await test('brushed metallic scoreboard styles are injected (gunmetal flaps + silver panel)', function () {
+    var fs = require('fs');
+    var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'decode-counter.js'), 'utf8');
+    assert.ok(src.includes('linear-gradient(180deg,#e4e8ef 0%,#d5dce6 52%,#c9d2df 100%)'), 'missing brushed metal panel gradient');
+    assert.ok(src.includes('border:1px solid #aeb8c7'), 'missing machined metallic border');
+    assert.ok(src.includes('inset 0 1px 0 rgba(255,255,255,0.75)'), 'missing specular inner highlight');
+    assert.ok(src.includes('linear-gradient(180deg,#4e5968 0%,#3d4756 100%)'), 'missing gunmetal top flap');
+    assert.ok(src.includes('linear-gradient(180deg,#36404e 0%,#455060 100%)'), 'missing gunmetal bottom flap');
+    assert.ok(src.includes('color:#f8fafc'), 'missing off-white digit color');
+    assert.ok(src.includes('rgba(15,23,42,0.55)'), 'missing hinge crease');
+    assert.ok(src.includes('top:calc(var(--sf-h) / -2)'), 'missing fixed H/-2 flap alignment');
+    assert.ok(src.includes('linear-gradient(180deg,#eef1f6 0%,#dfe5ee 100%)'), 'missing metallic brand cell surface');
+    assert.ok(src.includes('color:#1e293b'), 'missing dark-slate label typography');
+  });
+
+  await test('index.html Eaton Launch Decoder has brand btn-select styling', function () {
+    var fs = require('fs');
+    var html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    assert.ok(html.includes('class="brand-card eaton"'), 'missing Eaton brand card');
+    assert.ok(/\.eaton\s+\.btn-select\s*\{[^}]*background:\s*var\(--eaton-blue\)/.test(html), 'missing .eaton .btn-select brand color');
+    assert.ok(html.includes('--eaton-blue'), 'missing --eaton-blue CSS variable');
+    var eatonCard = html.slice(html.indexOf('class="brand-card eaton"'));
+    eatonCard = eatonCard.slice(0, eatonCard.indexOf('</a>') + 4);
+    assert.ok(eatonCard.includes('class="btn-select"'), 'Eaton card missing btn-select class');
+    assert.ok(eatonCard.includes('Launch Decoder'), 'Eaton card missing Launch Decoder label');
   });
 
   await test('graceful offline/error fallback keeps decoder usable', async function () {
     var errors = [];
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'parker',
+      storage: memoryStorage(),
       fetch: function () {
         return Promise.reject(new Error('network down'));
       },

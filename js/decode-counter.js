@@ -11,8 +11,14 @@
 var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']);
 var MIN_FLAP_DIGITS = 4;
 var FLIP_MS = 420;
-var DEDUP_MS = 800;
+/** @deprecated Time-window dedup removed; per-user (brand, PN) dedup uses localStorage. */
+var DEDUP_MS = 0;
+var RECORDED_STORAGE_KEY = 'metalseal_recorded_decodes_v1';
+var RECORDED_MAX_ENTRIES = 500;
 var STYLE_ID = 'decode-counter-flap-styles';
+
+/** In-memory fallback when localStorage is unavailable (private mode / Node). */
+var memoryRecordedFallback = null;
 
 var BRAND_SCOREBOARD = Object.freeze([
   { id: 'parker', label: 'Parker', accent: '#fdb913', href: 'parker.html' },
@@ -24,16 +30,149 @@ var BRAND_SCOREBOARD = Object.freeze([
 ]);
 
 var HOME_I18N = Object.freeze({
-  en: { liveDecodes: 'LIVE DECODES', total: 'TOTAL' },
-  zh: { liveDecodes: '实时解码', total: '合计' },
-  ru: { liveDecodes: 'ДЕКОДИРОВАНИЯ', total: 'ИТОГО' },
-  fr: { liveDecodes: 'DÉCODAGES LIVE', total: 'TOTAL' },
-  es: { liveDecodes: 'DECODIFICACIONES', total: 'TOTAL' }
+  en: {
+    liveDecodes: 'LIVE DECODES',
+    liveSubtitle: "Part numbers we've decoded so far",
+    total: 'TOTAL'
+  },
+  zh: {
+    liveDecodes: '实时解码',
+    liveSubtitle: '我们已解码的料号累计',
+    total: '合计'
+  },
+  ru: {
+    liveDecodes: 'ДЕКОДИРОВАНИЯ',
+    liveSubtitle: 'Номера деталей, которые мы уже расшифровали',
+    total: 'ИТОГО'
+  },
+  fr: {
+    liveDecodes: 'DÉCODAGES LIVE',
+    liveSubtitle: 'Numéros de pièces déjà décodés',
+    total: 'TOTAL'
+  },
+  es: {
+    liveDecodes: 'DECODIFICACIONES',
+    liveSubtitle: 'Números de pieza que hemos decodificado',
+    total: 'TOTAL'
+  }
 });
 
 function normalizeBrand(brand) {
   var b = String(brand || '').toLowerCase().trim();
   return VALID_BRANDS.indexOf(b) !== -1 ? b : null;
+}
+
+/**
+ * Normalize a part number for per-user decode deduplication.
+ */
+function normalizePartNumber(partNumber) {
+  return String(partNumber || '').toUpperCase().trim();
+}
+
+/**
+ * Stable storage key for a (brand, part_number) pair.
+ */
+function recordedDecodeKey(brand, partNumber) {
+  var b = normalizeBrand(brand) || String(brand || '').toLowerCase().trim();
+  var pn = normalizePartNumber(partNumber);
+  if (!b || !pn) return null;
+  return b + ':' + pn;
+}
+
+function defaultStorage() {
+  try {
+    if (typeof localStorage !== 'undefined' && localStorage) {
+      var probe = '__ms_dc_probe__';
+      localStorage.setItem(probe, '1');
+      localStorage.removeItem(probe);
+      return localStorage;
+    }
+  } catch (e) {
+    // QuotaExceeded / SecurityError / private mode
+  }
+  return null;
+}
+
+/**
+ * Persistent per-browser set of recorded `"brand:PN"` keys.
+ * Backed by localStorage when available; otherwise an in-memory Set.
+ * Caps at RECORDED_MAX_ENTRIES (drops oldest).
+ */
+function createRecordedDecodeStore(options) {
+  var opts = options || {};
+  var storageKey = opts.storageKey || RECORDED_STORAGE_KEY;
+  var maxEntries = typeof opts.maxEntries === 'number' && opts.maxEntries > 0
+    ? opts.maxEntries
+    : RECORDED_MAX_ENTRIES;
+  var storage = opts.storage === undefined ? defaultStorage() : opts.storage;
+  var memoryOnly = !storage;
+
+  if (memoryOnly && !memoryRecordedFallback) {
+    memoryRecordedFallback = [];
+  }
+
+  function readList() {
+    if (memoryOnly) {
+      return memoryRecordedFallback.slice();
+    }
+    try {
+      var raw = storage.getItem(storageKey);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (k) { return typeof k === 'string' && k.indexOf(':') > 0; });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeList(list) {
+    var trimmed = list.slice(-maxEntries);
+    if (memoryOnly) {
+      memoryRecordedFallback = trimmed;
+      return;
+    }
+    try {
+      storage.setItem(storageKey, JSON.stringify(trimmed));
+    } catch (e) {
+      // Fall back to process-local memory for the rest of this session.
+      memoryOnly = true;
+      if (!memoryRecordedFallback) memoryRecordedFallback = [];
+      memoryRecordedFallback = trimmed;
+    }
+  }
+
+  function has(key) {
+    if (!key) return false;
+    return readList().indexOf(key) !== -1;
+  }
+
+  function add(key) {
+    if (!key) return false;
+    var list = readList();
+    if (list.indexOf(key) !== -1) return false;
+    list.push(key);
+    writeList(list);
+    return true;
+  }
+
+  function size() {
+    return readList().length;
+  }
+
+  function clear() {
+    writeList([]);
+  }
+
+  return {
+    has: has,
+    add: add,
+    size: size,
+    clear: clear,
+    storageKey: storageKey,
+    maxEntries: maxEntries,
+    usesMemory: function () { return memoryOnly; }
+  };
 }
 
 function formatCount(n, locale) {
@@ -154,8 +293,12 @@ function createDecodeCounter(options) {
   var getLanguage = typeof opts.getLanguage === 'function' ? opts.getLanguage : function () { return 'en'; };
 
   var count = null;
-  var lastRecordKey = null;
-  var lastRecordAt = 0;
+  var lastRecordedPN = null;
+  var recordedStore = opts.recordedStore || createRecordedDecodeStore({
+    storage: opts.storage,
+    storageKey: opts.storageKey,
+    maxEntries: opts.maxEntries
+  });
 
   function notify() {
     if (typeof opts.onChange === 'function') {
@@ -177,6 +320,29 @@ function createDecodeCounter(options) {
     if (count === null) return false;
     setCount(count + 1);
     return true;
+  }
+
+  /**
+   * Per-user permanent dedup for (brand, PN): skip POST/counter bump if this
+   * browser already recorded the same normalized part number for this brand
+   * (localStorage-backed; survives reload / A→B→A).
+   */
+  function shouldRecordDecode(partNumber) {
+    var key = recordedDecodeKey(brand, partNumber);
+    if (!key) return false;
+    return !recordedStore.has(key);
+  }
+
+  function markRecorded(partNumber) {
+    var key = recordedDecodeKey(brand, partNumber);
+    if (!key) return null;
+    recordedStore.add(key);
+    lastRecordedPN = normalizePartNumber(partNumber);
+    return key;
+  }
+
+  function getLastRecordedPN() {
+    return lastRecordedPN;
   }
 
   async function load() {
@@ -204,13 +370,10 @@ function createDecodeCounter(options) {
       return { recorded: false, reason: 'empty', count: count };
     }
 
-    var now = Date.now();
-    var key = pn.toUpperCase();
-    if (lastRecordKey === key && now - lastRecordAt < DEDUP_MS) {
+    if (!shouldRecordDecode(pn)) {
       return { recorded: false, reason: 'dedup', count: count };
     }
-    lastRecordKey = key;
-    lastRecordAt = now;
+    markRecorded(pn);
 
     // Optimistic UI bump only when a real server count was loaded (no fabricated seeds).
     bumpLocal();
@@ -253,6 +416,10 @@ function createDecodeCounter(options) {
     brand: brand,
     load: load,
     recordSuccessfulDecode: recordSuccessfulDecode,
+    shouldRecordDecode: shouldRecordDecode,
+    markRecorded: markRecorded,
+    getLastRecordedPN: getLastRecordedPN,
+    recordedStore: recordedStore,
     getCount: getCount,
     setCount: setCount,
     bumpLocal: bumpLocal,
@@ -289,49 +456,53 @@ function ensureStyles() {
    * Digit vertical center lands on the hinge seam.
    */
   style.textContent = [
-    '.decode-counter{text-align:center;margin:0 0 20px;font-size:0.85em;color:#8a93a3;letter-spacing:0.01em;}',
+    /* Brushed metallic gray / machined steel scoreboard — contrasts cleanly on white pages */
+    '.decode-counter{text-align:center;margin:0 0 20px;font-size:0.85em;color:#334155;letter-spacing:0.01em;}',
     '.decode-counter[hidden]{display:none!important;}',
-    '.decode-counter-board{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;',
-    'background:linear-gradient(180deg,#1e293b 0%,#111827 100%);',
-    'border:1px solid #334155;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 6px 16px rgba(0,0,0,0.22);',
+    '.decode-counter-board{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;',
+    'background:linear-gradient(180deg,#e4e8ef 0%,#d5dce6 52%,#c9d2df 100%);',
+    'border:1px solid #aeb8c7;',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,0.75),0 4px 14px rgba(15,23,42,0.08);',
     'max-width:100%;}',
-    '.decode-counter-live{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,0.55);',
+    '.decode-counter-live{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,0.45);',
     'flex:0 0 auto;animation:dc-live-pulse 1.6s ease-out infinite;}',
-    '@keyframes dc-live-pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,0.55);}70%{box-shadow:0 0 0 8px rgba(239,68,68,0);}100%{box-shadow:0 0 0 0 rgba(239,68,68,0);}}',
-    '.decode-counter-label{color:#cbd5e1;font-size:0.92em;white-space:nowrap;}',
+    '@keyframes dc-live-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,0.45);}70%{box-shadow:0 0 0 8px rgba(16,185,129,0);}100%{box-shadow:0 0 0 0 rgba(16,185,129,0);}}',
+    '.decode-counter-label{color:#1e293b;font-size:0.92em;white-space:nowrap;font-weight:600;}',
     '.decode-counter-value,.sf-digits{display:inline-flex;align-items:center;gap:3px;margin:0;',
     'font-variant-numeric:tabular-nums;line-height:1;}',
 
-    /* Decoder-page tile size: H=36px */
+    /* Decoder-page tile size: H=36px — keep fixed H / top:calc(H/-2) alignment */
     '.sf-digit{--sf-h:36px;--sf-w:26px;--sf-font:1.35rem;',
     'position:relative;width:var(--sf-w);height:var(--sf-h);perspective:240px;flex:0 0 auto;',
     'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;',
-    'font-size:var(--sf-font);color:#f8fafc;border-radius:3px;background:#0f172a;',
-    'box-shadow:inset 0 0 0 1px #334155,0 1px 2px rgba(0,0,0,0.4);overflow:hidden;}',
+    'font-size:var(--sf-font);color:#f8fafc;border-radius:3px;background:#3d4756;',
+    'box-shadow:inset 0 0 0 1px #2a3340,inset 0 1px 0 rgba(255,255,255,0.18),0 1px 3px rgba(15,23,42,0.28);overflow:hidden;}',
     '.sf-digit::before,.sf-digit::after{content:"";position:absolute;top:50%;width:3px;height:7px;margin-top:-3.5px;',
-    'background:#475569;z-index:5;border-radius:1px;}',
+    'background:#9aa5b5;z-index:5;border-radius:1px;box-shadow:0 0 0 1px rgba(15,23,42,0.25);}',
     '.sf-digit::before{left:-1px;}.sf-digit::after{right:-1px;}',
 
-    '.sf-half,.sf-flap{position:absolute;left:0;width:100%;height:50%;overflow:hidden;',
-    'background:linear-gradient(180deg,#1e293b 0%,#111827 100%);}',
-    '.sf-top{top:0;z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);}',
-    '.sf-bottom{top:50%;z-index:1;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.03);}',
+    '.sf-half,.sf-flap{position:absolute;left:0;width:100%;height:50%;overflow:hidden;}',
+    '.sf-top{top:0;z-index:1;background:linear-gradient(180deg,#4e5968 0%,#3d4756 100%);',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,0.22);}',
+    '.sf-bottom{top:50%;z-index:1;background:linear-gradient(180deg,#36404e 0%,#455060 100%);',
+    'box-shadow:inset 0 -1px 0 rgba(15,23,42,0.35);}',
 
     /* Full-height glyph (H) inside a half-height (H/2) clipping window */
     '.sf-char{position:absolute;left:0;top:0;width:100%;height:var(--sf-h);',
     'line-height:var(--sf-h);text-align:center;font-weight:700;letter-spacing:0;color:#f8fafc;',
-    'display:block;}',
+    'display:block;text-shadow:0 1px 0 rgba(15,23,42,0.35);}',
     '.sf-top .sf-char,.sf-flap-top .sf-char{top:0;}',
     '.sf-bottom .sf-char,.sf-flap-bottom .sf-char{top:calc(var(--sf-h) / -2);}',
 
     '.sf-seam{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;',
-    'background:#020617;z-index:4;pointer-events:none;}',
+    'background:rgba(15,23,42,0.55);z-index:4;pointer-events:none;',
+    'box-shadow:0 1px 0 rgba(255,255,255,0.14);}',
 
-    '.sf-flap{backface-visibility:hidden;transform-style:preserve-3d;z-index:3;',
-    'background:linear-gradient(180deg,#243044 0%,#162032 100%);}',
-    '.sf-flap-top{top:0;transform-origin:center bottom;border-bottom:1px solid rgba(2,6,23,0.9);}',
+    '.sf-flap{backface-visibility:hidden;transform-style:preserve-3d;z-index:3;}',
+    '.sf-flap-top{top:0;transform-origin:center bottom;border-bottom:1px solid rgba(15,23,42,0.55);',
+    'background:linear-gradient(180deg,#4e5968 0%,#3d4756 100%);}',
     '.sf-flap-bottom{top:50%;transform-origin:center top;transform:rotateX(90deg);',
-    'background:linear-gradient(180deg,#162032 0%,#0f172a 100%);}',
+    'background:linear-gradient(180deg,#36404e 0%,#455060 100%);}',
     '.sf-digit.is-flipping .sf-flap-top{animation:sf-flip-top ' + FLIP_MS + 'ms ease-in forwards;}',
     '.sf-digit.is-flipping .sf-flap-bottom{animation:sf-flip-bottom ' + FLIP_MS + 'ms ease-out forwards;}',
     '@keyframes sf-flip-top{0%{transform:rotateX(0deg);}100%{transform:rotateX(-90deg);}}',
@@ -340,25 +511,33 @@ function ensureStyles() {
     '.decode-counter-live{animation:none;}.sf-digit.is-flipping .sf-flap-top,.sf-digit.is-flipping .sf-flap-bottom{animation:none;transform:none;}',
     '}',
 
-    /* Homepage unified scoreboard — tile H=28px; total H=24px */
+    /* Homepage unified scoreboard — brushed metal card; tile H=28px; total H=24px */
     '.brand-scoreboard{margin:0 0 28px;padding:14px 16px;border-radius:12px;',
-    'background:linear-gradient(180deg,#1e293b 0%,#111827 100%);border:1px solid #334155;',
-    'box-shadow:0 10px 24px rgba(0,0,0,0.18),inset 0 1px 0 rgba(255,255,255,0.05);color:#d7dde8;}',
+    'background:linear-gradient(180deg,#e4e8ef 0%,#d5dce6 52%,#c9d2df 100%);',
+    'border:1px solid #aeb8c7;',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,0.75),0 4px 14px rgba(15,23,42,0.08);color:#1e293b;}',
     '.brand-scoreboard[hidden]{display:none!important;}',
     '.brand-scoreboard .sf-digit{--sf-h:28px;--sf-w:20px;--sf-font:1.05rem;}',
     '.brand-scoreboard-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;}',
-    '.brand-scoreboard-title{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;',
-    'letter-spacing:0.12em;text-transform:uppercase;color:#f8fafc;}',
-    '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#94a3b8;}',
+    '.brand-scoreboard-title{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;max-width:100%;}',
+    '.brand-scoreboard-heading{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;',
+    'letter-spacing:0.12em;text-transform:uppercase;color:#1e293b;white-space:nowrap;}',
+    '.brand-scoreboard-subtitle{font-size:12.5px;font-weight:500;line-height:1.35;color:#334155;',
+    'letter-spacing:0;text-transform:none;max-width:100%;}',
+    '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#334155;font-weight:600;}',
     '.brand-scoreboard-total .sf-digit{--sf-h:24px;--sf-w:17px;--sf-font:0.92rem;}',
     /* 6 brands: desktop 3×2 (balanced), tablet 3-col, mobile 2×3 */
     '.brand-scoreboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}',
     '@media (min-width:1100px){.brand-scoreboard-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}',
     '.brand-score-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:8px;',
-    'text-decoration:none;color:inherit;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);',
-    'transition:transform 0.2s ease,background 0.2s ease,border-color 0.2s ease;min-width:0;}',
-    '.brand-score-cell:hover{transform:translateY(-2px);background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);}',
-    '.brand-score-name{font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;',
+    'text-decoration:none;color:inherit;',
+    'background:linear-gradient(180deg,#eef1f6 0%,#dfe5ee 100%);border:1px solid #b8c2d0;',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,0.7);',
+    'transition:transform 0.2s ease,background 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease;min-width:0;}',
+    '.brand-score-cell:hover{transform:translateY(-2px);',
+    'background:linear-gradient(180deg,#f3f5f9 0%,#d5dde8 100%);border-color:#a7b3c4;',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),0 4px 10px rgba(15,23,42,0.08);}',
+    '.brand-score-name{font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#1e293b;',
     'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;',
     'border-bottom:2px solid var(--brand-accent,#888);padding-bottom:2px;}',
     '@media (max-width:560px){',
@@ -604,8 +783,13 @@ function mountBrandScoreboard(options) {
   root.innerHTML =
     '<div class="brand-scoreboard-header">' +
       '<div class="brand-scoreboard-title">' +
-        '<span class="decode-counter-live" aria-hidden="true"></span>' +
-        '<span data-scoreboard-label="live">' + labels.liveDecodes + '</span>' +
+        '<span class="brand-scoreboard-heading">' +
+          '<span class="decode-counter-live" aria-hidden="true"></span>' +
+          '<span data-scoreboard-label="live">' + labels.liveDecodes + '</span>' +
+        '</span>' +
+        '<span class="brand-scoreboard-subtitle" data-scoreboard-label="subtitle">' +
+          labels.liveSubtitle +
+        '</span>' +
       '</div>' +
       '<div class="brand-scoreboard-total">' +
         '<span data-scoreboard-label="total">' + labels.total + '</span>' +
@@ -691,7 +875,12 @@ var api = {
   MIN_FLAP_DIGITS: MIN_FLAP_DIGITS,
   FLIP_MS: FLIP_MS,
   DEDUP_MS: DEDUP_MS,
+  RECORDED_STORAGE_KEY: RECORDED_STORAGE_KEY,
+  RECORDED_MAX_ENTRIES: RECORDED_MAX_ENTRIES,
   normalizeBrand: normalizeBrand,
+  normalizePartNumber: normalizePartNumber,
+  recordedDecodeKey: recordedDecodeKey,
+  createRecordedDecodeStore: createRecordedDecodeStore,
   formatCount: formatCount,
   formatFlapDigits: formatFlapDigits,
   flapDigitTransitions: flapDigitTransitions,
