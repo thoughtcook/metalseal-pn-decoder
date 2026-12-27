@@ -234,6 +234,13 @@ async function main() {
       checks.push(['Different PN posts a second time', posts.length === 2]);
       checks.push(['Parker count +2 after different PN', counts.parker === before + 2]);
 
+      // A → B → A: returning to A must NOT post again (permanent per-user dedup)
+      await page.$eval('#partNumberInput', (el) => { el.value = 'ECI-003160-12-14-6-CPC'; });
+      await page.click('button');
+      await new Promise((r) => setTimeout(r, 600));
+      checks.push(['A→B→A skips second A POST', posts.length === 2]);
+      checks.push(['Parker count unchanged after return to A', counts.parker === before + 2]);
+
       await page.close();
     }
   } finally {

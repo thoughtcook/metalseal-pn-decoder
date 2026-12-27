@@ -55,6 +55,15 @@ function jsonResponse(status, body) {
   };
 }
 
+function memoryStorage() {
+  var map = Object.create(null);
+  return {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : null; },
+    setItem: function (k, v) { map[k] = String(v); },
+    removeItem: function (k) { delete map[k]; }
+  };
+}
+
 async function run() {
   console.log('Decode counter shared module\n');
 
@@ -156,6 +165,7 @@ async function run() {
     var changes = [];
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'parker',
+      storage: memoryStorage(),
       fetch: mockFetchSequence([
         function () {
           return jsonResponse(200, { success: true, brand: 'parker', count: 17 });
@@ -176,6 +186,7 @@ async function run() {
     var posts = [];
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'htms',
+      storage: memoryStorage(),
       getLanguage: function () {
         return 'zh';
       },
@@ -206,6 +217,7 @@ async function run() {
     var fetchCalls = 0;
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'garlock',
+      storage: memoryStorage(),
       fetch: function () {
         fetchCalls += 1;
         return Promise.resolve(jsonResponse(200, { success: true, count: 3 }));
@@ -223,10 +235,20 @@ async function run() {
     assert.strictEqual(DecodeCounter.normalizePartNumber(''), '');
   });
 
-  await test('consecutive identical decode is deduped (Example → Decode Now)', async function () {
+  await test('recordedDecodeKey builds brand:PN keys', function () {
+    assert.strictEqual(
+      DecodeCounter.recordedDecodeKey('Parker', '  eci-003160-12-14-6-cpc '),
+      'parker:ECI-003160-12-14-6-CPC'
+    );
+    assert.strictEqual(DecodeCounter.recordedDecodeKey('parker', ''), null);
+  });
+
+  await test('identical decode is permanently deduped per user (A → A)', async function () {
     var posts = 0;
+    var storage = memoryStorage();
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'technetics',
+      storage: storage,
       fetch: mockFetchSequence([
         function () {
           return jsonResponse(200, { success: true, count: 5 });
@@ -251,12 +273,15 @@ async function run() {
     assert.strictEqual(counter.getCount(), 6);
     assert.strictEqual(counter.getLastRecordedPN(), '9200-187-10250-12 08-(T)');
     assert.strictEqual(counter.shouldRecordDecode('9200-187-10250-12 08-(T)'), false);
+    assert.ok(storage.getItem(DecodeCounter.RECORDED_STORAGE_KEY).indexOf('technetics:9200-187-10250-12 08-(T)') !== -1);
   });
 
-  await test('A → B records; A → B → A records again (not consecutive duplicate)', async function () {
+  await test('A → B records; A → B → A skips second A (permanent per brand+PN)', async function () {
     var posts = [];
+    var storage = memoryStorage();
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'parker',
+      storage: storage,
       fetch: mockFetchSequence([
         function () {
           return jsonResponse(200, { success: true, count: 10 });
@@ -269,8 +294,8 @@ async function run() {
           posts.push(JSON.parse(init.body).part_number);
           return jsonResponse(200, { success: true, count: 12 });
         },
-        function (url, init) {
-          posts.push(JSON.parse(init.body).part_number);
+        function () {
+          posts.push('SHOULD_NOT_POST');
           return jsonResponse(200, { success: true, count: 13 });
         }
       ])
@@ -281,13 +306,66 @@ async function run() {
     var a2 = await counter.recordSuccessfulDecode('eci-003160-12-14-6-cpc');
     assert.strictEqual(a1.recorded, true);
     assert.strictEqual(b.recorded, true);
-    assert.strictEqual(a2.recorded, true);
+    assert.strictEqual(a2.recorded, false);
+    assert.strictEqual(a2.reason, 'dedup');
     assert.deepStrictEqual(posts, [
       'ECI-003160-12-14-6-CPC',
-      'EOI-002500-05-01-1-CPC',
-      'eci-003160-12-14-6-cpc'
+      'EOI-002500-05-01-1-CPC'
     ]);
-    assert.strictEqual(counter.getCount(), 13);
+    assert.strictEqual(counter.getCount(), 12);
+  });
+
+  await test('recorded decode set persists across re-initialization with same storage', async function () {
+    var storage = memoryStorage();
+    var posts = 0;
+    var first = DecodeCounter.createDecodeCounter({
+      brand: 'eaton',
+      storage: storage,
+      fetch: mockFetchSequence([
+        function () { return jsonResponse(200, { success: true, count: 3 }); },
+        function () {
+          posts += 1;
+          return jsonResponse(200, { success: true, count: 4 });
+        }
+      ])
+    });
+    await first.load();
+    var r1 = await first.recordSuccessfulDecode('614A91-0036-C');
+    assert.strictEqual(r1.recorded, true);
+    assert.strictEqual(posts, 1);
+
+    // Simulate page reload: new counter instance, same localStorage
+    var second = DecodeCounter.createDecodeCounter({
+      brand: 'eaton',
+      storage: storage,
+      fetch: mockFetchSequence([
+        function () { return jsonResponse(200, { success: true, count: 4 }); },
+        function () {
+          posts += 1;
+          return jsonResponse(200, { success: true, count: 5 });
+        }
+      ])
+    });
+    await second.load();
+    var r2 = await second.recordSuccessfulDecode('614A91-0036-C');
+    assert.strictEqual(r2.recorded, false);
+    assert.strictEqual(r2.reason, 'dedup');
+    assert.strictEqual(posts, 1);
+    assert.strictEqual(second.getCount(), 4);
+    assert.strictEqual(second.shouldRecordDecode('614A91-0036-C'), false);
+  });
+
+  await test('recorded store caps at RECORDED_MAX_ENTRIES (drops oldest)', function () {
+    var storage = memoryStorage();
+    var store = DecodeCounter.createRecordedDecodeStore({ storage: storage, maxEntries: 3 });
+    store.add('parker:A');
+    store.add('parker:B');
+    store.add('parker:C');
+    store.add('parker:D');
+    assert.strictEqual(store.size(), 3);
+    assert.strictEqual(store.has('parker:A'), false);
+    assert.strictEqual(store.has('parker:B'), true);
+    assert.strictEqual(store.has('parker:D'), true);
   });
 
   await test('light theme flap styles are injected (white board + slate digits)', function () {
@@ -317,6 +395,7 @@ async function run() {
     var errors = [];
     var counter = DecodeCounter.createDecodeCounter({
       brand: 'parker',
+      storage: memoryStorage(),
       fetch: function () {
         return Promise.reject(new Error('network down'));
       },

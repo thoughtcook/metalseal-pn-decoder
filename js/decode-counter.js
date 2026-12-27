@@ -11,9 +11,14 @@
 var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']);
 var MIN_FLAP_DIGITS = 4;
 var FLIP_MS = 420;
-/** @deprecated Time-window dedup removed; consecutive identical PN dedup is session-based. */
+/** @deprecated Time-window dedup removed; per-user (brand, PN) dedup uses localStorage. */
 var DEDUP_MS = 0;
+var RECORDED_STORAGE_KEY = 'metalseal_recorded_decodes_v1';
+var RECORDED_MAX_ENTRIES = 500;
 var STYLE_ID = 'decode-counter-flap-styles';
+
+/** In-memory fallback when localStorage is unavailable (private mode / Node). */
+var memoryRecordedFallback = null;
 
 var BRAND_SCOREBOARD = Object.freeze([
   { id: 'parker', label: 'Parker', accent: '#fdb913', href: 'parker.html' },
@@ -38,10 +43,116 @@ function normalizeBrand(brand) {
 }
 
 /**
- * Normalize a part number for consecutive-decode deduplication.
+ * Normalize a part number for per-user decode deduplication.
  */
 function normalizePartNumber(partNumber) {
   return String(partNumber || '').toUpperCase().trim();
+}
+
+/**
+ * Stable storage key for a (brand, part_number) pair.
+ */
+function recordedDecodeKey(brand, partNumber) {
+  var b = normalizeBrand(brand) || String(brand || '').toLowerCase().trim();
+  var pn = normalizePartNumber(partNumber);
+  if (!b || !pn) return null;
+  return b + ':' + pn;
+}
+
+function defaultStorage() {
+  try {
+    if (typeof localStorage !== 'undefined' && localStorage) {
+      var probe = '__ms_dc_probe__';
+      localStorage.setItem(probe, '1');
+      localStorage.removeItem(probe);
+      return localStorage;
+    }
+  } catch (e) {
+    // QuotaExceeded / SecurityError / private mode
+  }
+  return null;
+}
+
+/**
+ * Persistent per-browser set of recorded `"brand:PN"` keys.
+ * Backed by localStorage when available; otherwise an in-memory Set.
+ * Caps at RECORDED_MAX_ENTRIES (drops oldest).
+ */
+function createRecordedDecodeStore(options) {
+  var opts = options || {};
+  var storageKey = opts.storageKey || RECORDED_STORAGE_KEY;
+  var maxEntries = typeof opts.maxEntries === 'number' && opts.maxEntries > 0
+    ? opts.maxEntries
+    : RECORDED_MAX_ENTRIES;
+  var storage = opts.storage === undefined ? defaultStorage() : opts.storage;
+  var memoryOnly = !storage;
+
+  if (memoryOnly && !memoryRecordedFallback) {
+    memoryRecordedFallback = [];
+  }
+
+  function readList() {
+    if (memoryOnly) {
+      return memoryRecordedFallback.slice();
+    }
+    try {
+      var raw = storage.getItem(storageKey);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (k) { return typeof k === 'string' && k.indexOf(':') > 0; });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeList(list) {
+    var trimmed = list.slice(-maxEntries);
+    if (memoryOnly) {
+      memoryRecordedFallback = trimmed;
+      return;
+    }
+    try {
+      storage.setItem(storageKey, JSON.stringify(trimmed));
+    } catch (e) {
+      // Fall back to process-local memory for the rest of this session.
+      memoryOnly = true;
+      if (!memoryRecordedFallback) memoryRecordedFallback = [];
+      memoryRecordedFallback = trimmed;
+    }
+  }
+
+  function has(key) {
+    if (!key) return false;
+    return readList().indexOf(key) !== -1;
+  }
+
+  function add(key) {
+    if (!key) return false;
+    var list = readList();
+    if (list.indexOf(key) !== -1) return false;
+    list.push(key);
+    writeList(list);
+    return true;
+  }
+
+  function size() {
+    return readList().length;
+  }
+
+  function clear() {
+    writeList([]);
+  }
+
+  return {
+    has: has,
+    add: add,
+    size: size,
+    clear: clear,
+    storageKey: storageKey,
+    maxEntries: maxEntries,
+    usesMemory: function () { return memoryOnly; }
+  };
 }
 
 function formatCount(n, locale) {
@@ -163,6 +274,11 @@ function createDecodeCounter(options) {
 
   var count = null;
   var lastRecordedPN = null;
+  var recordedStore = opts.recordedStore || createRecordedDecodeStore({
+    storage: opts.storage,
+    storageKey: opts.storageKey,
+    maxEntries: opts.maxEntries
+  });
 
   function notify() {
     if (typeof opts.onChange === 'function') {
@@ -187,19 +303,22 @@ function createDecodeCounter(options) {
   }
 
   /**
-   * Session dedup: skip when normalized PN matches the last successful record
-   * (Example → Decode Now, or double-click Decode Now). A→B and A→B→A still record.
+   * Per-user permanent dedup for (brand, PN): skip POST/counter bump if this
+   * browser already recorded the same normalized part number for this brand
+   * (localStorage-backed; survives reload / A→B→A).
    */
   function shouldRecordDecode(partNumber) {
-    var key = normalizePartNumber(partNumber);
+    var key = recordedDecodeKey(brand, partNumber);
     if (!key) return false;
-    return lastRecordedPN !== key;
+    return !recordedStore.has(key);
   }
 
   function markRecorded(partNumber) {
-    var key = normalizePartNumber(partNumber);
-    if (key) lastRecordedPN = key;
-    return lastRecordedPN;
+    var key = recordedDecodeKey(brand, partNumber);
+    if (!key) return null;
+    recordedStore.add(key);
+    lastRecordedPN = normalizePartNumber(partNumber);
+    return key;
   }
 
   function getLastRecordedPN() {
@@ -231,11 +350,10 @@ function createDecodeCounter(options) {
       return { recorded: false, reason: 'empty', count: count };
     }
 
-    var key = normalizePartNumber(pn);
-    if (!shouldRecordDecode(key)) {
+    if (!shouldRecordDecode(pn)) {
       return { recorded: false, reason: 'dedup', count: count };
     }
-    markRecorded(key);
+    markRecorded(pn);
 
     // Optimistic UI bump only when a real server count was loaded (no fabricated seeds).
     bumpLocal();
@@ -281,6 +399,7 @@ function createDecodeCounter(options) {
     shouldRecordDecode: shouldRecordDecode,
     markRecorded: markRecorded,
     getLastRecordedPN: getLastRecordedPN,
+    recordedStore: recordedStore,
     getCount: getCount,
     setCount: setCount,
     bumpLocal: bumpLocal,
@@ -720,8 +839,12 @@ var api = {
   MIN_FLAP_DIGITS: MIN_FLAP_DIGITS,
   FLIP_MS: FLIP_MS,
   DEDUP_MS: DEDUP_MS,
+  RECORDED_STORAGE_KEY: RECORDED_STORAGE_KEY,
+  RECORDED_MAX_ENTRIES: RECORDED_MAX_ENTRIES,
   normalizeBrand: normalizeBrand,
   normalizePartNumber: normalizePartNumber,
+  recordedDecodeKey: recordedDecodeKey,
+  createRecordedDecodeStore: createRecordedDecodeStore,
   formatCount: formatCount,
   formatFlapDigits: formatFlapDigits,
   flapDigitTransitions: flapDigitTransitions,
