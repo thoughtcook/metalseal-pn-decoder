@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parker C-Ring Part Number Decoder | CI CE CA SI SE Codes</title>
+    <meta name="description" content="Catalog-verified Parker Metal C-Ring and Spring C-Ring part-number syntax (CI/CE/CA, SI/SE), code tables, worked examples, and Sonkit Suggested Equivalents.">
+    <link rel="canonical" href="https://www.metalseal-pn-decoder.com/guides/parker-c-ring-part-number.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Parker C-Ring Part Number Decoder | CI CE CA SI SE Codes">
+    <meta property="og:description" content="Catalog-verified Parker Metal C-Ring and Spring C-Ring part-number syntax (CI/CE/CA, SI/SE), code tables, worked examples, and Sonkit Suggested Equivalents.">
+    <meta property="og:url" content="https://www.metalseal-pn-decoder.com/guides/parker-c-ring-part-number.html">
+    <meta property="og:site_name" content="Metal Seal Part Number Decoder">
+    <meta property="og:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Parker C-Ring Part Number Decoder | CI CE CA SI SE Codes">
+    <meta name="twitter:description" content="Catalog-verified Parker Metal C-Ring and Spring C-Ring part-number syntax (CI/CE/CA, SI/SE), code tables, worked examples, and Sonkit Suggested Equivalents.">
+    <meta name="twitter:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.metalseal-pn-decoder.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.metalseal-pn-decoder.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Parker C-Ring & Spring C-Ring Part Numbers",
+          "item": "https://www.metalseal-pn-decoder.com/guides/parker-c-ring-part-number.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Parker C-Ring Part Number Decoder | CI CE CA SI SE Codes",
+      "description": "Catalog-verified Parker Metal C-Ring and Spring C-Ring part-number syntax (CI/CE/CA, SI/SE), code tables, worked examples, and Sonkit Suggested Equivalents.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@type": "Organization",
+        "name": "Sonkit Sealing"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sonkit Sealing",
+        "url": "https://www.sonkitsealing.com/"
+      },
+      "mainEntityOfPage": "https://www.metalseal-pn-decoder.com/guides/parker-c-ring-part-number.html",
+      "about": "Parker metal C-Ring part number decoding"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What Parker type codes cover metal C-Rings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CI (internal), CE (external), and CA (axial). Spring Energized C-Rings use SI (internal) and SE (external)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a Parker C-Ring part number structured?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[E|M][Type]-[Diameter 5–7 digits]-[Section]-[Material]-[Temper]-[Finish], e.g. ECI-003160-12-14-6-CPC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Sonkit Suggested Equivalent for Parker CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parker CI maps to Sonkit CI (pass-through type). Wire Rings remapping does not apply to C-Rings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I decode a live Parker PN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the Parker decoder at /parker.html with ?pn=<part_number> deep links."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="stylesheet" href="../css/sonkit-common.css">
+    <style>
+      body.guide-page { background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--font-sans); margin: 0; }
+      .guide-header { background: var(--nav-bg); color: #fff; }
+      .guide-header .inner { max-width: 960px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      .guide-header a { color: #E2E8F0; text-decoration: none; font-size: 0.9rem; }
+      .guide-header a:hover { color: #fff; }
+      .guide-header .logo { display: flex; align-items: center; gap: 0.5rem; color: #fff; font-weight: 700; text-decoration: none; }
+      .guide-header .logo img { width: 28px; height: 28px; }
+      .guide-header .logo span { color: #99D6CE; font-weight: 500; }
+      .guide-hero { background: #0F172A; color: #fff; padding: 2rem 1.25rem 2.75rem; border-bottom: 1px solid #1E293B; }
+      .guide-hero .inner { max-width: 960px; margin: 0 auto; }
+      .breadcrumb { font-size: 0.8rem; color: #94A3B8; margin-bottom: 0.75rem; }
+      .breadcrumb a { color: #99D6CE; text-decoration: none; }
+      .guide-hero h1 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); letter-spacing: -0.02em; margin: 0 0 0.5rem; line-height: 1.2; color: #fff; }
+      .guide-hero .lede { color: #E2E8F0; max-width: 46rem; margin: 0 0 1rem; line-height: 1.55; }
+      .guide-hero .sonkit-independent-badge { margin: 0.85rem 0 0; font-size: 0.85rem; color: #F1F5F9; background: rgba(15, 23, 42, 0.35); border: 1px solid #99D6CE; }
+      .guide-hero .sonkit-independent-badge a { color: #5EEAD4; }
+      .guide-main { max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1.25rem; }
+      .sheet { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 1.35rem 1.4rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-sheet); }
+      .sheet h2 { margin: 0 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.015em; }
+      .sheet p, .sheet li { color: var(--ink-secondary); line-height: 1.55; }
+      .syntax-box { font-family: var(--font-mono); background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.92rem; }
+      .table-wrap { overflow-x: auto; }
+      table.code-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      table.code-table th, table.code-table td { border: 1px solid var(--border-default); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+      table.code-table th { background: var(--bg-subtle); color: var(--ink-primary); font-weight: 600; }
+      table.code-table code { font-family: var(--font-mono); color: var(--brand-text, #0D7A6F); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+      .btn-primary, .btn-decode { display: inline-block; background: #0f766e; color: #fff !important; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; border: 1.5px solid #0f766e; }
+      .btn-primary:hover, .btn-decode:hover { background: #0A645B; border-color: #0A645B; }
+      .btn-sonkit-quote { display: inline-block; background: #ffffff !important; color: #0f766e !important; border: 1.5px solid #0f766e !important; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; box-shadow: none; }
+      .btn-sonkit-quote:hover { background: #F0FDFA !important; color: #0A645B !important; border-color: #0A645B !important; }
+      .example-card { border-top: 1px solid var(--border-default); padding: 1rem 0; }
+      .example-card:first-of-type { border-top: 0; padding-top: 0; }
+      .example-card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+      .decode-list { margin: 0 0 0.75rem; padding-left: 1.1rem; }
+      .sonkit-eq { background: var(--sonkit-bg); border: 1px solid var(--sonkit-border); border-radius: var(--radius-sm); padding: 0.75rem 0.9rem; }
+      .sonkit-xref-label { font-size: 0.78rem; font-weight: 600; color: var(--sonkit-primary); text-transform: uppercase; letter-spacing: 0.04em; }
+      .related-guides ul { display: grid; gap: 0.35rem; padding-left: 1.1rem; margin: 0; }
+      .related-guides a { color: var(--sonkit-primary); }
+      .faq-item { border-top: 1px solid var(--border-default); padding: 0.85rem 0; }
+      .faq-item:first-child { border-top: 0; }
+      .faq-q { font-weight: 600; margin: 0 0 0.35rem; color: var(--ink-primary); }
+      .faq-a { margin: 0; color: var(--ink-secondary); }
+      .hub-grid { display: grid; gap: 1rem; }
+      @media (min-width: 720px) { .hub-grid { grid-template-columns: 1fr 1fr; } }
+      .hub-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+      .hub-card ul { margin: 0; padding-left: 1.1rem; }
+      .hub-card a { color: var(--sonkit-primary); text-decoration: none; }
+      .hub-card a:hover { text-decoration: underline; }
+      .site-legal-footer { margin-top: 2rem; }
+      @media (max-width: 640px) {
+        .guide-hero { padding: 1.5rem 1.1rem 2.5rem; }
+        .cta-row { flex-direction: column; }
+        .btn-primary, .btn-sonkit-quote, .btn-decode { text-align: center; }
+      }
+    </style>
+</head>
+<body class="guide-page" data-translation-file="parker">
+<header class="guide-header">
+  <div class="inner">
+    <a class="logo" href="../index.html"><img src="../icon-192.png" alt="">MetalSeal<span>PN Decoder</span></a>
+    <nav aria-label="Primary">
+      <a href="../index.html">Home</a>
+      &nbsp;·&nbsp;
+      <a href="index.html">Guides</a>
+      &nbsp;·&nbsp;<a href="../parker.html">Parker Decoder</a>
+    </nav>
+  </div>
+</header>
+<section class="guide-hero">
+  <div class="inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / Parker C-Ring &amp; Spring C-Ring Part Numbers</nav>
+    <h1>Parker C-Ring &amp; Spring C-Ring Part Numbers</h1>
+    <p class="lede">Decode Parker Engineered Seals C-Ring (CI/CE), Axial C-Ring (CA), and Spring Energized C-Ring (SI/SE) codes from the verified Design Guide tables on this site.</p>
+    <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+    <div class="cta-row"><a class="btn-primary" href="../parker.html">Launch Parker Decoder</a><a class="btn-sonkit-quote" href="mailto:johnny@sonkit.cn?subject=Sonkit%20Quote%20%2F%20Engineering%20Cross-Check%20%E2%80%94%20Parker%20C-Ring%20%26%20Spring%20C-Ring%20Part%20Numbers">Request Sonkit Quote / Engineering Cross-Check</a></div>
+  </div>
+</section>
+<main class="guide-main">
+  <section class="sheet"><h2>Part-Number Syntax</h2><p class="syntax-box">[E|M][CI|CE|CA|SI|SE]-[Diameter]-[Section]-[Material]-[Temper]-[Finish]</p>
+          <p>Unit series <code>E</code> = English (inch diameter /1000); <code>M</code> = Metric (diameter /100 mm). Catalog citation: Parker Design Guide / Design Manual (decoder tables).</p></section>
+<section class="sheet"><h2>Seal Type Codes</h2><div class="table-wrap"><table class="code-table">
+<thead><tr><th>Code</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>CI</code></td><td>Metal C-Ring, Internal Pressure</td></tr>
+<tr><td><code>CE</code></td><td>Metal C-Ring, External Pressure</td></tr>
+<tr><td><code>CA</code></td><td>Metal C-Ring, Axial Seal</td></tr>
+<tr><td><code>SI</code></td><td>Spring Energized C-Ring, Internal</td></tr>
+<tr><td><code>SE</code></td><td>Spring Energized C-Ring, External</td></tr>
+</tbody>
+</table></div></section>
+<section class="sheet"><h2>Common Materials &amp; Tempers (excerpt)</h2><div class="table-wrap"><table class="code-table">
+<thead><tr><th>Code</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td><code>14</code></td><td>Alloy 718</td></tr>
+<tr><td><code>23</code></td><td>Waspaloy</td></tr>
+<tr><td><code>01</code></td><td>304 Stainless Steel</td></tr>
+<tr><td><code>02</code></td><td>316 Stainless Steel</td></tr>
+<tr><td><code>03</code></td><td>321 Stainless Steel</td></tr>
+<tr><td><code>07</code></td><td>Alloy X-750</td></tr>
+</tbody>
+</table></div><div class="table-wrap"><table class="code-table">
+<thead><tr><th>Code</th><th>Temper</th></tr></thead>
+<tbody>
+<tr><td><code>1</code></td><td>Work Hardened</td></tr>
+<tr><td><code>2</code></td><td>Age Hardened</td></tr>
+<tr><td><code>4</code></td><td>Annealed</td></tr>
+<tr><td><code>6</code></td><td>Solution &amp; Precipitation Heat Treat</td></tr>
+<tr><td><code>8</code></td><td>NACE MR0175 Heat Treat</td></tr>
+</tbody>
+</table></div></section>
+  <section class="sheet"><h2>Worked Examples (Catalog-Verified)</h2>
+    <p>Each example uses part numbers from this site’s decoder sample set or syntax tables. Sonkit outputs are <strong>Suggested Equivalents</strong> for engineering reference only.</p>
+    <article class="example-card">
+        <h3><code>ECI-003160-12-14-6-CPC</code></h3>
+        <ul class="decode-list"><li><strong>Type:</strong> CI — Metal C-Ring, Internal Pressure</li><li><strong>Diameter:</strong> 3.160 in (E series)</li><li><strong>Section:</strong> 12</li><li><strong>Material:</strong> 14 — Alloy 718</li><li><strong>Temper:</strong> 6 — Solution &amp; Precipitation Heat Treat</li><li><strong>Finish:</strong> CPC — Copper, thickness C</li></ul>
+        <p class="sonkit-eq"><span class="sonkit-xref-label">Sonkit Cross-Reference · Suggested Equivalent</span><br><code>CI-OD80.26*3.96*0.61mm-Alloy718-SAAH-Cu38/64</code></p>
+        <p><a class="btn-decode" href="../parker.html?pn=ECI-003160-12-14-6-CPC">Decode in Live Tool →</a></p>
+      </article>
+<article class="example-card">
+        <h3><code>ESI-003000-11-14-1-X</code></h3>
+        <ul class="decode-list"><li><strong>Type:</strong> SI — Spring Energized C-Ring, Internal</li><li><strong>Diameter:</strong> 3.000 in</li><li><strong>Section:</strong> 11</li><li><strong>Material:</strong> 14 — Alloy 718</li><li><strong>Temper:</strong> 1 — Work Hardened</li><li><strong>Finish:</strong> X — Unplated</li></ul>
+        <p class="sonkit-eq"><span class="sonkit-xref-label">Sonkit Cross-Reference · Suggested Equivalent</span><br><code>SI-OD76.20*3.96mm-Alloy718-WH-00</code></p>
+        <p><a class="btn-decode" href="../parker.html?pn=ESI-003000-11-14-1-X">Decode in Live Tool →</a></p>
+      </article>
+<article class="example-card">
+        <h3><code>ECA-003160-11-14-6-CPC</code></h3>
+        <ul class="decode-list"><li><strong>Type:</strong> CA — Metal C-Ring, Axial Seal</li><li><strong>Diameter:</strong> 3.160 in</li><li><strong>Section:</strong> 11</li><li><strong>Material:</strong> 14 — Alloy 718</li><li><strong>Temper:</strong> 6</li><li><strong>Finish:</strong> CPC</li></ul>
+        <p class="sonkit-eq"><span class="sonkit-xref-label">Sonkit Cross-Reference · Suggested Equivalent</span><br><code>CA-OD80.26*3.96*0.41mm-Alloy718-SAAH-Cu38/64</code></p>
+        <p><a class="btn-decode" href="../parker.html?pn=ECA-003160-11-14-6-CPC">Decode in Live Tool →</a></p>
+      </article></section>
+  <section class="sheet"><h2>FAQ</h2><div class="faq-item">
+      <p class="faq-q">What Parker type codes cover metal C-Rings?</p>
+      <p class="faq-a">CI (internal), CE (external), and CA (axial). Spring Energized C-Rings use SI (internal) and SE (external).</p>
+    </div>
+<div class="faq-item">
+      <p class="faq-q">How is a Parker C-Ring part number structured?</p>
+      <p class="faq-a">[E|M][Type]-[Diameter 5–7 digits]-[Section]-[Material]-[Temper]-[Finish], e.g. ECI-003160-12-14-6-CPC.</p>
+    </div>
+<div class="faq-item">
+      <p class="faq-q">What is the Sonkit Suggested Equivalent for Parker CI?</p>
+      <p class="faq-a">Parker CI maps to Sonkit CI (pass-through type). Wire Rings remapping does not apply to C-Rings.</p>
+    </div>
+<div class="faq-item">
+      <p class="faq-q">Where can I decode a live Parker PN?</p>
+      <p class="faq-a">Use the Parker decoder at /parker.html with ?pn=&lt;part_number&gt; deep links.</p>
+    </div></section>
+  <nav class="related-guides" aria-label="Related Guides">
+      <h2>Related Guides</h2>
+      <ul><li><a href="parker-o-ring-part-number.html">Parker O-Ring Part Numbers</a></li><li><a href="parker-metal-seal-material-plating-codes.html">Parker Material &amp; Plating Codes</a></li><li><a href="parker-metal-seal-cross-reference.html">Parker → Sonkit Cross-Reference</a></li></ul>
+    </nav>
+</main>
+<footer class="site-legal-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Guides</a>
+      <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a>
+      <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:johnny@sonkit.cn">Contact</a>
+    </div>
+    <div class="legal-disclaimer">
+      <h3>Trademark &amp; Engineering Cross-Reference Disclaimer</h3>
+      
+            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, or Eaton.</p>
+            <p>All brand names, trademarks, and series designations are the property of their respective owners and are used solely for identification and cross-reference purposes (nominative fair use).</p>
+            <p>Decoded outputs and Sonkit cross-reference part numbers are <strong>Suggested Equivalents</strong> for engineering reference only — not guaranteed drop-in replacements. Final seal selection, groove dimensions, materials, and certifications (aerospace, nuclear, high-pressure, etc.) must be verified against engineering drawings and actual operating conditions.</p>
+    </div>
+    <p class="footer-copy">© <span class="footer-year"></span> MetalSeal PN Decoder · Independent tool by Sonkit Sealing</p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('.footer-year').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>
