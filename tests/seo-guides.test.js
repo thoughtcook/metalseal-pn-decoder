@@ -251,6 +251,24 @@ test('portal and brand pages link to guides', () => {
   }
 });
 
+test('guide pages keep high-contrast quote CTA and unclipped dark hero', () => {
+  for (const file of guideFiles) {
+    const html = read(path.join('guides', file));
+    assert.ok(
+      html.includes('background: #0F172A') || html.includes('background:#0F172A'),
+      `${file} hero should be solid dark, not a mid-cut gradient`
+    );
+    assert.ok(!/guide-main \{[^}]*margin:\s*-/.test(html), `${file} guide-main must not use negative margin`);
+    assert.ok(!html.includes('#F6F7F9 55%') && !html.includes('#F6F7F9 50%'), `${file} still has clipped hero gradient`);
+    if (html.includes('btn-sonkit-quote')) {
+      assert.ok(
+        html.includes('background: #ffffff !important') && html.includes('color: #0f766e !important'),
+        `${file} quote CTA must be white bg + teal text`
+      );
+    }
+  }
+});
+
 test('llms.txt lists guides hub and key series / cross-reference pages', () => {
   const txt = read('llms.txt');
   assert.ok(txt.includes('/guides/'));

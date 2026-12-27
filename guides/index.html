@@ -247,15 +247,16 @@
       .guide-header .logo { display:flex; align-items:center; gap:0.5rem; color:#fff; font-weight:700; text-decoration:none; }
       .guide-header .logo img { width:28px; height:28px; }
       .guide-header .logo span { color:#99D6CE; font-weight:500; }
-      .guide-hero { background: linear-gradient(180deg, #0F172A 0%, #1E293B 50%, #F6F7F9 50%); color:#fff; padding: 2rem 1.25rem 3rem; }
+      .guide-hero { background: #0F172A; color:#fff; padding: 2rem 1.25rem 2.75rem; border-bottom: 1px solid #1E293B; }
       .guide-hero .inner { max-width: 960px; margin: 0 auto; }
       .breadcrumb { font-size: 0.8rem; color: #94A3B8; margin-bottom: 0.75rem; }
       .breadcrumb a { color: #99D6CE; text-decoration: none; }
-      .guide-hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; }
-      .guide-hero .lede { color:#CBD5E1; max-width: 42rem; }
-      .sonkit-independent-badge { color:#99D6CE; font-size: 0.85rem; }
-      .sonkit-independent-badge a { color:#5EEAD4; }
-      .guide-main { max-width: 960px; margin: -1.5rem auto 3rem; padding: 0 1.25rem; }
+      .guide-hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; color: #fff; }
+      .guide-hero .lede { color:#E2E8F0; max-width: 42rem; line-height: 1.55; }
+      .guide-hero .sonkit-independent-badge { color:#F1F5F9; font-size: 0.85rem; margin-top: 0.9rem; background: rgba(15, 23, 42, 0.35); border: 1px solid #99D6CE; }
+      .guide-hero .sonkit-independent-badge a { color:#5EEAD4; }
+      .guide-main { max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1.25rem; }
+      @media (max-width: 640px) { .guide-hero { padding: 1.5rem 1.1rem 2.5rem; } }
       .hub-grid { display: grid; gap: 1rem; }
       @media (min-width: 720px) { .hub-grid { grid-template-columns: 1fr 1fr; } }
       .hub-card { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 1.1rem 1.2rem; box-shadow: var(--shadow-sheet); }

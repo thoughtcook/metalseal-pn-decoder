@@ -328,15 +328,15 @@ ${JSON.stringify(jsonLd, null, 2)}
       .guide-header .logo { display: flex; align-items: center; gap: 0.5rem; color: #fff; font-weight: 700; text-decoration: none; }
       .guide-header .logo img { width: 28px; height: 28px; }
       .guide-header .logo span { color: #99D6CE; font-weight: 500; }
-      .guide-hero { background: linear-gradient(180deg, #0F172A 0%, #1E293B 55%, #F6F7F9 55%); color: #fff; padding: 2rem 1.25rem 3rem; }
+      .guide-hero { background: #0F172A; color: #fff; padding: 2rem 1.25rem 2.75rem; border-bottom: 1px solid #1E293B; }
       .guide-hero .inner { max-width: 960px; margin: 0 auto; }
       .breadcrumb { font-size: 0.8rem; color: #94A3B8; margin-bottom: 0.75rem; }
       .breadcrumb a { color: #99D6CE; text-decoration: none; }
-      .guide-hero h1 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); letter-spacing: -0.02em; margin: 0 0 0.5rem; line-height: 1.2; }
-      .guide-hero .lede { color: #CBD5E1; max-width: 46rem; margin: 0 0 1rem; line-height: 1.55; }
-      .sonkit-independent-badge { margin: 0.75rem 0 0; font-size: 0.85rem; color: #99D6CE; }
-      .sonkit-independent-badge a { color: #5EEAD4; }
-      .guide-main { max-width: 960px; margin: -1.5rem auto 3rem; padding: 0 1.25rem; position: relative; }
+      .guide-hero h1 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); letter-spacing: -0.02em; margin: 0 0 0.5rem; line-height: 1.2; color: #fff; }
+      .guide-hero .lede { color: #E2E8F0; max-width: 46rem; margin: 0 0 1rem; line-height: 1.55; }
+      .guide-hero .sonkit-independent-badge { margin: 0.85rem 0 0; font-size: 0.85rem; color: #F1F5F9; background: rgba(15, 23, 42, 0.35); border: 1px solid #99D6CE; }
+      .guide-hero .sonkit-independent-badge a { color: #5EEAD4; }
+      .guide-main { max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1.25rem; }
       .sheet { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 1.35rem 1.4rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-sheet); }
       .sheet h2 { margin: 0 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.015em; }
       .sheet p, .sheet li { color: var(--ink-secondary); line-height: 1.55; }
@@ -347,9 +347,10 @@ ${JSON.stringify(jsonLd, null, 2)}
       table.code-table th { background: var(--bg-subtle); color: var(--ink-primary); font-weight: 600; }
       table.code-table code { font-family: var(--font-mono); color: var(--brand-text, #0D7A6F); }
       .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-      .btn-primary, .btn-decode { display: inline-block; background: var(--sonkit-primary); color: #fff !important; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; }
-      .btn-primary:hover, .btn-decode:hover { background: var(--sonkit-hover); }
-      .btn-sonkit-quote { display: inline-block; background: var(--sonkit-bg); color: var(--sonkit-primary) !important; border: 1px solid var(--sonkit-border); text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; }
+      .btn-primary, .btn-decode { display: inline-block; background: #0f766e; color: #fff !important; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; border: 1.5px solid #0f766e; }
+      .btn-primary:hover, .btn-decode:hover { background: #0A645B; border-color: #0A645B; }
+      .btn-sonkit-quote { display: inline-block; background: #ffffff !important; color: #0f766e !important; border: 1.5px solid #0f766e !important; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; box-shadow: none; }
+      .btn-sonkit-quote:hover { background: #F0FDFA !important; color: #0A645B !important; border-color: #0A645B !important; }
       .example-card { border-top: 1px solid var(--border-default); padding: 1rem 0; }
       .example-card:first-of-type { border-top: 0; padding-top: 0; }
       .example-card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
@@ -370,7 +371,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       .hub-card a:hover { text-decoration: underline; }
       .site-legal-footer { margin-top: 2rem; }
       @media (max-width: 640px) {
-        .guide-hero { padding-bottom: 2.5rem; }
+        .guide-hero { padding: 1.5rem 1.1rem 2.5rem; }
         .cta-row { flex-direction: column; }
         .btn-primary, .btn-sonkit-quote, .btn-decode { text-align: center; }
       }
@@ -2618,15 +2619,16 @@ ${JSON.stringify(jsonLd, null, 2)}
       .guide-header .logo { display:flex; align-items:center; gap:0.5rem; color:#fff; font-weight:700; text-decoration:none; }
       .guide-header .logo img { width:28px; height:28px; }
       .guide-header .logo span { color:#99D6CE; font-weight:500; }
-      .guide-hero { background: linear-gradient(180deg, #0F172A 0%, #1E293B 50%, #F6F7F9 50%); color:#fff; padding: 2rem 1.25rem 3rem; }
+      .guide-hero { background: #0F172A; color:#fff; padding: 2rem 1.25rem 2.75rem; border-bottom: 1px solid #1E293B; }
       .guide-hero .inner { max-width: 960px; margin: 0 auto; }
       .breadcrumb { font-size: 0.8rem; color: #94A3B8; margin-bottom: 0.75rem; }
       .breadcrumb a { color: #99D6CE; text-decoration: none; }
-      .guide-hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; }
-      .guide-hero .lede { color:#CBD5E1; max-width: 42rem; }
-      .sonkit-independent-badge { color:#99D6CE; font-size: 0.85rem; }
-      .sonkit-independent-badge a { color:#5EEAD4; }
-      .guide-main { max-width: 960px; margin: -1.5rem auto 3rem; padding: 0 1.25rem; }
+      .guide-hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; color: #fff; }
+      .guide-hero .lede { color:#E2E8F0; max-width: 42rem; line-height: 1.55; }
+      .guide-hero .sonkit-independent-badge { color:#F1F5F9; font-size: 0.85rem; margin-top: 0.9rem; background: rgba(15, 23, 42, 0.35); border: 1px solid #99D6CE; }
+      .guide-hero .sonkit-independent-badge a { color:#5EEAD4; }
+      .guide-main { max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1.25rem; }
+      @media (max-width: 640px) { .guide-hero { padding: 1.5rem 1.1rem 2.5rem; } }
       .hub-grid { display: grid; gap: 1rem; }
       @media (min-width: 720px) { .hub-grid { grid-template-columns: 1fr 1fr; } }
       .hub-card { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 1.1rem 1.2rem; box-shadow: var(--shadow-sheet); }
