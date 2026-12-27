@@ -11,7 +11,8 @@
 var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']);
 var MIN_FLAP_DIGITS = 4;
 var FLIP_MS = 420;
-var DEDUP_MS = 800;
+/** @deprecated Time-window dedup removed; consecutive identical PN dedup is session-based. */
+var DEDUP_MS = 0;
 var STYLE_ID = 'decode-counter-flap-styles';
 
 var BRAND_SCOREBOARD = Object.freeze([
@@ -34,6 +35,13 @@ var HOME_I18N = Object.freeze({
 function normalizeBrand(brand) {
   var b = String(brand || '').toLowerCase().trim();
   return VALID_BRANDS.indexOf(b) !== -1 ? b : null;
+}
+
+/**
+ * Normalize a part number for consecutive-decode deduplication.
+ */
+function normalizePartNumber(partNumber) {
+  return String(partNumber || '').toUpperCase().trim();
 }
 
 function formatCount(n, locale) {
@@ -154,8 +162,7 @@ function createDecodeCounter(options) {
   var getLanguage = typeof opts.getLanguage === 'function' ? opts.getLanguage : function () { return 'en'; };
 
   var count = null;
-  var lastRecordKey = null;
-  var lastRecordAt = 0;
+  var lastRecordedPN = null;
 
   function notify() {
     if (typeof opts.onChange === 'function') {
@@ -177,6 +184,26 @@ function createDecodeCounter(options) {
     if (count === null) return false;
     setCount(count + 1);
     return true;
+  }
+
+  /**
+   * Session dedup: skip when normalized PN matches the last successful record
+   * (Example → Decode Now, or double-click Decode Now). A→B and A→B→A still record.
+   */
+  function shouldRecordDecode(partNumber) {
+    var key = normalizePartNumber(partNumber);
+    if (!key) return false;
+    return lastRecordedPN !== key;
+  }
+
+  function markRecorded(partNumber) {
+    var key = normalizePartNumber(partNumber);
+    if (key) lastRecordedPN = key;
+    return lastRecordedPN;
+  }
+
+  function getLastRecordedPN() {
+    return lastRecordedPN;
   }
 
   async function load() {
@@ -204,13 +231,11 @@ function createDecodeCounter(options) {
       return { recorded: false, reason: 'empty', count: count };
     }
 
-    var now = Date.now();
-    var key = pn.toUpperCase();
-    if (lastRecordKey === key && now - lastRecordAt < DEDUP_MS) {
+    var key = normalizePartNumber(pn);
+    if (!shouldRecordDecode(key)) {
       return { recorded: false, reason: 'dedup', count: count };
     }
-    lastRecordKey = key;
-    lastRecordAt = now;
+    markRecorded(key);
 
     // Optimistic UI bump only when a real server count was loaded (no fabricated seeds).
     bumpLocal();
@@ -253,6 +278,9 @@ function createDecodeCounter(options) {
     brand: brand,
     load: load,
     recordSuccessfulDecode: recordSuccessfulDecode,
+    shouldRecordDecode: shouldRecordDecode,
+    markRecorded: markRecorded,
+    getLastRecordedPN: getLastRecordedPN,
     getCount: getCount,
     setCount: setCount,
     bumpLocal: bumpLocal,
@@ -289,49 +317,50 @@ function ensureStyles() {
    * Digit vertical center lands on the hinge seam.
    */
   style.textContent = [
-    '.decode-counter{text-align:center;margin:0 0 20px;font-size:0.85em;color:#8a93a3;letter-spacing:0.01em;}',
+    /* Light / white mechanical scoreboard — matches site white cards */
+    '.decode-counter{text-align:center;margin:0 0 20px;font-size:0.85em;color:#475569;letter-spacing:0.01em;}',
     '.decode-counter[hidden]{display:none!important;}',
-    '.decode-counter-board{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;',
-    'background:linear-gradient(180deg,#1e293b 0%,#111827 100%);',
-    'border:1px solid #334155;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 6px 16px rgba(0,0,0,0.22);',
+    '.decode-counter-board{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;',
+    'background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 10px 20px rgba(0,0,0,0.1);',
     'max-width:100%;}',
-    '.decode-counter-live{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,0.55);',
+    '.decode-counter-live{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,0.45);',
     'flex:0 0 auto;animation:dc-live-pulse 1.6s ease-out infinite;}',
-    '@keyframes dc-live-pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,0.55);}70%{box-shadow:0 0 0 8px rgba(239,68,68,0);}100%{box-shadow:0 0 0 0 rgba(239,68,68,0);}}',
-    '.decode-counter-label{color:#cbd5e1;font-size:0.92em;white-space:nowrap;}',
+    '@keyframes dc-live-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,0.45);}70%{box-shadow:0 0 0 8px rgba(16,185,129,0);}100%{box-shadow:0 0 0 0 rgba(16,185,129,0);}}',
+    '.decode-counter-label{color:#475569;font-size:0.92em;white-space:nowrap;}',
     '.decode-counter-value,.sf-digits{display:inline-flex;align-items:center;gap:3px;margin:0;',
     'font-variant-numeric:tabular-nums;line-height:1;}',
 
-    /* Decoder-page tile size: H=36px */
+    /* Decoder-page tile size: H=36px — keep fixed H / top:calc(H/-2) alignment */
     '.sf-digit{--sf-h:36px;--sf-w:26px;--sf-font:1.35rem;',
     'position:relative;width:var(--sf-w);height:var(--sf-h);perspective:240px;flex:0 0 auto;',
     'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;',
-    'font-size:var(--sf-font);color:#f8fafc;border-radius:3px;background:#0f172a;',
-    'box-shadow:inset 0 0 0 1px #334155,0 1px 2px rgba(0,0,0,0.4);overflow:hidden;}',
+    'font-size:var(--sf-font);color:#0f172a;border-radius:3px;background:#f8fafc;',
+    'box-shadow:inset 0 0 0 1px #cbd5e1,inset 0 1px 0 rgba(255,255,255,0.9),0 1px 2px rgba(15,23,42,0.08);overflow:hidden;}',
     '.sf-digit::before,.sf-digit::after{content:"";position:absolute;top:50%;width:3px;height:7px;margin-top:-3.5px;',
-    'background:#475569;z-index:5;border-radius:1px;}',
+    'background:#94a3b8;z-index:5;border-radius:1px;}',
     '.sf-digit::before{left:-1px;}.sf-digit::after{right:-1px;}',
 
-    '.sf-half,.sf-flap{position:absolute;left:0;width:100%;height:50%;overflow:hidden;',
-    'background:linear-gradient(180deg,#1e293b 0%,#111827 100%);}',
-    '.sf-top{top:0;z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);}',
-    '.sf-bottom{top:50%;z-index:1;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.03);}',
+    '.sf-half,.sf-flap{position:absolute;left:0;width:100%;height:50%;overflow:hidden;}',
+    '.sf-top{top:0;z-index:1;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);',
+    'box-shadow:inset 0 1px 0 rgba(255,255,255,0.95);}',
+    '.sf-bottom{top:50%;z-index:1;background:linear-gradient(180deg,#f1f5f9 0%,#e8eef5 100%);',
+    'box-shadow:inset 0 -1px 0 rgba(148,163,184,0.25);}',
 
     /* Full-height glyph (H) inside a half-height (H/2) clipping window */
     '.sf-char{position:absolute;left:0;top:0;width:100%;height:var(--sf-h);',
-    'line-height:var(--sf-h);text-align:center;font-weight:700;letter-spacing:0;color:#f8fafc;',
+    'line-height:var(--sf-h);text-align:center;font-weight:700;letter-spacing:0;color:#0f172a;',
     'display:block;}',
     '.sf-top .sf-char,.sf-flap-top .sf-char{top:0;}',
     '.sf-bottom .sf-char,.sf-flap-bottom .sf-char{top:calc(var(--sf-h) / -2);}',
 
     '.sf-seam{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;',
-    'background:#020617;z-index:4;pointer-events:none;}',
+    'background:#cbd5e1;z-index:4;pointer-events:none;}',
 
-    '.sf-flap{backface-visibility:hidden;transform-style:preserve-3d;z-index:3;',
-    'background:linear-gradient(180deg,#243044 0%,#162032 100%);}',
-    '.sf-flap-top{top:0;transform-origin:center bottom;border-bottom:1px solid rgba(2,6,23,0.9);}',
+    '.sf-flap{backface-visibility:hidden;transform-style:preserve-3d;z-index:3;}',
+    '.sf-flap-top{top:0;transform-origin:center bottom;border-bottom:1px solid #cbd5e1;',
+    'background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);}',
     '.sf-flap-bottom{top:50%;transform-origin:center top;transform:rotateX(90deg);',
-    'background:linear-gradient(180deg,#162032 0%,#0f172a 100%);}',
+    'background:linear-gradient(180deg,#f1f5f9 0%,#e8eef5 100%);}',
     '.sf-digit.is-flipping .sf-flap-top{animation:sf-flip-top ' + FLIP_MS + 'ms ease-in forwards;}',
     '.sf-digit.is-flipping .sf-flap-bottom{animation:sf-flip-bottom ' + FLIP_MS + 'ms ease-out forwards;}',
     '@keyframes sf-flip-top{0%{transform:rotateX(0deg);}100%{transform:rotateX(-90deg);}}',
@@ -340,25 +369,25 @@ function ensureStyles() {
     '.decode-counter-live{animation:none;}.sf-digit.is-flipping .sf-flap-top,.sf-digit.is-flipping .sf-flap-bottom{animation:none;transform:none;}',
     '}',
 
-    /* Homepage unified scoreboard — tile H=28px; total H=24px */
+    /* Homepage unified scoreboard — light card; tile H=28px; total H=24px */
     '.brand-scoreboard{margin:0 0 28px;padding:14px 16px;border-radius:12px;',
-    'background:linear-gradient(180deg,#1e293b 0%,#111827 100%);border:1px solid #334155;',
-    'box-shadow:0 10px 24px rgba(0,0,0,0.18),inset 0 1px 0 rgba(255,255,255,0.05);color:#d7dde8;}',
+    'background:#ffffff;border:1px solid #e2e8f0;',
+    'box-shadow:0 10px 20px rgba(0,0,0,0.1);color:#0f172a;}',
     '.brand-scoreboard[hidden]{display:none!important;}',
     '.brand-scoreboard .sf-digit{--sf-h:28px;--sf-w:20px;--sf-font:1.05rem;}',
     '.brand-scoreboard-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;}',
     '.brand-scoreboard-title{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;',
-    'letter-spacing:0.12em;text-transform:uppercase;color:#f8fafc;}',
-    '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#94a3b8;}',
+    'letter-spacing:0.12em;text-transform:uppercase;color:#0f172a;}',
+    '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#475569;}',
     '.brand-scoreboard-total .sf-digit{--sf-h:24px;--sf-w:17px;--sf-font:0.92rem;}',
     /* 6 brands: desktop 3×2 (balanced), tablet 3-col, mobile 2×3 */
     '.brand-scoreboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}',
     '@media (min-width:1100px){.brand-scoreboard-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}',
     '.brand-score-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:8px;',
-    'text-decoration:none;color:inherit;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);',
+    'text-decoration:none;color:inherit;background:#f8fafc;border:1px solid #e2e8f0;',
     'transition:transform 0.2s ease,background 0.2s ease,border-color 0.2s ease;min-width:0;}',
-    '.brand-score-cell:hover{transform:translateY(-2px);background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);}',
-    '.brand-score-name{font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;',
+    '.brand-score-cell:hover{transform:translateY(-2px);background:#f1f5f9;border-color:#cbd5e1;}',
+    '.brand-score-name{font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#0f172a;',
     'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;',
     'border-bottom:2px solid var(--brand-accent,#888);padding-bottom:2px;}',
     '@media (max-width:560px){',
@@ -692,6 +721,7 @@ var api = {
   FLIP_MS: FLIP_MS,
   DEDUP_MS: DEDUP_MS,
   normalizeBrand: normalizeBrand,
+  normalizePartNumber: normalizePartNumber,
   formatCount: formatCount,
   formatFlapDigits: formatFlapDigits,
   flapDigitTransitions: flapDigitTransitions,
