@@ -789,7 +789,7 @@
                         <div id="res_plate_range" class="desc" style="margin-left:0; margin-top:6px;"></div>
                     </div>
                 </div>
-                <div class="grid-row">
+                <div class="grid-row" id="row_notes">
                     <div class="label" data-i18n="labelNotes">Decoder Notes</div>
                     <div class="value" id="res_notes"></div>
                 </div>
@@ -1320,7 +1320,10 @@
         const noteLines = [];
         (result.notes || []).forEach(function (n) { noteLines.push(n); });
         (result.warnings || []).forEach(function (w) { noteLines.push(w); });
-        setText('res_notes', noteLines.join(' '));
+        const notesText = noteLines.join(' ').trim();
+        setText('res_notes', notesText);
+        const notesRow = document.getElementById('row_notes');
+        if (notesRow) notesRow.style.display = notesText ? 'grid' : 'none';
 
         const scope = (result.catalogRef || '') + (result.scopeNote ? ' ' + result.scopeNote : '');
         setText('res_scope', scope.trim());

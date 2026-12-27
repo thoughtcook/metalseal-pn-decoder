@@ -27,6 +27,7 @@
   "labelPlating": "镀层",
   "labelDash": "直径短划号",
   "labelDimensions": "短划号尺寸",
+  "labelNotes": "解码备注",
   "labelScope": "样本范围",
   "labelBossSize": "凸台尺寸",
   "labelTorque": "最小扭矩",

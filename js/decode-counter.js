@@ -556,6 +556,7 @@ function createDigitEl(digit) {
   var el = document.createElement('span');
   el.className = 'sf-digit';
   el.setAttribute('data-digit', digit);
+  el.setAttribute('aria-hidden', 'true');
   el.innerHTML =
     '<span class="sf-half sf-top"><span class="sf-char">' + digit + '</span></span>' +
     '<span class="sf-half sf-bottom"><span class="sf-char">' + digit + '</span></span>' +
@@ -625,6 +626,7 @@ function renderFlapDigits(container, nextCount, options) {
   if (!container || next === null) return null;
 
   var prev = container.getAttribute('data-flap-value');
+  container.setAttribute('aria-label', String(nextCount));
   var transitions = flapDigitTransitions(prev == null ? null : prev, next, minDigits);
 
   // Rebuild digit nodes when length changes.

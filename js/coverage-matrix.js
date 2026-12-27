@@ -55,21 +55,21 @@
       name: 'Garlock',
       short: 'Garlock',
       href: 'garlock.html',
-      color: '#059669',
+      color: '#16a34a',
     },
     {
       id: 'trelleborg',
       name: 'Trelleborg',
       short: 'Trelleborg',
       href: 'trelleborg.html',
-      color: '#1d4ed8',
+      color: '#6d28d9',
     },
     {
       id: 'eaton',
       name: 'Eaton',
       short: 'Eaton',
       href: 'eaton.html',
-      color: '#0066b3',
+      color: '#0284c7',
     },
   ];
 

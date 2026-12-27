@@ -26,6 +26,7 @@
   "labelTemper": "Traitement thermique",
   "labelPlatingMaterial": "Matériau de revêtement",
   "labelPlatingThickness": "Épaisseur de revêtement",
+  "labelCode": "Code",
   "labelSeatingLoad": "Charge de siège de référence",
   "labelWorkingPressure": "Pression de travail de référence",
   "labelSpringback": "Retour élastique de référence",

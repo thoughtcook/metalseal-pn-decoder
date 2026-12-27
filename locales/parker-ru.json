@@ -26,6 +26,7 @@
   "labelTemper": "Термообработка",
   "labelPlatingMaterial": "Материал покрытия",
   "labelPlatingThickness": "Толщина покрытия",
+  "labelCode": "Код",
   "labelSeatingLoad": "Справочная нагрузка усадки",
   "labelWorkingPressure": "Справочное рабочее давление",
   "labelSpringback": "Справочная упругость",

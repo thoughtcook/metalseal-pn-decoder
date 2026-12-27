@@ -1054,6 +1054,12 @@ body[data-page="portal"] .features-section {
   padding: 48px 0;
 }
 
+body[data-page="portal"] .features-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 0;
+}
+
 body[data-page="portal"] .feature-card {
   background: var(--bg-canvas);
   border: 1px solid var(--border-default);
@@ -1171,6 +1177,17 @@ body[data-page="portal"] .comments-section {
   padding: 48px 0;
 }
 
+body[data-page="portal"] .comments-list-wrapper,
+body[data-page="portal"] .comment-form-wrapper {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body[data-page="portal"] .comment-form {
+  max-width: 100%;
+}
+
 body[data-page="portal"] .comment-form-wrapper,
 body[data-page="portal"] .comment-item {
   background: var(--bg-surface);
@@ -1267,6 +1284,9 @@ body[data-page="portal"] .btn-submit-comment:hover {
   body[data-page="portal"] .brand-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  body[data-page="portal"] .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   body[data-page="portal"] .preview-container {
     grid-template-columns: 1fr;
   }
@@ -1295,7 +1315,8 @@ body[data-page="portal"] .btn-submit-comment:hover {
 }
 
 @media (max-width: 640px) {
-  body[data-page="portal"] .brand-grid {
+  body[data-page="portal"] .brand-grid,
+  body[data-page="portal"] .features-grid {
     grid-template-columns: 1fr;
   }
 

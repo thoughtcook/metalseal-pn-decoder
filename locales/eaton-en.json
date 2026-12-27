@@ -27,6 +27,7 @@
   "labelPlating": "Plating",
   "labelDash": "Diameter Dash",
   "labelDimensions": "Dash Dimensions",
+  "labelNotes": "Decoder Notes",
   "labelScope": "Catalog Scope",
   "labelBossSize": "Boss Size",
   "labelTorque": "Min. Torque",

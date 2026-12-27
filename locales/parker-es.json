@@ -26,6 +26,7 @@
   "labelTemper": "Tratamiento térmico",
   "labelPlatingMaterial": "Material de recubrimiento",
   "labelPlatingThickness": "Espesor de recubrimiento",
+  "labelCode": "Código",
   "labelSeatingLoad": "Carga de asentamiento de referencia",
   "labelWorkingPressure": "Presión de trabajo de referencia",
   "labelSpringback": "Retroceso elástico de referencia",

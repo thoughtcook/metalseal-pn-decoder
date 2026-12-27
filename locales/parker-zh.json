@@ -26,6 +26,7 @@
   "labelTemper": "热处理",
   "labelPlatingMaterial": "镀层材料",
   "labelPlatingThickness": "镀层厚度",
+  "labelCode": "代码",
   "labelSeatingLoad": "参考静载荷",
   "labelWorkingPressure": "参考工作压力",
   "labelSpringback": "参考回弹",

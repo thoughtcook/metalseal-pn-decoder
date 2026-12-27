@@ -26,6 +26,7 @@
   "labelTemper": "Temper",
   "labelPlatingMaterial": "Plating",
   "labelPlatingThickness": "Thickness",
+  "labelCode": "Code",
   "labelSeatingLoad": "Reference Seating Load",
   "labelWorkingPressure": "Reference Working Pressure",
   "labelSpringback": "Reference Springback",
