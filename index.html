@@ -1605,9 +1605,20 @@
 </section>
 
 <!-- Preview Section -->
-<section class="preview-section">
+<section class="preview-section" aria-labelledby="preview-section-title">
+    <div class="preview-header">
+        <h2 id="preview-section-title" class="section-title">Interactive Decoder Previews</h2>
+        <div class="preview-tabs" role="tablist" aria-label="Select OEM decoder preview">
+            <button type="button" class="preview-tab is-active" role="tab" aria-selected="true" data-preview-brand="parker"><span class="preview-tab-dot" style="background:#FDB913"></span>Parker</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="htms"><span class="preview-tab-dot" style="background:#005CA9"></span>HTMS</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="tech"><span class="preview-tab-dot" style="background:#D91E2A"></span>Technetics</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="garlock"><span class="preview-tab-dot" style="background:#16A34A"></span>Garlock</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="trelleborg"><span class="preview-tab-dot" style="background:#6D28D9"></span>Trelleborg</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="eaton"><span class="preview-tab-dot" style="background:#0284C7"></span>Eaton</button>
+        </div>
+    </div>
     <div class="preview-container">
-        <a href="parker.html" class="preview-item parker">
+        <a href="parker.html" class="preview-item parker is-active" data-preview-panel="parker">
             <div class="preview-text">
                 <div class="preview-caption">Parker PN Decoder Preview</div>
                 <div class="preview-btn">Launch Decoder</div>
@@ -1620,7 +1631,7 @@
             </div>
         </a>
         
-        <a href="htms.html" class="preview-item htms">
+        <a href="htms.html" class="preview-item htms" data-preview-panel="htms">
             <div class="preview-text">
                 <div class="preview-caption">HTMS PN Decoder Preview</div>
                 <div class="preview-btn">Launch Decoder</div>
@@ -1633,7 +1644,7 @@
             </div>
         </a>
 
-        <a href="technetics.html" class="preview-item tech">
+        <a href="technetics.html" class="preview-item tech" data-preview-panel="tech">
             <div class="preview-text">
                 <div class="preview-caption">Technetics PN Decoder Preview</div>
                 <div class="preview-btn">Launch Decoder</div>
@@ -1646,7 +1657,7 @@
             </div>
         </a>
 
-        <a href="garlock.html" class="preview-item garlock">
+        <a href="garlock.html" class="preview-item garlock" data-preview-panel="garlock">
             <div class="preview-text">
                 <div class="preview-caption">Garlock PN Decoder Preview</div>
                 <div class="preview-btn">Launch Decoder</div>
@@ -1659,7 +1670,7 @@
             </div>
         </a>
 
-        <a href="trelleborg.html" class="preview-item trelleborg">
+        <a href="trelleborg.html" class="preview-item trelleborg" data-preview-panel="trelleborg">
             <div class="preview-text">
                 <div class="preview-caption">Trelleborg Wills Rings® Preview</div>
                 <div class="preview-btn">Launch Decoder</div>
@@ -1672,7 +1683,7 @@
             </div>
         </a>
 
-        <a href="eaton.html" class="preview-item eaton">
+        <a href="eaton.html" class="preview-item eaton" data-preview-panel="eaton">
             <div class="preview-text">
                 <div class="preview-caption">Eaton PN Decoder Preview</div>
                 <div class="preview-btn">Launch Decoder</div>
@@ -2219,13 +2230,45 @@
         loadRecaptcha();
         loadComments(1);
 
-        // Pause off-screen preview videos; play when visible (saves CPU/battery)
+        // Single-focus preview tabs (only one demo video visible/playing at a time)
+        const previewTabs = document.querySelectorAll('.preview-tab[data-preview-brand]');
+        const previewPanels = document.querySelectorAll('.preview-item[data-preview-panel]');
+        function activatePreview(brand) {
+            previewTabs.forEach((tab) => {
+                const active = tab.dataset.previewBrand === brand;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            previewPanels.forEach((panel) => {
+                const active = panel.dataset.previewPanel === brand;
+                panel.classList.toggle('is-active', active);
+                const video = panel.querySelector('video');
+                if (video) {
+                    if (active) {
+                        const p = video.play();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                }
+            });
+        }
+        if (previewTabs.length && previewPanels.length) {
+            previewTabs.forEach((tab) => {
+                tab.addEventListener('click', () => activatePreview(tab.dataset.previewBrand));
+            });
+            activatePreview('parker');
+        }
+
+        // Pause off-screen preview videos; play active video only when visible
         const previewVideos = document.querySelectorAll('.preview-video');
         if ('IntersectionObserver' in window && previewVideos.length) {
             const io = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     const video = entry.target;
-                    if (entry.isIntersecting) {
+                    const panel = video.closest('.preview-item');
+                    const isPanelActive = !panel || panel.classList.contains('is-active');
+                    if (entry.isIntersecting && isPanelActive) {
                         const playPromise = video.play();
                         if (playPromise && typeof playPromise.catch === 'function') {
                             playPromise.catch(() => {});
