@@ -34,11 +34,11 @@
   "flagUnavailableDash": "Combinaison hauteur libre / dash non tabulée (***)",
   "unitMetric": "Métrique",
   "unitImperial": "Impérial",
-  "btnConvertSonkit": "Convertir en PN Sonkit",
+  "btnConvertSonkit": "Référence croisée Sonkit",
   "sonkitUnmappedPrefix": "Confirmer avec Sonkit :",
   "sonkitCustomNote": "Équivalent Sonkit personnalisé / non standard — envoyer la spécification décodée pour correspondance technique",
   "btnExportPDF": "Exporter PDF",
-  "btnSendInquiry": "Envoyer une demande",
+  "btnSendInquiry": "Demande de devis Sonkit / vérification technique",
   "inquiryModalTitle": "Envoyer une demande",
   "labelPartNumbers": "Références et quantités",
   "placeholderPartNumber": "Référence",
@@ -62,5 +62,6 @@
   "labelFamily": "Famille de produit",
   "flagUndefined": "Non défini dans le tableau matières TF100-35D (confirmer avec Eaton)",
   "flagUnlisted": "Non listé dans le tableau du catalogue",
-  "warnMaterial": "Le code matière doit être confirmé avec Eaton."
+  "warnMaterial": "Le code matière doit être confirmé avec Eaton.",
+  "sonkitXrefLabel": "Référence croisée Sonkit · Équivalent suggéré"
 }

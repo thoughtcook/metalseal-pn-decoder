@@ -39,7 +39,7 @@
   "unitMetric": "公制",
   "unitImperial": "英制",
   "btnExportPDF": "导出 PDF",
-  "btnSendInquiry": "发送询价",
+  "btnSendInquiry": "申请 Sonkit 报价 / 工程核对",
   "inquiryModalTitle": "发送询价",
   "labelPartNumbers": "型号与数量",
   "placeholderPartNumber": "型号",
@@ -58,5 +58,7 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "取消",
   "btnSubmit": "提交询价",
-  "decodeCounterLabel": "已解读型号数："
+  "decodeCounterLabel": "已解读型号数：",
+  "btnConvertSonkit": "Sonkit 交叉对照",
+  "sonkitXrefLabel": "Sonkit 交叉对照 · 建议等效件"
 }

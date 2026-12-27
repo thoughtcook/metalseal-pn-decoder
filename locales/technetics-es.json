@@ -39,7 +39,7 @@
   "unitMetric": "Métrico",
   "unitImperial": "Imperial",
   "btnExportPDF": "Exportar PDF",
-  "btnSendInquiry": "Enviar consulta",
+  "btnSendInquiry": "Solicitar cotización Sonkit / verificación técnica",
   "inquiryModalTitle": "Enviar consulta",
   "labelPartNumbers": "Números de pieza y cantidades",
   "placeholderPartNumber": "Número de pieza",
@@ -58,5 +58,7 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Cancelar",
   "btnSubmit": "Enviar consulta",
-  "decodeCounterLabel": "Números de pieza decodificados:"
+  "decodeCounterLabel": "Números de pieza decodificados:",
+  "btnConvertSonkit": "Referencia cruzada Sonkit",
+  "sonkitXrefLabel": "Referencia cruzada Sonkit · Equivalente sugerido"
 }

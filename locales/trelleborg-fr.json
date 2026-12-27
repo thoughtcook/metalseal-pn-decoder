@@ -36,10 +36,10 @@
   "warnTreatment": "Note traitement / matériau — confirmer auprès du Customer Solution Center.",
   "unitMetric": "Métrique",
   "unitImperial": "Impérial",
-  "btnConvertSonkit": "Convertir en Sonkit PN",
+  "btnConvertSonkit": "Référence croisée Sonkit",
   "sonkitUnmappedPrefix": "Confirmer avec Sonkit :",
   "btnExportPDF": "Exporter PDF",
-  "btnSendInquiry": "Envoyer une demande",
+  "btnSendInquiry": "Demande de devis Sonkit / vérification technique",
   "inquiryModalTitle": "Envoyer une demande",
   "labelPartNumbers": "Références & quantités",
   "placeholderPartNumber": "Référence",
@@ -58,5 +58,6 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Annuler",
   "btnSubmit": "Envoyer la demande",
-  "decodeCounterLabel": "Numéros décodés :"
+  "decodeCounterLabel": "Numéros décodés :",
+  "sonkitXrefLabel": "Référence croisée Sonkit · Équivalent suggéré"
 }

@@ -31,10 +31,10 @@
   "warnCoating": "Код покрытия не указан в MOR 4 — обратитесь в инженерный отдел.",
   "unitMetric": "Метрическая",
   "unitImperial": "Дюймовая",
-  "btnConvertSonkit": "Преобразовать в Sonkit PN",
+  "btnConvertSonkit": "Перекрёстная ссылка Sonkit",
   "sonkitUnmappedPrefix": "Подтвердите у Sonkit:",
   "btnExportPDF": "Экспорт PDF",
-  "btnSendInquiry": "Отправить запрос",
+  "btnSendInquiry": "Запрос КП Sonkit / инженерная проверка",
   "inquiryModalTitle": "Отправить запрос",
   "labelPartNumbers": "Номера деталей и количество",
   "placeholderPartNumber": "Номер детали",
@@ -53,5 +53,6 @@
   "placeholderPhone": "+7 900 000 00 00",
   "btnCancel": "Отмена",
   "btnSubmit": "Отправить запрос",
-  "decodeCounterLabel": "Расшифровано номеров:"
+  "decodeCounterLabel": "Расшифровано номеров:",
+  "sonkitXrefLabel": "Перекрёстная ссылка Sonkit · Предлагаемый аналог"
 }

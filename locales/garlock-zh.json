@@ -31,10 +31,10 @@
   "warnCoating": "镀层代码未在 MOR 4 中列出 — 请联系工程部门。",
   "unitMetric": "公制",
   "unitImperial": "英制",
-  "btnConvertSonkit": "转换为 Sonkit 料号",
+  "btnConvertSonkit": "Sonkit 交叉对照",
   "sonkitUnmappedPrefix": "请与 Sonkit 确认：",
   "btnExportPDF": "导出 PDF",
-  "btnSendInquiry": "发送询价",
+  "btnSendInquiry": "申请 Sonkit 报价 / 工程核对",
   "inquiryModalTitle": "发送询价",
   "labelPartNumbers": "型号与数量",
   "placeholderPartNumber": "型号",
@@ -53,5 +53,6 @@
   "placeholderPhone": "+86 138 0000 0000",
   "btnCancel": "取消",
   "btnSubmit": "提交询价",
-  "decodeCounterLabel": "已解读型号数："
+  "decodeCounterLabel": "已解读型号数：",
+  "sonkitXrefLabel": "Sonkit 交叉对照 · 建议等效件"
 }
