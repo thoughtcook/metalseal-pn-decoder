@@ -96,14 +96,15 @@ function mockInsertSupabase(capture) {
 async function run() {
   console.log('save-query API count + insert endpoints\n');
 
-  await test('ALLOWED_TYPES lists all six live brands including eaton', function () {
+  await test('ALLOWED_TYPES lists all seven live brands including jetseal', function () {
     assert.deepStrictEqual(api.ALLOWED_TYPES, [
       'parker',
       'htms',
       'technetics',
       'garlock',
       'trelleborg',
-      'eaton'
+      'eaton',
+      'jetseal'
     ]);
   });
 
@@ -122,7 +123,7 @@ async function run() {
     );
   });
 
-  await test('fetchAllDecodeCounts runs all six brands in parallel and sums totals', async function () {
+  await test('fetchAllDecodeCounts runs all seven brands in parallel and sums totals', async function () {
     const calls = [];
     const result = await api.fetchAllDecodeCounts({}, api.ALLOWED_TYPES, async function (_sb, brand) {
       calls.push(brand);
@@ -132,21 +133,23 @@ async function run() {
         technetics: 30,
         garlock: 40,
         trelleborg: 50,
-        eaton: 60
+        eaton: 60,
+        jetseal: 70
       };
       return { count: map[brand], source: 'rpc', warning: null };
     });
     assert.deepStrictEqual(calls.slice().sort(), api.ALLOWED_TYPES.slice().sort());
-    assert.strictEqual(calls.length, 6);
+    assert.strictEqual(calls.length, 7);
     assert.deepStrictEqual(result.counts, {
       parker: 10,
       htms: 20,
       technetics: 30,
       garlock: 40,
       trelleborg: 50,
-      eaton: 60
+      eaton: 60,
+      jetseal: 70
     });
-    assert.strictEqual(result.total, 210);
+    assert.strictEqual(result.total, 280);
     assert.strictEqual(result.source, 'rpc');
   });
 
@@ -160,19 +163,20 @@ async function run() {
     assert.strictEqual(result.counts.htms, null);
     assert.strictEqual(result.counts.parker, 7);
     assert.strictEqual(result.counts.eaton, 7);
-    assert.strictEqual(result.total, 35);
+    assert.strictEqual(result.total, 42);
     assert.strictEqual(result.source, 'rpc');
     assert.ok(result.warnings && result.warnings.htms);
   });
 
-  await test('GET brand=all returns all six brands, total, source and cache headers', async function () {
+  await test('GET brand=all returns all seven brands, total, source and cache headers', async function () {
     const counts = {
       parker: 11,
       htms: 22,
       technetics: 33,
       garlock: 44,
       trelleborg: 55,
-      eaton: 66
+      eaton: 66,
+      jetseal: 77
     };
     const res = mockRes();
     await api.handleGetCounts(
@@ -185,7 +189,7 @@ async function run() {
           assert.ok(brands.indexOf('eaton') !== -1);
           return {
             counts: counts,
-            total: 231,
+            total: 308,
             source: 'rpc',
             warnings: null
           };
@@ -195,7 +199,7 @@ async function run() {
     assert.strictEqual(res.state.statusCode, 200);
     assert.strictEqual(res.state.body.success, true);
     assert.deepStrictEqual(res.state.body.counts, counts);
-    assert.strictEqual(res.state.body.total, 231);
+    assert.strictEqual(res.state.body.total, 308);
     assert.strictEqual(res.state.body.source, 'rpc');
     assert.ok(Object.prototype.hasOwnProperty.call(res.state.body.counts, 'eaton'));
     assert.strictEqual(

@@ -12,15 +12,15 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock, Trelleborg &amp; Eaton</title>
-    <meta name="description" content="Free online tool to decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, and Eaton Resilient Metallic Seals part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, machined static metal seals, MOR 4 Metal O-Rings, Wills Rings O &amp; C, and Eaton C/E/Boss seals.">
-    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, Garlock decoder, Helicoflex, MOR 4, Trelleborg, Wills Rings, Eaton, TF100-35D, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
+    <title>Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock, Trelleborg, Eaton &amp; JETSEAL</title>
+    <meta name="description" content="Free online tool to decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, Eaton Resilient Metallic Seals, and JETSEAL metallic seals part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, V-Seals, Omega Seals, machined static metal seals, MOR 4 Metal O-Rings, Wills Rings O &amp; C, and Eaton C/E/Boss seals.">
+    <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, Garlock decoder, Helicoflex, MOR 4, Trelleborg, Wills Rings, Eaton, JETSEAL, JETCAT, TF100-35D, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
     <link rel="canonical" href="https://www.metalseal-pn-decoder.com/">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock &amp; Trelleborg">
-    <meta property="og:description" content="Decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, and Eaton Resilient Metallic Seals part numbers instantly. Get dimensions, materials, and performance data.">
+    <meta property="og:description" content="Decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, Eaton, and JETSEAL metallic seals part numbers instantly. Get dimensions, materials, and performance data.">
     <meta property="og:url" content="https://www.metalseal-pn-decoder.com/">
     <meta property="og:site_name" content="Metal Seal Part Number Decoder">
     <meta property="og:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
@@ -37,7 +37,7 @@
           "@type": "WebSite",
           "name": "Metal Seal Part Number Decoder",
           "url": "https://www.metalseal-pn-decoder.com/",
-          "description": "Free online tool to decode Parker, HTMS, Technetics, Garlock Helicoflex, and Trelleborg Wills Rings® metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, machined static metal seals, MOR 4 Metal O-Rings, and Wills Rings O &amp; C.",
+          "description": "Free online tool to decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, Eaton, and JETSEAL metal seal part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, machined static metal seals, MOR 4 Metal O-Rings, and Wills Rings O &amp; C.",
           "inLanguage": ["en", "zh", "ru", "fr", "es"]
         },
         {
@@ -79,6 +79,12 @@
               "position": 6,
               "name": "Eaton Resilient Metallic Seals Part Number Decoder",
               "url": "https://www.metalseal-pn-decoder.com/eaton"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "JETSEAL Metallic Seals Part Number Decoder",
+              "url": "https://www.metalseal-pn-decoder.com/jetseal"
             }
           ]
         }
@@ -103,6 +109,7 @@
             --garlock-emerald: #059669;
             --trelleborg-indigo: #1d4ed8;
             --eaton-blue: #0066b3;
+            --jetseal-steel: #4b5563;
             --text-main: #333;
             --text-light: #f4f4f9;
             --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -555,7 +562,14 @@
         .brand-card.trelleborg { border-top-color: var(--trelleborg-indigo); }
 
         .brand-card.eaton { border-top-color: var(--eaton-blue); }
+        .brand-card.jetseal { border-top-color: var(--jetseal-steel); }
 
+        .brand-jetseal-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--jetseal-steel);
+        }
         .brand-eaton-text {
             font-size: 1.8rem;
             font-weight: 700;
@@ -599,6 +613,8 @@
         .garlock .btn-select { background: var(--garlock-emerald); color: #fff; }
         .trelleborg .btn-select { background: var(--trelleborg-indigo); color: #fff; }
         .eaton .btn-select { background: var(--eaton-blue); color: #fff; }
+        .jetseal .btn-select { background: var(--jetseal-steel); color: #fff; }
+        .jetseal .btn-select:hover { background: #374151; }
         .eaton .btn-select:hover { background: #004a94; }
         .brand-tech-text { color: var(--technetics-red); font-family: sans-serif; font-weight: 700; letter-spacing: 0.5px; }
         .brand-garlock-text { color: var(--garlock-emerald); font-family: sans-serif; font-weight: 700; letter-spacing: 0.5px; }
@@ -1474,6 +1490,15 @@
             <p>Decode C-Seals 61/62/63, E-Seals 66–69, and Boss C-Seals 80 from Eaton TF100-35D (October 2013).</p>
             <span class="btn-select">Launch Decoder</span>
         </a>
+
+        <a href="/jetseal" class="brand-card jetseal" style="text-decoration: none; color: inherit;">
+            <div class="brand-logo-area">
+                <span class="brand-jetseal-text">JETSEAL</span>
+            </div>
+            <h3>JETSEAL Metallic Seals</h3>
+            <p>Decode C-Seals, E-Seals, V-Seals &amp; Omega Seals from official JETCAT No. 02–05 Intelligent Part Numbering.</p>
+            <span class="btn-select">Launch Decoder</span>
+        </a>
     </div>
 
     <!-- Metal Ring Seal Product Coverage Dashboard -->
@@ -1583,7 +1608,7 @@
             <div class="stat-item">
                 <h3>6</h3>
                 <p>Manufacturers</p>
-                <small>Parker · HTMS · Technetics · Garlock · Trelleborg · Eaton</small>
+                <small>Parker · HTMS · Technetics · Garlock · Trelleborg · Eaton · JETSEAL</small>
             </div>
             <div class="stat-item">
                 <h3>35+</h3>
@@ -1836,7 +1861,7 @@
         </div>
         <div class="legal-disclaimer">
             <h3>Trademark &amp; Engineering Cross-Reference Disclaimer</h3>
-            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, or Eaton.</p>
+            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, Eaton, or JETSEAL.</p>
             <p>All brand names, trademarks, and series designations are the property of their respective owners and are used solely for identification and cross-reference purposes (nominative fair use).</p>
             <p>Decoded outputs and Sonkit cross-reference part numbers are <strong>Suggested Equivalents</strong> for engineering reference only — not guaranteed drop-in replacements. Final seal selection, groove dimensions, materials, and certifications (aerospace, nuclear, high-pressure, etc.) must be verified against engineering drawings and actual operating conditions.</p>
         </div>

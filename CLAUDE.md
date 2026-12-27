@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-Web-based Metal Seal Part Number Decoder (Parker, HTMS, Technetics, Garlock, Trelleborg & Eaton) with 5-language i18n, Sonkit PN cross-reference, coverage dashboard, live split-flap decode scoreboards, PDF export, and Vercel serverless endpoints (`api/`).
+Web-based Metal Seal Part Number Decoder (Parker, HTMS, Technetics, Garlock, Trelleborg, Eaton & JETSEAL) with 5-language i18n, Sonkit PN cross-reference, coverage dashboard, live split-flap decode scoreboards, PDF export, and Vercel serverless endpoints (`api/`).
 
 ## Architecture (Source of Truth)
 
-- `index.html` — Manufacturer portal, multi-brand live scoreboard, 6-OEM selector, and Sonkit coverage dashboard
-- `parker.html`, `htms.html`, `technetics.html`, `garlock.html`, `trelleborg.html`, `eaton.html` — OEM decoders (with shared modules in `js/`)
+- `index.html` — Manufacturer portal, multi-brand live scoreboard, 7-OEM selector, and Sonkit coverage dashboard
+- `parker.html`, `htms.html`, `technetics.html`, `garlock.html`, `trelleborg.html`, `eaton.html`, `jetseal.html` — OEM decoders (with shared modules in `js/`)
 - `css/sonkit-common.css` & `DESIGN.md` — Shared precision-industrial design system, CSS tokens (`:root` + `body[data-translation-file="<brand>"]`), typography, i18n layout, and print/PDF rules
 - `i18n.js` & `locales/{parker,htms,technetics,garlock,trelleborg,eaton}-{en,zh,ru,fr,es}.json` — Translation loader and locale files
 - `api/` — Vercel serverless functions (`submit-inquiry.js`, `save-query.js`, `submit-comment.js`, `get-comments.js`) using `@supabase/supabase-js` and `nodemailer`

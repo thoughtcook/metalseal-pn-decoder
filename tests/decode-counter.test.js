@@ -127,23 +127,24 @@ async function run() {
   await test('parseAllCountsResponse sums brand counts for homepage scoreboard', function () {
     var parsed = DecodeCounter.parseAllCountsResponse({
       success: true,
-      counts: { parker: 10, htms: '20', technetics: 0, garlock: 5, trelleborg: 15, eaton: 8 },
-      total: 58,
+      counts: { parker: 10, htms: '20', technetics: 0, garlock: 5, trelleborg: 15, eaton: 8, jetseal: 3 },
+      total: 61,
       source: 'rpc'
     });
     assert.ok(parsed);
     assert.strictEqual(parsed.counts.parker, 10);
     assert.strictEqual(parsed.counts.htms, 20);
     assert.strictEqual(parsed.counts.eaton, 8);
-    assert.strictEqual(parsed.total, 58);
+    assert.strictEqual(parsed.counts.jetseal, 3);
+    assert.strictEqual(parsed.total, 61);
     assert.strictEqual(parsed.source, 'rpc');
     assert.strictEqual(DecodeCounter.parseAllCountsResponse({}), null);
   });
 
-  await test('BRAND_SCOREBOARD is ordered and data-driven for homepage (6 brands)', function () {
+  await test('BRAND_SCOREBOARD is ordered and data-driven for homepage (7 brands)', function () {
     assert.deepStrictEqual(
       DecodeCounter.BRAND_SCOREBOARD.map(function (b) { return b.id; }),
-      ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']
+      ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton', 'jetseal']
     );
     DecodeCounter.BRAND_SCOREBOARD.forEach(function (b) {
       assert.ok(b.label);
@@ -424,8 +425,11 @@ async function run() {
       { cls: 'tech', varName: '--technetics-red' },
       { cls: 'garlock', varName: '--garlock-emerald' },
       { cls: 'trelleborg', varName: '--trelleborg-indigo' },
-      { cls: 'eaton', varName: '--eaton-blue' }
+      { cls: 'eaton', varName: '--eaton-blue' },
+      { cls: 'jetseal', varName: '--jetseal-steel' }
     ];
+    // Preview demo tabs/videos exist for the six brands that shipped recorded demos.
+    // JETSEAL is on the brand grid + scoreboard; preview media can land in a follow-up.
     var previewBrands = [
       { cls: 'parker', varName: '--parker-gold' },
       { cls: 'htms', varName: '--htms-blue' },
@@ -490,7 +494,7 @@ async function run() {
     }, /Invalid brand/);
   });
 
-  await test('all six decoder pages wire the shared counter module', function () {
+  await test('all seven decoder pages wire the shared counter module', function () {
     var fs = require('fs');
     var root = path.join(__dirname, '..');
     var pages = [
@@ -499,7 +503,8 @@ async function run() {
       ['technetics.html', 'technetics'],
       ['garlock.html', 'garlock'],
       ['trelleborg.html', 'trelleborg'],
-      ['eaton.html', 'eaton']
+      ['eaton.html', 'eaton'],
+      ['jetseal.html', 'jetseal']
     ];
     pages.forEach(function (pair) {
       var file = pair[0];

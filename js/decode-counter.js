@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']);
+var VALID_BRANDS = Object.freeze(['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton', 'jetseal']);
 var MIN_FLAP_DIGITS = 4;
 var FLIP_MS = 420;
 /** @deprecated Time-window dedup removed; per-user (brand, PN) dedup uses localStorage. */
@@ -26,7 +26,8 @@ var BRAND_SCOREBOARD = Object.freeze([
   { id: 'technetics', label: 'Technetics', accent: '#e31b23', href: '/technetics' },
   { id: 'garlock', label: 'Garlock', accent: '#059669', href: '/garlock' },
   { id: 'trelleborg', label: 'Trelleborg', accent: '#1d4ed8', href: '/trelleborg' },
-  { id: 'eaton', label: 'Eaton', accent: '#0066b3', href: '/eaton' }
+  { id: 'eaton', label: 'Eaton', accent: '#0066b3', href: '/eaton' },
+  { id: 'jetseal', label: 'JETSEAL', accent: '#4b5563', href: '/jetseal' }
 ]);
 
 var HOME_I18N = Object.freeze({
@@ -526,9 +527,10 @@ function ensureStyles() {
     'letter-spacing:0;text-transform:none;max-width:100%;}',
     '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#334155;font-weight:600;}',
     '.brand-scoreboard-total .sf-digit{--sf-h:24px;--sf-w:17px;--sf-font:0.92rem;}',
-    /* 6 brands: desktop 3×2 (balanced), tablet 3-col, mobile 2×3 */
+    /* 7 brands: tablet 3-col / 4+3, desktop auto-fit */
     '.brand-scoreboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}',
-    '@media (min-width:1100px){.brand-scoreboard-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}',
+    '@media (min-width:900px){.brand-scoreboard-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}',
+    '@media (min-width:1200px){.brand-scoreboard-grid{grid-template-columns:repeat(7,minmax(0,1fr));}}',
     '.brand-score-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:8px;',
     'text-decoration:none;color:inherit;',
     'background:linear-gradient(180deg,#eef1f6 0%,#dfe5ee 100%);border:1px solid #b8c2d0;',

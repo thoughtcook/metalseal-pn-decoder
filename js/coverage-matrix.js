@@ -3,7 +3,7 @@
  *
  * STRICT DATA INTEGRITY: OEM cells come from (1) verified type/series tables in
  * this repo's brand decoders (parker/htms/technetics machined-static/garlock/
- * trelleborg/eaton) and (2) catalog-verified Technetics HELICOFLEX® series from
+ * trelleborg/eaton/jetseal) and (2) catalog-verified Technetics HELICOFLEX® series from
  * official manuals (Helicoflex-EN / TECH_HELICOFLEX brochure) — product-line
  * coverage for the dashboard, distinct from PN-decoder ordering-code support.
  * Sonkit is full-line across every category listed here.
@@ -71,6 +71,13 @@
       href: '/eaton',
       color: '#0284c7',
     },
+    {
+      id: 'jetseal',
+      name: 'JETSEAL',
+      short: 'JETSEAL',
+      href: '/jetseal',
+      color: '#4b5563',
+    },
   ];
 
   /**
@@ -107,6 +114,7 @@
         garlock: { covered: true, tags: ['NP'] },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         parker: ['ON', 'OM'],
@@ -127,6 +135,7 @@
         garlock: { covered: true, tags: ['SE', 'SO', 'SX'] },
         trelleborg: { covered: true, tags: ['MOV', 'MOW'] },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         parker: ['OI', 'OE'],
@@ -148,6 +157,7 @@
         garlock: { covered: true, tags: ['PF'] },
         trelleborg: { covered: true, tags: ['MOT'] },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         parker: ['OP', 'OR'],
@@ -169,6 +179,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         htms: ['OSI', 'OSE'],
@@ -187,12 +198,14 @@
         garlock: { covered: false },
         trelleborg: { covered: true, tags: ['MCX', 'MCY'] },
         eaton: { covered: true, tags: ['61', '63'] },
+        jetseal: { covered: true, tags: ['CI', 'CE'] },
       },
       sources: {
         parker: ['CI', 'CE'],
         htms: ['CI', 'CE'],
         trelleborg: ['MCX', 'MCY'],
         eaton: ['61', '63'],
+        jetseal: ['CI', 'CE'],
       },
     },
     {
@@ -208,11 +221,13 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: true, tags: ['62'] },
+        jetseal: { covered: true, tags: ['CA'] },
       },
       sources: {
         parker: ['CA'],
         htms: ['CA'],
         eaton: ['62'],
+        jetseal: ['CA'],
       },
     },
     {
@@ -228,6 +243,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         parker: ['SI', 'SE'],
@@ -249,6 +265,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         htms: ['JCE'],
@@ -269,6 +286,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         technetics: ['HNV100', 'HNV200'],
@@ -288,6 +306,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         technetics: ['HL', 'HLDE', 'HN208'],
@@ -307,10 +326,12 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: true, tags: ['66–69'] },
+        jetseal: { covered: true, tags: ['EI', 'EE', 'HI', 'HE', 'WI', 'WE'] },
       },
       sources: {
         parker: ['EI', 'EE'],
         eaton: ['66', '67', '68', '69'],
+        jetseal: ['EI', 'EE', 'HI', 'HE', 'WI', 'WE'],
       },
     },
     {
@@ -326,6 +347,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         parker: ['UI', 'UE'],
@@ -344,6 +366,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         parker: ['WI', 'WE'],
@@ -362,9 +385,49 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: true, tags: ['80'] },
+        jetseal: { covered: false },
       },
       sources: {
         eaton: ['80'],
+      },
+    },
+
+    {
+      id: 'v-seal',
+      name: 'Metal V-Seal',
+      shortName: 'V-Seal',
+      group: 'V-Seal',
+      coverage: {
+        sonkit: { covered: true, tags: ['Full-line'] },
+        parker: { covered: false },
+        htms: { covered: false },
+        technetics: { covered: false },
+        garlock: { covered: false },
+        trelleborg: { covered: false },
+        eaton: { covered: false },
+        jetseal: { covered: true, tags: ['VI', 'VE'] },
+      },
+      sources: {
+        jetseal: ['VI', 'VE'],
+      },
+    },
+    {
+      id: 'omega-seal',
+      name: 'Metal Omega Seal',
+      shortName: 'Omega Seal',
+      group: 'Omega',
+      coverage: {
+        sonkit: { covered: true, tags: ['Full-line'] },
+        parker: { covered: false },
+        htms: { covered: false },
+        technetics: { covered: false },
+        garlock: { covered: false },
+        trelleborg: { covered: false },
+        eaton: { covered: false },
+        jetseal: { covered: true, tags: ['MI', 'ME'] },
+      },
+      sources: {
+        jetseal: ['MI', 'ME'],
       },
     },
     {
@@ -383,6 +446,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         technetics: [
@@ -412,6 +476,7 @@
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
+        jetseal: { covered: false },
       },
       sources: {
         htms: ['YI', 'YE', 'COI', 'COE'],
@@ -420,7 +485,7 @@
   ];
 
   const FOOTNOTE =
-    'Based on verified official manufacturer catalogs (including Technetics HELICOFLEX® manuals & our 6 OEM decoders); Sonkit manufactures full-line resilient metal ring seals across all categories.';
+    'Based on verified official manufacturer catalogs (including Technetics HELICOFLEX® manuals & our 7 OEM decoders); Sonkit manufactures full-line resilient metal ring seals across all categories.';
 
   function oemBrandIds() {
     return BRANDS.filter((b) => b.id !== 'sonkit').map((b) => b.id);
