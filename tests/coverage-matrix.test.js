@@ -269,6 +269,28 @@ test('index.html mounts coverage dashboard assets', () => {
   assert.ok(html.includes('Request a Quote / Engineering Cross-Check'));
 });
 
+test('coverage matrix table header shows Sonkit without a 100% badge', () => {
+  const dash = read('js/coverage-dashboard.js');
+  const start = dash.indexOf('function renderMatrixTable');
+  assert.ok(start >= 0, 'missing renderMatrixTable');
+  const end = dash.indexOf('function mount', start);
+  assert.ok(end > start, 'could not isolate renderMatrixTable');
+  const tableFn = dash.slice(start, end);
+  assert.ok(
+    !/coverage-full-badge/.test(tableFn),
+    'Sonkit table header must not render a 100% coverage-full-badge'
+  );
+  assert.ok(
+    !/title="Full-line coverage">100%/.test(tableFn),
+    'Sonkit table header must not include a 100% pill'
+  );
+  assert.ok(
+    /\$\{b\.short\}<\/a>\s*<\/th>/.test(tableFn) ||
+      /\$\{b\.short\}<\/a>\n\s*<\/th>/.test(tableFn),
+    'brand header cells should end with the brand name link only'
+  );
+});
+
 test('brand pages strengthen Sonkit quote CTA without dropping inquiry modal', () => {
   for (const page of [
     'parker.html',

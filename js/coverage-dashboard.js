@@ -202,12 +202,8 @@
         const linkAttrs = b.external
           ? `href="${b.href}" target="_blank" rel="noopener"`
           : `href="${b.href}"`;
-        const full =
-          b.fullLine
-            ? '<span class="coverage-full-badge" title="Full-line coverage">100%</span>'
-            : '';
         return `<th scope="col" class="brand-col brand-${b.id}">
-          <a ${linkAttrs}>${b.short}</a>${full}
+          <a ${linkAttrs}>${b.short}</a>
         </th>`;
       })
       .join('');
