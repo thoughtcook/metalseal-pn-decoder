@@ -154,11 +154,31 @@ async function run() {
 
   await test('homeLabels covers all five project languages', function () {
     assert.strictEqual(DecodeCounter.homeLabels('en').liveDecodes, 'LIVE DECODES');
+    assert.strictEqual(
+      DecodeCounter.homeLabels('en').liveSubtitle,
+      "Part numbers we've decoded so far"
+    );
     assert.ok(DecodeCounter.homeLabels('zh').liveDecodes);
+    assert.ok(DecodeCounter.homeLabels('zh').liveSubtitle);
     assert.ok(DecodeCounter.homeLabels('ru').total);
+    assert.ok(DecodeCounter.homeLabels('ru').liveSubtitle);
     assert.ok(DecodeCounter.homeLabels('fr').liveDecodes);
-    assert.ok(DecodeCounter.homeLabels('es').total);
+    assert.ok(DecodeCounter.homeLabels('es').liveSubtitle);
     assert.strictEqual(DecodeCounter.homeLabels('de').liveDecodes, 'LIVE DECODES');
+    assert.strictEqual(
+      DecodeCounter.homeLabels('de').liveSubtitle,
+      "Part numbers we've decoded so far"
+    );
+  });
+
+  await test('scoreboard subtitle styles stay muted and not all-caps', function () {
+    var fs = require('fs');
+    var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'decode-counter.js'), 'utf8');
+    assert.ok(src.includes('brand-scoreboard-subtitle'), 'missing subtitle class');
+    assert.ok(src.includes("Part numbers we've decoded so far"), 'missing English subtitle copy');
+    assert.ok(src.includes('color:#64748b'), 'missing muted slate subtitle color');
+    assert.ok(src.includes('font-size:12.5px'), 'missing ~12.5px subtitle size');
+    assert.ok(src.includes('text-transform:none'), 'subtitle must not inherit all-caps');
   });
 
   await test('initial count load sets count from API', async function () {

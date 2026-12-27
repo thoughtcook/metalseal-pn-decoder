@@ -122,19 +122,29 @@ async function main() {
         const board = document.querySelector('#brandScoreboard');
         const cell = document.querySelector('.brand-score-cell');
         const digit = document.querySelector('#brandScoreboard .sf-digit');
+        const subtitle = document.querySelector('.brand-scoreboard-subtitle');
         const bs = getComputedStyle(board);
         const cs = getComputedStyle(cell);
         const ds = getComputedStyle(digit);
+        const ss = subtitle ? getComputedStyle(subtitle) : null;
         return {
           boardBg: bs.backgroundColor,
           boardBorder: bs.borderTopColor,
           cellBg: cs.backgroundColor,
-          digitColor: ds.color
+          digitColor: ds.color,
+          subtitleText: subtitle ? subtitle.textContent.trim() : '',
+          subtitleColor: ss ? ss.color : '',
+          subtitleTransform: ss ? ss.textTransform : '',
+          subtitleSize: ss ? parseFloat(ss.fontSize) : 0
         };
       });
       checks.push(['light scoreboard board bg white-ish', /rgb\(255,\s*255,\s*255\)/.test(theme.boardBg)]);
       checks.push(['light scoreboard digit color dark slate', /rgb\(15,\s*23,\s*42\)/.test(theme.digitColor)]);
       checks.push(['brand cell light surface', /rgb\(248,\s*250,\s*252\)/.test(theme.cellBg)]);
+      checks.push(['scoreboard subtitle copy present', theme.subtitleText === "Part numbers we've decoded so far"]);
+      checks.push(['scoreboard subtitle muted slate', /rgb\(100,\s*116,\s*139\)/.test(theme.subtitleColor)]);
+      checks.push(['scoreboard subtitle not all-caps', theme.subtitleTransform === 'none']);
+      checks.push(['scoreboard subtitle ~12.5px', theme.subtitleSize >= 12 && theme.subtitleSize <= 13.5]);
 
       const file = path.join(OUT, 'light-index-desktop-1280.png');
       await page.screenshot({ path: file, fullPage: false });

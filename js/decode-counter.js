@@ -30,11 +30,31 @@ var BRAND_SCOREBOARD = Object.freeze([
 ]);
 
 var HOME_I18N = Object.freeze({
-  en: { liveDecodes: 'LIVE DECODES', total: 'TOTAL' },
-  zh: { liveDecodes: '实时解码', total: '合计' },
-  ru: { liveDecodes: 'ДЕКОДИРОВАНИЯ', total: 'ИТОГО' },
-  fr: { liveDecodes: 'DÉCODAGES LIVE', total: 'TOTAL' },
-  es: { liveDecodes: 'DECODIFICACIONES', total: 'TOTAL' }
+  en: {
+    liveDecodes: 'LIVE DECODES',
+    liveSubtitle: "Part numbers we've decoded so far",
+    total: 'TOTAL'
+  },
+  zh: {
+    liveDecodes: '实时解码',
+    liveSubtitle: '我们已解码的料号累计',
+    total: '合计'
+  },
+  ru: {
+    liveDecodes: 'ДЕКОДИРОВАНИЯ',
+    liveSubtitle: 'Номера деталей, которые мы уже расшифровали',
+    total: 'ИТОГО'
+  },
+  fr: {
+    liveDecodes: 'DÉCODAGES LIVE',
+    liveSubtitle: 'Numéros de pièces déjà décodés',
+    total: 'TOTAL'
+  },
+  es: {
+    liveDecodes: 'DECODIFICACIONES',
+    liveSubtitle: 'Números de pieza que hemos decodificado',
+    total: 'TOTAL'
+  }
 });
 
 function normalizeBrand(brand) {
@@ -495,8 +515,11 @@ function ensureStyles() {
     '.brand-scoreboard[hidden]{display:none!important;}',
     '.brand-scoreboard .sf-digit{--sf-h:28px;--sf-w:20px;--sf-font:1.05rem;}',
     '.brand-scoreboard-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;}',
-    '.brand-scoreboard-title{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;',
-    'letter-spacing:0.12em;text-transform:uppercase;color:#0f172a;}',
+    '.brand-scoreboard-title{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;max-width:100%;}',
+    '.brand-scoreboard-heading{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;',
+    'letter-spacing:0.12em;text-transform:uppercase;color:#0f172a;white-space:nowrap;}',
+    '.brand-scoreboard-subtitle{font-size:12.5px;font-weight:500;line-height:1.35;color:#64748b;',
+    'letter-spacing:0;text-transform:none;max-width:100%;}',
     '.brand-scoreboard-total{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#475569;}',
     '.brand-scoreboard-total .sf-digit{--sf-h:24px;--sf-w:17px;--sf-font:0.92rem;}',
     /* 6 brands: desktop 3×2 (balanced), tablet 3-col, mobile 2×3 */
@@ -752,8 +775,13 @@ function mountBrandScoreboard(options) {
   root.innerHTML =
     '<div class="brand-scoreboard-header">' +
       '<div class="brand-scoreboard-title">' +
-        '<span class="decode-counter-live" aria-hidden="true"></span>' +
-        '<span data-scoreboard-label="live">' + labels.liveDecodes + '</span>' +
+        '<span class="brand-scoreboard-heading">' +
+          '<span class="decode-counter-live" aria-hidden="true"></span>' +
+          '<span data-scoreboard-label="live">' + labels.liveDecodes + '</span>' +
+        '</span>' +
+        '<span class="brand-scoreboard-subtitle" data-scoreboard-label="subtitle">' +
+          labels.liveSubtitle +
+        '</span>' +
       '</div>' +
       '<div class="brand-scoreboard-total">' +
         '<span data-scoreboard-label="total">' + labels.total + '</span>' +
