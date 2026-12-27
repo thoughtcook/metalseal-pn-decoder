@@ -1,10 +1,12 @@
 /**
  * Metal Ring Seal product coverage matrix.
  *
- * STRICT DATA INTEGRITY: every OEM cell is derived only from verified type/series
- * tables in this repo's brand decoders (parker.html, htms.html, technetics,
- * garlock, trelleborg, eaton). Sonkit is full-line across all categories that
- * appear in at least one decoder catalog supported here.
+ * STRICT DATA INTEGRITY: OEM cells come from (1) verified type/series tables in
+ * this repo's brand decoders (parker/htms/technetics machined-static/garlock/
+ * trelleborg/eaton) and (2) catalog-verified Technetics HELICOFLEX® series from
+ * official manuals (Helicoflex-EN / TECH_HELICOFLEX brochure) — product-line
+ * coverage for the dashboard, distinct from PN-decoder ordering-code support.
+ * Sonkit is full-line across every category listed here.
  *
  * Works in browser (script tag) and Node (CommonJS require).
  */
@@ -72,8 +74,23 @@
   ];
 
   /**
+   * Technetics HELICOFLEX® series verified from official product manuals
+   * (not positional PN decoder tables — those remain out of scope for decode).
+   */
+  const TECHNETICS_HELICOFLEX_SERIES = {
+    HN100: 'HELICOFLEX® spring-energized seal (single-jacket / lined configs)',
+    HN200: 'HELICOFLEX® spring-energized seal (lined / double-jacket family)',
+    HN208: 'HELICOFLEX® double-jacket / inner-lining with compression limiter option',
+    HNV100: 'HELICOFLEX® Delta low-load knife-edge seal (HNV 100)',
+    HNV200: 'HELICOFLEX® Delta low-load knife-edge seal (HNV 200)',
+    HL: 'HELICOFLEX® with internal / built-in compression limiter',
+    HLDE: 'HELICOFLEX® compression-limiter variant (HLDE)',
+  };
+
+  /**
    * Product rows for the comparison matrix.
-   * `sources` documents decoder evidence (type/series codes) — used by tests.
+   * `sources` documents evidence codes — used by tests.
+   * `sourceKind.technetics`: 'decoder' (machined static) | 'helicoflex-manual'
    * `tags` are short UI labels for covered OEM cells.
    */
   const PRODUCTS = [
@@ -207,7 +224,7 @@
         sonkit: { covered: true, tags: ['Full-line'] },
         parker: { covered: true, tags: ['SI', 'SE'] },
         htms: { covered: true, tags: ['CSI', 'CSE', 'CSA'] },
-        technetics: { covered: false },
+        technetics: { covered: true, tags: ['HN100', 'HN200'] },
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
@@ -215,25 +232,67 @@
       sources: {
         parker: ['SI', 'SE'],
         htms: ['CSI', 'CSE', 'CSA'],
+        technetics: ['HN100', 'HN200'],
       },
+      sourceKind: { technetics: 'helicoflex-manual' },
     },
     {
       id: 'c-ring-jacketed',
-      name: 'Jacketed C-Ring (Al), Spring Energized',
+      name: 'Jacketed Spring-Energized C-Ring',
       shortName: 'Jacketed C-Ring',
       group: 'C-Ring',
       coverage: {
         sonkit: { covered: true, tags: ['Full-line'] },
         parker: { covered: false },
         htms: { covered: true, tags: ['JCE'] },
-        technetics: { covered: false },
+        technetics: { covered: true, tags: ['HN200', 'HN208 (2-layer)'] },
         garlock: { covered: false },
         trelleborg: { covered: false },
         eaton: { covered: false },
       },
       sources: {
         htms: ['JCE'],
+        technetics: ['HN200', 'HN208'],
       },
+      sourceKind: { technetics: 'helicoflex-manual' },
+    },
+    {
+      id: 'c-ring-knife-hnv',
+      name: 'Knife-Edge / Delta Spring-Energized C-Ring (HNV)',
+      shortName: 'Knife-Edge HNV',
+      group: 'C-Ring',
+      coverage: {
+        sonkit: { covered: true, tags: ['HNV'] },
+        parker: { covered: false },
+        htms: { covered: false },
+        technetics: { covered: true, tags: ['HNV 100', 'HNV 200'] },
+        garlock: { covered: false },
+        trelleborg: { covered: false },
+        eaton: { covered: false },
+      },
+      sources: {
+        technetics: ['HNV100', 'HNV200'],
+      },
+      sourceKind: { technetics: 'helicoflex-manual' },
+    },
+    {
+      id: 'c-ring-limiter',
+      name: 'Spring-Energized C-Ring with Compression Limiter',
+      shortName: 'Limiter C-Ring',
+      group: 'C-Ring',
+      coverage: {
+        sonkit: { covered: true, tags: ['Full-line'] },
+        parker: { covered: false },
+        htms: { covered: false },
+        technetics: { covered: true, tags: ['HL', 'HLDE', 'HN208'] },
+        garlock: { covered: false },
+        trelleborg: { covered: false },
+        eaton: { covered: false },
+      },
+      sources: {
+        technetics: ['HL', 'HLDE', 'HN208'],
+      },
+      sourceKind: { technetics: 'helicoflex-manual' },
     },
     {
       id: 'e-w-seal',
@@ -338,6 +397,7 @@
           '9301',
         ],
       },
+      sourceKind: { technetics: 'decoder' },
     },
     {
       id: 'specialty-radial',
@@ -360,7 +420,7 @@
   ];
 
   const FOOTNOTE =
-    'Based on verified official manufacturer catalogs supported in our decoders; Sonkit manufactures full-line resilient metal ring seals across all categories.';
+    'Based on verified official manufacturer catalogs (including Technetics HELICOFLEX® manuals & our 6 OEM decoders); Sonkit manufactures full-line resilient metal ring seals across all categories.';
 
   function oemBrandIds() {
     return BRANDS.filter((b) => b.id !== 'sonkit').map((b) => b.id);
@@ -407,6 +467,7 @@
     BRANDS,
     PRODUCTS,
     FOOTNOTE,
+    TECHNETICS_HELICOFLEX_SERIES,
     oemBrandIds,
     brandCoverageCounts,
     manufacturersForProduct,

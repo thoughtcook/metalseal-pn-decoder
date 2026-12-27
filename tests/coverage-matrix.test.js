@@ -104,7 +104,7 @@ test('matrix brands include Sonkit + all 6 OEM decoders', () => {
   }
 });
 
-test('every covered OEM source code exists in that brand decoder table', () => {
+test('every covered OEM source code exists in that brand decoder or HELICOFLEX catalog table', () => {
   const tables = {
     parker: parkerSealTypes,
     htms: htmsSealDescriptions,
@@ -113,6 +113,7 @@ test('every covered OEM source code exists in that brand decoder table', () => {
     trelleborg: trelleborgTypes,
     eaton: eatonSeries,
   };
+  const helicoflex = matrix.TECHNETICS_HELICOFLEX_SERIES;
 
   for (const product of matrix.PRODUCTS) {
     const sources = product.sources || {};
@@ -123,10 +124,26 @@ test('every covered OEM source code exists in that brand decoder table', () => {
         assert.ok(cell && cell.covered, `${product.id}/${oem}: sources listed but coverage false`);
       }
       for (const code of codes) {
-        assert.ok(
-          Object.prototype.hasOwnProperty.call(tables[oem], code),
-          `${product.id}/${oem}: code "${code}" not in decoder table`
-        );
+        if (oem === 'technetics') {
+          const kind =
+            (product.sourceKind && product.sourceKind.technetics) || 'decoder';
+          if (kind === 'helicoflex-manual') {
+            assert.ok(
+              Object.prototype.hasOwnProperty.call(helicoflex, code),
+              `${product.id}/technetics: HELICOFLEX code "${code}" not in TECHNETICS_HELICOFLEX_SERIES`
+            );
+          } else {
+            assert.ok(
+              Object.prototype.hasOwnProperty.call(tables.technetics, code),
+              `${product.id}/technetics: decoder code "${code}" not in machined-static SERIES`
+            );
+          }
+        } else {
+          assert.ok(
+            Object.prototype.hasOwnProperty.call(tables[oem], code),
+            `${product.id}/${oem}: code "${code}" not in decoder table`
+          );
+        }
       }
       if (cell && cell.covered) {
         assert.ok(
@@ -136,6 +153,55 @@ test('every covered OEM source code exists in that brand decoder table', () => {
       }
     }
   }
+});
+
+test('Technetics HELICOFLEX® rows are present with expected series tags', () => {
+  assert.strictEqual(matrix.PRODUCTS.length, 16);
+
+  const spring = matrix.PRODUCTS.find((p) => p.id === 'c-ring-spring');
+  assert.ok(spring.coverage.technetics.covered);
+  assert.deepStrictEqual(spring.coverage.technetics.tags, ['HN100', 'HN200']);
+
+  const jacketed = matrix.PRODUCTS.find((p) => p.id === 'c-ring-jacketed');
+  assert.strictEqual(jacketed.name, 'Jacketed Spring-Energized C-Ring');
+  assert.ok(jacketed.coverage.technetics.covered);
+  assert.ok(jacketed.coverage.htms.covered);
+  assert.deepStrictEqual(jacketed.coverage.htms.tags, ['JCE']);
+  assert.deepStrictEqual(jacketed.coverage.technetics.tags, [
+    'HN200',
+    'HN208 (2-layer)',
+  ]);
+
+  const hnv = matrix.PRODUCTS.find((p) => p.id === 'c-ring-knife-hnv');
+  assert.ok(hnv);
+  assert.strictEqual(hnv.shortName, 'Knife-Edge HNV');
+  assert.ok(hnv.coverage.sonkit.covered);
+  assert.deepStrictEqual(hnv.coverage.sonkit.tags, ['HNV']);
+  assert.ok(hnv.coverage.technetics.covered);
+  assert.deepStrictEqual(hnv.coverage.technetics.tags, ['HNV 100', 'HNV 200']);
+  for (const oem of ['parker', 'htms', 'garlock', 'trelleborg', 'eaton']) {
+    assert.strictEqual(hnv.coverage[oem].covered, false);
+  }
+
+  const limiter = matrix.PRODUCTS.find((p) => p.id === 'c-ring-limiter');
+  assert.ok(limiter);
+  assert.strictEqual(limiter.shortName, 'Limiter C-Ring');
+  assert.ok(limiter.coverage.sonkit.covered);
+  assert.ok(limiter.coverage.technetics.covered);
+  assert.deepStrictEqual(limiter.coverage.technetics.tags, [
+    'HL',
+    'HLDE',
+    'HN208',
+  ]);
+
+  const tech = matrix.brandCoverageCounts().find((c) => c.id === 'technetics');
+  assert.strictEqual(tech.covered, 5);
+  assert.strictEqual(tech.total, 16);
+  assert.strictEqual(tech.percent, 31);
+
+  const sonkit = matrix.brandCoverageCounts().find((c) => c.id === 'sonkit');
+  assert.strictEqual(sonkit.covered, 16);
+  assert.strictEqual(sonkit.percent, 100);
 });
 
 test('OEM coverage counts match covered product rows', () => {
@@ -156,8 +222,10 @@ test('manufacturersForProduct always includes Sonkit when product exists', () =>
   }
 });
 
-test('footnote documents verified-catalog scope', () => {
+test('footnote documents verified-catalog scope including HELICOFLEX®', () => {
   assert.ok(/verified official manufacturer catalogs/i.test(matrix.FOOTNOTE));
+  assert.ok(/HELICOFLEX/i.test(matrix.FOOTNOTE));
+  assert.ok(/6 OEM decoders/i.test(matrix.FOOTNOTE));
   assert.ok(/Sonkit manufactures full-line/i.test(matrix.FOOTNOTE));
 });
 
