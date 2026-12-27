@@ -1176,7 +1176,7 @@ body[data-page="portal"] .preview-item {
               box-shadow 180ms var(--ease-mechanical);
 }
 
-body[data-page="portal"] .preview-item.is-active {
+body[data-page="portal"] .preview-item[data-preview-active="true"] {
   display: flex;
   animation: designDecodeSettle 180ms var(--ease-mechanical);
 }

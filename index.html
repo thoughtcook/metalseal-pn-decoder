@@ -1618,7 +1618,7 @@
         </div>
     </div>
     <div class="preview-container">
-        <a href="parker.html" class="preview-item parker is-active" data-preview-panel="parker">
+        <a href="parker.html" class="preview-item parker" data-preview-panel="parker" data-preview-active="true">
             <div class="preview-text">
                 <div class="preview-caption">Parker PN Decoder Preview</div>
                 <div class="preview-btn">Launch Decoder</div>
@@ -2241,7 +2241,7 @@
             });
             previewPanels.forEach((panel) => {
                 const active = panel.dataset.previewPanel === brand;
-                panel.classList.toggle('is-active', active);
+                panel.dataset.previewActive = active ? 'true' : 'false';
                 const video = panel.querySelector('video');
                 if (video) {
                     if (active) {
@@ -2267,7 +2267,7 @@
                 entries.forEach((entry) => {
                     const video = entry.target;
                     const panel = video.closest('.preview-item');
-                    const isPanelActive = !panel || panel.classList.contains('is-active');
+                    const isPanelActive = !panel || panel.dataset.previewActive === 'true';
                     if (entry.isIntersecting && isPanelActive) {
                         const playPromise = video.play();
                         if (playPromise && typeof playPromise.catch === 'function') {
