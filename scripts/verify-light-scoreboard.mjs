@@ -122,27 +122,30 @@ async function main() {
         const board = document.querySelector('#brandScoreboard');
         const cell = document.querySelector('.brand-score-cell');
         const digit = document.querySelector('#brandScoreboard .sf-digit');
+        const flapTop = document.querySelector('#brandScoreboard .sf-top');
         const subtitle = document.querySelector('.brand-scoreboard-subtitle');
         const bs = getComputedStyle(board);
         const cs = getComputedStyle(cell);
         const ds = getComputedStyle(digit);
         const ss = subtitle ? getComputedStyle(subtitle) : null;
         return {
-          boardBg: bs.backgroundColor,
+          boardImage: bs.backgroundImage,
           boardBorder: bs.borderTopColor,
-          cellBg: cs.backgroundColor,
+          cellImage: cs.backgroundImage,
           digitColor: ds.color,
+          flapTopImage: flapTop ? getComputedStyle(flapTop).backgroundImage : '',
           subtitleText: subtitle ? subtitle.textContent.trim() : '',
           subtitleColor: ss ? ss.color : '',
           subtitleTransform: ss ? ss.textTransform : '',
           subtitleSize: ss ? parseFloat(ss.fontSize) : 0
         };
       });
-      checks.push(['light scoreboard board bg white-ish', /rgb\(255,\s*255,\s*255\)/.test(theme.boardBg)]);
-      checks.push(['light scoreboard digit color dark slate', /rgb\(15,\s*23,\s*42\)/.test(theme.digitColor)]);
-      checks.push(['brand cell light surface', /rgb\(248,\s*250,\s*252\)/.test(theme.cellBg)]);
+      checks.push(['metallic scoreboard board gradient', /rgb\(228,\s*232,\s*239\).*rgb\(201,\s*210,\s*223\)/.test(theme.boardImage)]);
+      checks.push(['gunmetal digit color off-white', /rgb\(248,\s*250,\s*252\)/.test(theme.digitColor)]);
+      checks.push(['brand cell metallic silver-gray', /rgb\(238,\s*241,\s*246\).*rgb\(223,\s*229,\s*238\)/.test(theme.cellImage)]);
+      checks.push(['gunmetal flap top gradient', /rgb\(78,\s*89,\s*104\).*rgb\(61,\s*71,\s*86\)/.test(theme.flapTopImage)]);
       checks.push(['scoreboard subtitle copy present', theme.subtitleText === "Part numbers we've decoded so far"]);
-      checks.push(['scoreboard subtitle muted slate', /rgb\(100,\s*116,\s*139\)/.test(theme.subtitleColor)]);
+      checks.push(['scoreboard subtitle dark slate', /rgb\(51,\s*65,\s*85\)/.test(theme.subtitleColor)]);
       checks.push(['scoreboard subtitle not all-caps', theme.subtitleTransform === 'none']);
       checks.push(['scoreboard subtitle ~12.5px', theme.subtitleSize >= 12 && theme.subtitleSize <= 13.5]);
 
@@ -208,13 +211,13 @@ async function main() {
         const board = document.querySelector('.decode-counter-board');
         const digit = document.querySelector('#decodeCounterValue .sf-digit');
         return {
-          boardBg: getComputedStyle(board).backgroundColor,
+          boardImage: getComputedStyle(board).backgroundImage,
           digitColor: getComputedStyle(digit).color,
           seamTop: getComputedStyle(document.querySelector('.sf-bottom .sf-char')).top
         };
       });
-      checks.push(['parker counter board white', /rgb\(255,\s*255,\s*255\)/.test(counterTheme.boardBg)]);
-      checks.push(['parker digit dark slate', /rgb\(15,\s*23,\s*42\)/.test(counterTheme.digitColor)]);
+      checks.push(['parker counter board metallic gray', /rgb\(228,\s*232,\s*239\).*rgb\(201,\s*210,\s*223\)/.test(counterTheme.boardImage)]);
+      checks.push(['parker digit off-white on gunmetal', /rgb\(248,\s*250,\s*252\)/.test(counterTheme.digitColor)]);
       checks.push(['parker flap half-offset preserved', counterTheme.seamTop === '-18px' || String(counterTheme.seamTop).includes('-')]);
 
       const file = path.join(OUT, 'light-parker-counter-desktop.png');

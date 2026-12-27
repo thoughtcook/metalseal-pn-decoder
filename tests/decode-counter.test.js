@@ -176,7 +176,7 @@ async function run() {
     var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'decode-counter.js'), 'utf8');
     assert.ok(src.includes('brand-scoreboard-subtitle'), 'missing subtitle class');
     assert.ok(src.includes("Part numbers we've decoded so far"), 'missing English subtitle copy');
-    assert.ok(src.includes('color:#64748b'), 'missing muted slate subtitle color');
+    assert.ok(src.includes('color:#334155'), 'missing dark-slate subtitle color for metallic panel');
     assert.ok(src.includes('font-size:12.5px'), 'missing ~12.5px subtitle size');
     assert.ok(src.includes('text-transform:none'), 'subtitle must not inherit all-caps');
   });
@@ -388,15 +388,19 @@ async function run() {
     assert.strictEqual(store.has('parker:D'), true);
   });
 
-  await test('light theme flap styles are injected (white board + slate digits)', function () {
+  await test('brushed metallic scoreboard styles are injected (gunmetal flaps + silver panel)', function () {
     var fs = require('fs');
     var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'decode-counter.js'), 'utf8');
-    assert.ok(src.includes("background:#ffffff"), 'missing white scoreboard background');
-    assert.ok(src.includes('border:1px solid #e2e8f0'), 'missing light slate border');
-    assert.ok(src.includes('color:#0f172a'), 'missing dark slate digit color');
+    assert.ok(src.includes('linear-gradient(180deg,#e4e8ef 0%,#d5dce6 52%,#c9d2df 100%)'), 'missing brushed metal panel gradient');
+    assert.ok(src.includes('border:1px solid #aeb8c7'), 'missing machined metallic border');
+    assert.ok(src.includes('inset 0 1px 0 rgba(255,255,255,0.75)'), 'missing specular inner highlight');
+    assert.ok(src.includes('linear-gradient(180deg,#4e5968 0%,#3d4756 100%)'), 'missing gunmetal top flap');
+    assert.ok(src.includes('linear-gradient(180deg,#36404e 0%,#455060 100%)'), 'missing gunmetal bottom flap');
+    assert.ok(src.includes('color:#f8fafc'), 'missing off-white digit color');
+    assert.ok(src.includes('rgba(15,23,42,0.55)'), 'missing hinge crease');
     assert.ok(src.includes('top:calc(var(--sf-h) / -2)'), 'missing fixed H/-2 flap alignment');
-    assert.ok(src.includes('background:#f8fafc'), 'missing light brand cell surface');
-    assert.ok(!/#1e293b/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), 'dark slate board color still present');
+    assert.ok(src.includes('linear-gradient(180deg,#eef1f6 0%,#dfe5ee 100%)'), 'missing metallic brand cell surface');
+    assert.ok(src.includes('color:#1e293b'), 'missing dark-slate label typography');
   });
 
   await test('index.html Eaton Launch Decoder has brand btn-select styling', function () {
