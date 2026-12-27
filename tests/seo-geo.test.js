@@ -160,7 +160,7 @@ test('robots.txt allows bots and declares sitemap', () => {
   assert.ok(txt.includes('Sitemap: https://www.metalseal-pn-decoder.com/sitemap.xml'));
 });
 
-test('sitemap.xml lists all seven URLs with lastmod 2026-12-26', () => {
+test('sitemap.xml lists core decoder URLs with lastmod 2026-12-27', () => {
   const xml = read('sitemap.xml');
   for (const loc of [
     'https://www.metalseal-pn-decoder.com/',
@@ -170,10 +170,11 @@ test('sitemap.xml lists all seven URLs with lastmod 2026-12-26', () => {
     'https://www.metalseal-pn-decoder.com/garlock.html',
     'https://www.metalseal-pn-decoder.com/trelleborg.html',
     'https://www.metalseal-pn-decoder.com/eaton.html',
+    'https://www.metalseal-pn-decoder.com/guides/',
   ]) {
     assert.ok(xml.includes(`<loc>${loc}</loc>`), `Missing ${loc}`);
   }
-  assert.ok(xml.includes('<lastmod>2026-12-26</lastmod>'));
+  assert.ok(xml.includes('<lastmod>2026-12-27</lastmod>'));
 });
 
 test('llms.txt indexes all brand decoders and verified examples', () => {

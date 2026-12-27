@@ -1359,3 +1359,32 @@ body[data-page="portal"] .btn-submit-comment:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Compact Related Guides bar on OEM decoder pages */
+.related-guides-bar {
+  max-width: 960px;
+  margin: 0.75rem auto 1rem;
+  padding: 0.65rem 1rem;
+  background: var(--sonkit-bg);
+  border: 1px solid var(--sonkit-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+.related-guides-bar strong {
+  color: var(--sonkit-primary);
+  margin-right: 0.35rem;
+}
+.related-guides-bar a {
+  color: var(--sonkit-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.related-guides-bar a:hover {
+  text-decoration: underline;
+}
+.related-guides-bar .sep {
+  color: var(--border-strong);
+  margin: 0 0.35rem;
+}
