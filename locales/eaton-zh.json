@@ -34,11 +34,11 @@
   "flagUnavailableDash": "自由高度/短划号组合未列入表（***）",
   "unitMetric": "公制",
   "unitImperial": "英制",
-  "btnConvertSonkit": "转换为 Sonkit 料号",
+  "btnConvertSonkit": "Sonkit 交叉对照",
   "sonkitUnmappedPrefix": "请向 Sonkit 确认：",
   "sonkitCustomNote": "定制/非标准 Sonkit 对应料号 — 请将解码规格发送给工程进行对照",
   "btnExportPDF": "导出 PDF",
-  "btnSendInquiry": "发送询价",
+  "btnSendInquiry": "申请 Sonkit 报价 / 工程核对",
   "inquiryModalTitle": "发送询价",
   "labelPartNumbers": "料号与数量",
   "placeholderPartNumber": "料号",
@@ -62,5 +62,6 @@
   "labelFamily": "产品系列",
   "flagUndefined": "TF100-35D 材料表未定义（请向 Eaton 确认）",
   "flagUnlisted": "未列入目录表",
-  "warnMaterial": "材料代码需向 Eaton 确认。"
+  "warnMaterial": "材料代码需向 Eaton 确认。",
+  "sonkitXrefLabel": "Sonkit 交叉对照 · 建议等效件"
 }

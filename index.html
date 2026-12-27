@@ -90,6 +90,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="css/sonkit-common.css">
 
     <style>
         :root {
@@ -164,7 +165,355 @@
         }
 
         .hero h1 { margin: 0; font-size: 2.5rem; font-weight: 300; }
-        .hero p { margin-top: 10px; font-size: 1.2rem; opacity: 0.9; }
+        .hero > p { margin-top: 10px; font-size: 1.2rem; opacity: 0.9; }
+
+        /* --- Coverage Dashboard --- */
+        .coverage-dashboard {
+            margin: 3.5rem 0 1rem;
+            padding: 2.25rem 1.5rem 2rem;
+            background:
+                linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%),
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(120, 130, 140, 0.04) 0 2px,
+                    transparent 2px 8px
+                );
+            border: 1px solid #d8dde3;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(44, 62, 80, 0.06);
+        }
+
+        .coverage-dashboard .dash-eyebrow {
+            margin: 0 0 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #0f766e;
+        }
+
+        .coverage-dashboard h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .coverage-dashboard .dash-lead {
+            margin: 0 0 1.5rem;
+            max-width: 48rem;
+            color: #4b5563;
+            font-size: 0.98rem;
+            line-height: 1.55;
+        }
+
+        .coverage-table-wrap {
+            overflow-x: auto;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        table.coverage-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 820px;
+            font-size: 0.82rem;
+        }
+
+        table.coverage-matrix th,
+        table.coverage-matrix td {
+            padding: 0.65rem 0.55rem;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        table.coverage-matrix thead th {
+            background: linear-gradient(180deg, #374151 0%, #4b5563 100%);
+            color: #f9fafb;
+            font-weight: 600;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        table.coverage-matrix thead th a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        table.coverage-matrix thead th a:hover {
+            text-decoration: underline;
+        }
+
+        table.coverage-matrix thead th.brand-sonkit {
+            background: linear-gradient(180deg, #0f766e 0%, #0d9488 100%);
+        }
+
+        table.coverage-matrix tbody th {
+            text-align: left;
+            font-weight: 600;
+            color: #1f2937;
+            background: #f9fafb;
+            white-space: nowrap;
+            padding-left: 0.85rem;
+        }
+
+        table.coverage-matrix tbody tr:hover td,
+        table.coverage-matrix tbody tr:hover th {
+            background: #f3f4f6;
+        }
+
+        table.coverage-matrix td.sonkit-col {
+            background: rgba(15, 118, 110, 0.06);
+        }
+
+        .coverage-full-badge {
+            display: inline-block;
+            margin-left: 0.35rem;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #fff;
+            background: #134e4a;
+            border-radius: 3px;
+            vertical-align: middle;
+        }
+
+        .cov-check {
+            display: inline-block;
+            color: #059669;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .cov-check.cov-sonkit {
+            color: #0f766e;
+            font-size: 1.1rem;
+        }
+
+        .cov-tags {
+            display: block;
+            margin-top: 0.15rem;
+            font-size: 0.68rem;
+            color: #6b7280;
+            line-height: 1.25;
+        }
+
+        .cov-empty {
+            color: #d1d5db;
+            font-weight: 500;
+        }
+
+        .coverage-footnote {
+            margin: 0 0 1.75rem;
+            font-size: 0.78rem;
+            color: #6b7280;
+            font-style: italic;
+            line-height: 1.45;
+        }
+
+        .coverage-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .chart-panel {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 1.1rem 1rem 1.2rem;
+        }
+
+        .chart-panel h3 {
+            margin: 0 0 0.35rem;
+            font-size: 1rem;
+            color: #1f2937;
+        }
+
+        .chart-panel .chart-sub {
+            margin: 0 0 0.9rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        .chart-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-center-label {
+            font-size: 15px;
+            font-weight: 700;
+            fill: #0f766e;
+        }
+
+        .donut-center-sub {
+            font-size: 12px;
+            fill: #6b7280;
+        }
+
+        .coverage-legend {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .coverage-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.28rem 0;
+            font-size: 0.78rem;
+            color: #374151;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .coverage-legend-item.is-sonkit {
+            font-weight: 700;
+            color: #0f766e;
+        }
+
+        .coverage-legend-item .swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .coverage-legend-item .legend-name {
+            flex: 1;
+        }
+
+        .coverage-legend-item .legend-count {
+            color: #6b7280;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .coverage-legend-item .legend-tags {
+            color: #6b7280;
+            font-size: 0.7rem;
+        }
+
+        .coverage-pct {
+            color: #6b7280;
+            font-size: 0.72rem;
+        }
+
+        .product-type-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .product-type-pill {
+            appearance: none;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: #374151;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .product-type-pill:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+
+        .product-type-pill.is-active {
+            background: #0f766e;
+            border-color: #0f766e;
+            color: #fff;
+        }
+
+        #productSupportTitle {
+            margin: 0 0 0.65rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0f766e;
+            text-align: center;
+        }
+
+        .why-sonkit-strip {
+            margin-top: 1.75rem;
+            padding: 1.35rem 1.25rem;
+            background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #115e59 100%);
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        .why-sonkit-strip h3 {
+            margin: 0 0 0.85rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .why-sonkit-points {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .why-sonkit-points article {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 0.85rem 0.9rem;
+        }
+
+        .why-sonkit-points strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-size: 0.88rem;
+        }
+
+        .why-sonkit-points p {
+            margin: 0;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            opacity: 0.92;
+        }
+
+        .why-sonkit-cta {
+            display: inline-block;
+            padding: 0.7rem 1.25rem;
+            background: #fff;
+            color: #0f766e;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 6px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .why-sonkit-cta:hover {
+            background: #f0fdfa;
+        }
+
+        @media (max-width: 900px) {
+            .coverage-charts {
+                grid-template-columns: 1fr;
+            }
+
+            .why-sonkit-points {
+                grid-template-columns: 1fr;
+            }
+        }
 
         /* --- Brand Selection Grid --- */
         .container {
@@ -445,6 +794,15 @@
         .preview-item.trelleborg .preview-btn {
             background: var(--trelleborg-indigo);
             color: #fff;
+        }
+
+        .preview-item.eaton .preview-btn {
+            background: var(--eaton-blue);
+            color: #fff;
+        }
+
+        .preview-item.eaton .preview-btn:hover {
+            background: #004a94;
         }
 
         .preview-btn:hover {
@@ -1051,6 +1409,7 @@
 <div class="hero">
     <h1>Decode Industrial Metal Seal Specifications</h1>
     <p>The universal tool for engineers to verify dimensions, materials, and performance data.</p>
+    <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
 </div>
 
 <!-- Brand Selection (Decoder) -->
@@ -1113,6 +1472,56 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
     </div>
+
+    <!-- Metal Ring Seal Product Coverage Dashboard -->
+    <section class="coverage-dashboard" id="coverage-dashboard" aria-labelledby="coverage-dashboard-title">
+        <p class="dash-eyebrow">Cross-Reference Factory View</p>
+        <h2 id="coverage-dashboard-title">Metal Ring Seal Product Coverage Dashboard</h2>
+        <p class="dash-lead">Compare verified decoder catalog coverage across OEM brands. Sonkit manufactures full-line resilient metal ring seals — the one-stop factory for engineering cross-reference.</p>
+
+        <div class="coverage-table-wrap" id="coverageMatrixTable" role="region" aria-label="Product coverage comparison matrix"></div>
+        <p class="coverage-footnote" id="coverageFootnote"></p>
+
+        <div class="coverage-charts">
+            <div class="chart-panel">
+                <h3>Brand Coverage Comparison</h3>
+                <p class="chart-sub">Share of metal ring seal product types covered in each verified decoder catalog. Sonkit = 100% full-line.</p>
+                <div class="chart-layout">
+                    <div id="brandCoverageChart"></div>
+                    <ul class="coverage-legend" id="brandCoverageLegend"></ul>
+                </div>
+            </div>
+            <div class="chart-panel">
+                <h3>Per-Product Manufacturer Support</h3>
+                <p class="chart-sub">Select a metal seal type to see which manufacturers support it in our verified catalogs (Sonkit always included).</p>
+                <div class="product-type-pills" id="productTypePills" role="tablist" aria-label="Product type filters"></div>
+                <p id="productSupportTitle"></p>
+                <div class="chart-layout">
+                    <div id="productSupportChart"></div>
+                    <ul class="coverage-legend" id="productSupportLegend"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="why-sonkit-strip">
+            <h3>Why Cross-Reference with Sonkit?</h3>
+            <div class="why-sonkit-points">
+                <article>
+                    <strong>Direct factory manufacturing</strong>
+                    <p>Full-line resilient metal ring seals produced in-house — not a trading desk.</p>
+                </article>
+                <article>
+                    <strong>Fast lead time &amp; custom builds</strong>
+                    <p>Non-standard sizes, materials, and coatings with responsive engineering support.</p>
+                </article>
+                <article>
+                    <strong>Free engineering verification</strong>
+                    <p>Groove dimensions and operating-condition cross-check before you commit to production.</p>
+                </article>
+            </div>
+            <a class="why-sonkit-cta" href="mailto:johnny@sonkit.cn?subject=Sonkit%20Quote%20%2F%20Engineering%20Cross-Check">Request a Quote / Engineering Cross-Check</a>
+        </div>
+    </section>
 </div>
 
 <!-- Features Section -->
@@ -1383,22 +1792,34 @@
     </div>
 </section>
 
-<footer>
-    <div class="footer-links">
-        <a href="https://github.com/thoughtcook/metalseal-pn-decoder" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:johnny@sonkit.cn">Contact</a>
+<footer class="site-legal-footer">
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="https://github.com/thoughtcook/metalseal-pn-decoder" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a>
+            <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:johnny@sonkit.cn">Contact</a>
+        </div>
+        <div class="legal-disclaimer">
+            <h3>Trademark &amp; Engineering Cross-Reference Disclaimer</h3>
+            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, or Eaton.</p>
+            <p>All brand names, trademarks, and series designations are the property of their respective owners and are used solely for identification and cross-reference purposes (nominative fair use).</p>
+            <p>Decoded outputs and Sonkit cross-reference part numbers are <strong>Suggested Equivalents</strong> for engineering reference only — not guaranteed drop-in replacements. Final seal selection, groove dimensions, materials, and certifications (aerospace, nuclear, high-pressure, etc.) must be verified against engineering drawings and actual operating conditions.</p>
+        </div>
+        <p class="footer-copy">&copy; <span id="current-year"></span> MetalSeal PN Decoder · Independent tool by Sonkit Sealing · Open Source Project</p>
     </div>
-    <p>
-        &copy; <span id="current-year"></span> MetalSeal PN Decoder. Open Source Project.<br>
-        Disclaimer: This tool is for reference only. Always consult official manufacturer catalogs for critical engineering decisions.
-    </p>
 </footer>
 
 <script src="js/decode-counter.js"></script>
+<script src="js/coverage-matrix.js"></script>
+<script src="js/coverage-dashboard.js"></script>
 <script>
     // Set dynamic year in footer
     document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    if (typeof CoverageDashboard !== 'undefined') {
+        CoverageDashboard.mount('#coverage-dashboard');
+    }
 
     // Unified multi-brand split-flap scoreboard (data-driven brand list in DecodeCounter.BRAND_SCOREBOARD)
     if (typeof DecodeCounter !== 'undefined' && DecodeCounter.mountBrandScoreboard) {

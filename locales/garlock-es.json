@@ -31,10 +31,10 @@
   "warnCoating": "Código de revestimiento no listado en MOR 4 — contacte a ingeniería.",
   "unitMetric": "Métrico",
   "unitImperial": "Imperial",
-  "btnConvertSonkit": "Convertir a Sonkit PN",
+  "btnConvertSonkit": "Referencia cruzada Sonkit",
   "sonkitUnmappedPrefix": "Confirme con Sonkit:",
   "btnExportPDF": "Exportar PDF",
-  "btnSendInquiry": "Enviar consulta",
+  "btnSendInquiry": "Solicitar cotización Sonkit / verificación técnica",
   "inquiryModalTitle": "Enviar consulta",
   "labelPartNumbers": "Números de parte y cantidades",
   "placeholderPartNumber": "Número de parte",
@@ -53,5 +53,6 @@
   "placeholderPhone": "+34 600 000 000",
   "btnCancel": "Cancelar",
   "btnSubmit": "Enviar consulta",
-  "decodeCounterLabel": "Números de pieza decodificados:"
+  "decodeCounterLabel": "Números de pieza decodificados:",
+  "sonkitXrefLabel": "Referencia cruzada Sonkit · Equivalente sugerido"
 }

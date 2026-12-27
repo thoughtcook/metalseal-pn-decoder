@@ -44,9 +44,9 @@
   "standard": "Standard",
   "codeNotFound": "Code '%s' not found in %smm section standard table.",
   "wallCodeNotFound": "Code '%s' not found in %smm section standard table.",
-  "btnConvertSonkit": "Convert to Sonkit PN",
+  "btnConvertSonkit": "Sonkit Cross-Reference",
   "btnExportPDF": "Export PDF",
-  "btnSendInquiry": "Send Inquiry",
+  "btnSendInquiry": "Request Sonkit Quote / Engineering Cross-Check",
   "inquiryModalTitle": "Send Inquiry",
   "labelPartNumbers": "Part Numbers & Quantities",
   "placeholderPartNumber": "Part Number",
@@ -65,5 +65,6 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Cancel",
   "btnSubmit": "Submit Inquiry",
-  "decodeCounterLabel": "Part numbers decoded:"
+  "decodeCounterLabel": "Part numbers decoded:",
+  "sonkitXrefLabel": "Sonkit Cross-Reference · Suggested Equivalent"
 }

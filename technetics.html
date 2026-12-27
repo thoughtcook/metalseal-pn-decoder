@@ -557,6 +557,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/technetics-decoder.js"></script>
     <script src="js/decode-counter.js"></script>
+    <link rel="stylesheet" href="css/sonkit-common.css">
 </head>
 <body data-translation-file="technetics">
 
@@ -579,6 +580,7 @@
     <div class="hero">
         <h1 data-i18n="pageTitle">Technetics Machined Static Metal Seals Decoder</h1>
         <p data-i18n="pageSubtitle">Decode Series 1100, 8100, 9100, 9200, and 9300 part numbers from the official catalog</p>
+        <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
     </div>
 
     <div id="language-switcher">
@@ -705,13 +707,14 @@
                 </div>
 
                 <div class="action-buttons">
+                    <p class="sonkit-xref-label">Sonkit Cross-Reference · Suggested Equivalent</p>
                     <button type="button" class="btn-action btn-export-pdf" onclick="exportToPDF()">
                         <span>📄</span>
                         <span data-i18n="btnExportPDF">Export PDF</span>
                     </button>
-                    <button type="button" class="btn-action btn-send-inquiry" onclick="openInquiryModal()">
+                    <button type="button" class="btn-action btn-send-inquiry btn-sonkit-quote" onclick="openInquiryModal()">
                         <span>✉️</span>
-                        <span data-i18n="btnSendInquiry">Send Inquiry</span>
+                        <span data-i18n="btnSendInquiry">Request Sonkit Quote / Engineering Cross-Check</span>
                     </button>
                 </div>
             </div>
@@ -1195,5 +1198,28 @@
     })();
 </script>
 <script src="i18n.js"></script>
+
+<footer class="site-legal-footer">
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a>
+            <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:johnny@sonkit.cn">Contact</a>
+        </div>
+        <div class="legal-disclaimer">
+            <h3>Trademark &amp; Engineering Cross-Reference Disclaimer</h3>
+            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, or Eaton.</p>
+            <p>All brand names, trademarks, and series designations are the property of their respective owners and are used solely for identification and cross-reference purposes (nominative fair use).</p>
+            <p>Decoded outputs and Sonkit cross-reference part numbers are <strong>Suggested Equivalents</strong> for engineering reference only — not guaranteed drop-in replacements. Final seal selection, groove dimensions, materials, and certifications (aerospace, nuclear, high-pressure, etc.) must be verified against engineering drawings and actual operating conditions.</p>
+        </div>
+        <p class="footer-copy">© <span class="footer-year"></span> MetalSeal PN Decoder · Independent tool by Sonkit Sealing</p>
+    </div>
+</footer>
+<script>
+  document.querySelectorAll('.footer-year').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+</script>
 </body>
 </html>

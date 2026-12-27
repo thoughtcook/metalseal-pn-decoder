@@ -34,11 +34,11 @@
   "flagUnavailableDash": "Free-height / dash combination not tabulated (***)",
   "unitMetric": "Metric",
   "unitImperial": "Imperial",
-  "btnConvertSonkit": "Convert to Sonkit PN",
+  "btnConvertSonkit": "Sonkit Cross-Reference",
   "sonkitUnmappedPrefix": "Confirm with Sonkit:",
   "sonkitCustomNote": "Custom / non-standard Sonkit equivalent — send decoded spec for engineering cross-reference",
   "btnExportPDF": "Export PDF",
-  "btnSendInquiry": "Send Inquiry",
+  "btnSendInquiry": "Request Sonkit Quote / Engineering Cross-Check",
   "inquiryModalTitle": "Send Inquiry",
   "labelPartNumbers": "Part Numbers & Quantities",
   "placeholderPartNumber": "Part Number",
@@ -62,5 +62,6 @@
   "labelFamily": "Product Family",
   "flagUndefined": "Not defined in TF100-35D material table (confirm with Eaton)",
   "flagUnlisted": "Not listed in catalog table",
-  "warnMaterial": "Material code needs confirmation with Eaton."
+  "warnMaterial": "Material code needs confirmation with Eaton.",
+  "sonkitXrefLabel": "Sonkit Cross-Reference · Suggested Equivalent"
 }

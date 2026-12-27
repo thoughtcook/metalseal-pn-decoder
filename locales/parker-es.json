@@ -52,9 +52,9 @@
   "ventedHighPressure": "Ventilado (alta presión)",
   "nonVentedBlind": "No ventilado (ciego/plano)",
   "standard": "Estándar",
-  "btnConvertSonkit": "Convertir a Sonkit PN",
+  "btnConvertSonkit": "Referencia cruzada Sonkit",
   "btnExportPDF": "Exportar PDF",
-  "btnSendInquiry": "Enviar consulta",
+  "btnSendInquiry": "Solicitar cotización Sonkit / verificación técnica",
   "inquiryModalTitle": "Enviar consulta",
   "labelPartNumbers": "Números de pieza y cantidades",
   "placeholderPartNumber": "Número de pieza",
@@ -73,5 +73,6 @@
   "placeholderPhone": "+34 xxx xxx xxx",
   "btnCancel": "Cancelar",
   "btnSubmit": "Enviar consulta",
-  "decodeCounterLabel": "Números de pieza decodificados:"
+  "decodeCounterLabel": "Números de pieza decodificados:",
+  "sonkitXrefLabel": "Referencia cruzada Sonkit · Equivalente sugerido"
 }

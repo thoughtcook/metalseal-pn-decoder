@@ -31,10 +31,10 @@
   "warnCoating": "Coating code is not listed in MOR 4 — contact engineering.",
   "unitMetric": "Metric",
   "unitImperial": "Imperial",
-  "btnConvertSonkit": "Convert to Sonkit PN",
+  "btnConvertSonkit": "Sonkit Cross-Reference",
   "sonkitUnmappedPrefix": "Confirm with Sonkit:",
   "btnExportPDF": "Export PDF",
-  "btnSendInquiry": "Send Inquiry",
+  "btnSendInquiry": "Request Sonkit Quote / Engineering Cross-Check",
   "inquiryModalTitle": "Send Inquiry",
   "labelPartNumbers": "Part Numbers & Quantities",
   "placeholderPartNumber": "Part Number",
@@ -53,5 +53,6 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Cancel",
   "btnSubmit": "Submit Inquiry",
-  "decodeCounterLabel": "Part numbers decoded:"
+  "decodeCounterLabel": "Part numbers decoded:",
+  "sonkitXrefLabel": "Sonkit Cross-Reference · Suggested Equivalent"
 }

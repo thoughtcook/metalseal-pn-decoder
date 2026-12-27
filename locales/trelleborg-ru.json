@@ -36,10 +36,10 @@
   "warnTreatment": "Примечание по обработке/материалу — подтвердите в Customer Solution Center.",
   "unitMetric": "Метрическая",
   "unitImperial": "Дюймовая",
-  "btnConvertSonkit": "Преобразовать в Sonkit PN",
+  "btnConvertSonkit": "Перекрёстная ссылка Sonkit",
   "sonkitUnmappedPrefix": "Подтвердите с Sonkit:",
   "btnExportPDF": "Экспорт PDF",
-  "btnSendInquiry": "Отправить запрос",
+  "btnSendInquiry": "Запрос КП Sonkit / инженерная проверка",
   "inquiryModalTitle": "Отправить запрос",
   "labelPartNumbers": "Артикулы и количества",
   "placeholderPartNumber": "Артикул",
@@ -58,5 +58,6 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Отмена",
   "btnSubmit": "Отправить запрос",
-  "decodeCounterLabel": "Расшифровано номеров:"
+  "decodeCounterLabel": "Расшифровано номеров:",
+  "sonkitXrefLabel": "Перекрёстная ссылка Sonkit · Предлагаемый аналог"
 }

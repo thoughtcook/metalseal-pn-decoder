@@ -36,10 +36,10 @@
   "warnTreatment": "Nota de tratamiento/material — confirme con Customer Solution Center.",
   "unitMetric": "Métrico",
   "unitImperial": "Imperial",
-  "btnConvertSonkit": "Convertir a Sonkit PN",
+  "btnConvertSonkit": "Referencia cruzada Sonkit",
   "sonkitUnmappedPrefix": "Confirmar con Sonkit:",
   "btnExportPDF": "Exportar PDF",
-  "btnSendInquiry": "Enviar consulta",
+  "btnSendInquiry": "Solicitar cotización Sonkit / verificación técnica",
   "inquiryModalTitle": "Enviar consulta",
   "labelPartNumbers": "Números de parte y cantidades",
   "placeholderPartNumber": "Número de parte",
@@ -58,5 +58,6 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Cancelar",
   "btnSubmit": "Enviar consulta",
-  "decodeCounterLabel": "Números de pieza decodificados:"
+  "decodeCounterLabel": "Números de pieza decodificados:",
+  "sonkitXrefLabel": "Referencia cruzada Sonkit · Equivalente sugerido"
 }

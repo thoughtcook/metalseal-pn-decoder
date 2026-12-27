@@ -39,7 +39,7 @@
   "unitMetric": "Метрическая",
   "unitImperial": "Дюймовая",
   "btnExportPDF": "Экспорт PDF",
-  "btnSendInquiry": "Отправить запрос",
+  "btnSendInquiry": "Запрос КП Sonkit / инженерная проверка",
   "inquiryModalTitle": "Отправить запрос",
   "labelPartNumbers": "Номера деталей и количество",
   "placeholderPartNumber": "Номер детали",
@@ -58,5 +58,7 @@
   "placeholderPhone": "+1 234 567 8900",
   "btnCancel": "Отмена",
   "btnSubmit": "Отправить",
-  "decodeCounterLabel": "Расшифровано номеров:"
+  "decodeCounterLabel": "Расшифровано номеров:",
+  "btnConvertSonkit": "Перекрёстная ссылка Sonkit",
+  "sonkitXrefLabel": "Перекрёстная ссылка Sonkit · Предлагаемый аналог"
 }

@@ -44,9 +44,9 @@
   "standard": "Standard",
   "codeNotFound": "Code '%s' non trouvé dans la table standard de section %smm.",
   "wallCodeNotFound": "Code '%s' non trouvé dans la table standard de section %smm.",
-  "btnConvertSonkit": "Convertir en Sonkit PN",
+  "btnConvertSonkit": "Référence croisée Sonkit",
   "btnExportPDF": "Exporter PDF",
-  "btnSendInquiry": "Envoyer une demande",
+  "btnSendInquiry": "Demande de devis Sonkit / vérification technique",
   "inquiryModalTitle": "Envoyer une demande",
   "labelPartNumbers": "Numéros de pièce et quantités",
   "placeholderPartNumber": "Numéro de pièce",
@@ -65,5 +65,6 @@
   "placeholderPhone": "+33 x xx xx xx xx",
   "btnCancel": "Annuler",
   "btnSubmit": "Soumettre",
-  "decodeCounterLabel": "Numéros décodés :"
+  "decodeCounterLabel": "Numéros décodés :",
+  "sonkitXrefLabel": "Référence croisée Sonkit · Équivalent suggéré"
 }

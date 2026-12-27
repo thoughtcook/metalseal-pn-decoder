@@ -44,9 +44,9 @@
   "standard": "标准",
   "codeNotFound": "代码 '%s' 未在 %smm 截面标准表中找到。",
   "wallCodeNotFound": "代码 '%s' 未在 %smm 截面标准表中找到。",
-  "btnConvertSonkit": "转换为 Sonkit 料号",
+  "btnConvertSonkit": "Sonkit 交叉对照",
   "btnExportPDF": "导出PDF",
-  "btnSendInquiry": "发送询价",
+  "btnSendInquiry": "申请 Sonkit 报价 / 工程核对",
   "inquiryModalTitle": "发送询价",
   "labelPartNumbers": "零件号与数量",
   "placeholderPartNumber": "零件号",
@@ -65,5 +65,6 @@
   "placeholderPhone": "+86 138 0000 0000",
   "btnCancel": "取消",
   "btnSubmit": "提交询价",
-  "decodeCounterLabel": "已解读型号数："
+  "decodeCounterLabel": "已解读型号数：",
+  "sonkitXrefLabel": "Sonkit 交叉对照 · 建议等效件"
 }

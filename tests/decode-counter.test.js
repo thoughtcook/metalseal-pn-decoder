@@ -415,6 +415,51 @@ async function run() {
     assert.ok(eatonCard.includes('Launch Decoder'), 'Eaton card missing Launch Decoder label');
   });
 
+  await test('index.html all Launch Decoder pills are styled (cards + preview sections)', function () {
+    var fs = require('fs');
+    var html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    var cardBrands = [
+      { cls: 'parker', varName: '--parker-gold' },
+      { cls: 'htms', varName: '--htms-blue' },
+      { cls: 'tech', varName: '--technetics-red' },
+      { cls: 'garlock', varName: '--garlock-emerald' },
+      { cls: 'trelleborg', varName: '--trelleborg-indigo' },
+      { cls: 'eaton', varName: '--eaton-blue' }
+    ];
+    var previewBrands = [
+      { cls: 'parker', varName: '--parker-gold' },
+      { cls: 'htms', varName: '--htms-blue' },
+      { cls: 'tech', varName: '--technetics-red' },
+      { cls: 'garlock', varName: '--garlock-emerald' },
+      { cls: 'trelleborg', varName: '--trelleborg-indigo' },
+      { cls: 'eaton', varName: '--eaton-blue' }
+    ];
+
+    assert.ok(/\.btn-select\s*\{[^}]*border-radius:\s*50px/.test(html) || /\.btn-select\s*\{[^}]*padding:/.test(html), 'btn-select base pill style missing');
+    assert.ok(/\.preview-btn\s*\{[^}]*border-radius:\s*50px/.test(html), 'preview-btn pill border-radius missing');
+
+    cardBrands.forEach(function (b) {
+      var cardRe = new RegExp('class="brand-card ' + b.cls + '"');
+      assert.ok(cardRe.test(html), 'missing brand card .' + b.cls);
+      var styleRe = new RegExp('\\.' + b.cls + '\\s+\\.btn-select\\s*\\{[^}]*background:\\s*var\\(' + b.varName + '\\)');
+      assert.ok(styleRe.test(html), 'missing card pill color for .' + b.cls);
+    });
+
+    previewBrands.forEach(function (b) {
+      var itemRe = new RegExp('class="preview-item ' + b.cls + '"');
+      assert.ok(itemRe.test(html), 'missing preview-item .' + b.cls);
+      var styleRe = new RegExp(
+        '\\.preview-item\\.' + b.cls + '\\s+\\.preview-btn\\s*\\{[^}]*background:\\s*var\\(' + b.varName + '\\)'
+      );
+      assert.ok(styleRe.test(html), 'missing preview pill color for .' + b.cls);
+      var chunkStart = html.indexOf('class="preview-item ' + b.cls + '"');
+      assert.ok(chunkStart >= 0, 'preview chunk not found for ' + b.cls);
+      var chunk = html.slice(chunkStart, chunkStart + 900);
+      assert.ok(chunk.includes('class="preview-btn"'), b.cls + ' preview missing preview-btn class');
+      assert.ok(chunk.includes('Launch Decoder'), b.cls + ' preview missing Launch Decoder label');
+    });
+  });
+
   await test('graceful offline/error fallback keeps decoder usable', async function () {
     var errors = [];
     var counter = DecodeCounter.createDecodeCounter({
