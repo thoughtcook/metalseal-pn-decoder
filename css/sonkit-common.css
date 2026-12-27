@@ -97,6 +97,14 @@ body[data-translation-file="eaton"] {
   --brand-on-fill: #FFFFFF;
 }
 
+body[data-translation-file="jetseal"] {
+  --brand-accent: #4B5563;
+  --brand-hover: #374151;
+  --brand-text: #374151;
+  --brand-surface: #F3F4F6;
+  --brand-on-fill: #FFFFFF;
+}
+
 /* --------------------------------------------------------------------------
    Base & Accessibility Floor
    -------------------------------------------------------------------------- */

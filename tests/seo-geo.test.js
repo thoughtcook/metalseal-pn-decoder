@@ -10,6 +10,7 @@ const { decodeTechnetics } = require('../js/technetics-decoder.js');
 const { decodeGarlock } = require('../js/garlock-decoder.js');
 const { decodeTrelleborg } = require('../js/trelleborg-decoder.js');
 const { decodeEaton } = require('../js/eaton-decoder.js');
+const { decodeJetseal } = require('../js/jetseal-decoder.js');
 
 let passed = 0;
 let failed = 0;
@@ -87,6 +88,7 @@ function extractWorkedExampleCodes(html, brand) {
     if (brand === 'garlock' && /^U[0-9A-X]/i.test(v)) codes.add(v);
     if (brand === 'trelleborg' && /^M[OC][TVWXY]/i.test(v)) codes.add(v);
     if (brand === 'eaton' && /^(61|62|63|66|67|68|69|80).+-\d{4}-C$/i.test(v)) codes.add(v);
+    if (brand === 'jetseal' && /^J[A-Z]{2}\s?\d{5}-/i.test(v)) codes.add(v);
   }
   return [...codes];
 }
@@ -170,6 +172,7 @@ test('sitemap.xml lists core decoder URLs with lastmod 2026-12-27', () => {
     'https://www.metalseal-pn-decoder.com/garlock',
     'https://www.metalseal-pn-decoder.com/trelleborg',
     'https://www.metalseal-pn-decoder.com/eaton',
+    'https://www.metalseal-pn-decoder.com/jetseal',
     'https://www.metalseal-pn-decoder.com/guides/',
   ]) {
     assert.ok(xml.includes(`<loc>${loc}</loc>`), `Missing ${loc}`);
@@ -179,7 +182,7 @@ test('sitemap.xml lists core decoder URLs with lastmod 2026-12-27', () => {
 
 test('llms.txt indexes all brand decoders and verified examples', () => {
   const txt = read('llms.txt');
-  for (const brand of ['Parker', 'HTMS', 'Technetics', 'Garlock', 'Trelleborg', 'Eaton']) {
+  for (const brand of ['Parker', 'HTMS', 'Technetics', 'Garlock', 'Trelleborg', 'Eaton', 'JETSEAL']) {
     assert.ok(txt.includes(brand), `llms.txt missing ${brand}`);
   }
   for (const pn of [
@@ -189,6 +192,7 @@ test('llms.txt indexes all brand decoders and verified examples', () => {
     'U2312-03625SEA',
     'MOTCG1000-1HS',
     '614A91-0036-C',
+    'JCI 02707-030101-SSA',
   ]) {
     assert.ok(txt.includes(pn), `llms.txt missing example ${pn}`);
   }
@@ -207,6 +211,7 @@ const pages = [
   { file: 'garlock.html', canonical: 'https://www.metalseal-pn-decoder.com/garlock', faq: true, types: ['WebApplication', 'FAQPage'] },
   { file: 'trelleborg.html', canonical: 'https://www.metalseal-pn-decoder.com/trelleborg', faq: true, types: ['WebApplication', 'FAQPage'] },
   { file: 'eaton.html', canonical: 'https://www.metalseal-pn-decoder.com/eaton', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'jetseal.html', canonical: 'https://www.metalseal-pn-decoder.com/jetseal', faq: true, types: ['WebApplication', 'FAQPage'] },
 ];
 
 for (const page of pages) {
@@ -266,7 +271,7 @@ test('legacy preview GIFs are removed from the site root', () => {
 });
 
 // --- ?pn= wiring ---
-test('?pn= auto-decode is wired on all six brand pages', () => {
+test('?pn= auto-decode is wired on all seven brand pages', () => {
   const checks = [
     ['parker.html', 'partNumberInput', 'decodeParker'],
     ['htms.html', 'htmsInput', 'decodeHTMS'],
@@ -274,6 +279,7 @@ test('?pn= auto-decode is wired on all six brand pages', () => {
     ['garlock.html', 'garlockInput', 'decodeGarlockUI'],
     ['trelleborg.html', 'trelleborgInput', 'decodeTrelleborgUI'],
     ['eaton.html', 'eatonInput', 'decodeEatonUI'],
+    ['jetseal.html', 'jetsealInput', 'decodeJetsealUI'],
   ];
   for (const [file, inputId, decodeFn] of checks) {
     const html = read(file);
@@ -357,7 +363,7 @@ test('Eaton worked / fill examples decode via EatonDecoder', () => {
 });
 
 test('brand pages include cross-links and inquiry CTA', () => {
-  for (const file of ['parker.html', 'htms.html', 'technetics.html', 'garlock.html', 'trelleborg.html', 'eaton.html']) {
+  for (const file of ['parker.html', 'htms.html', 'technetics.html', 'garlock.html', 'trelleborg.html', 'eaton.html', 'jetseal.html']) {
     const html = read(file);
     assert.ok(html.includes('href="/"'), `${file} missing home link`);
     assert.ok(/openInquiryModal|btn-send-inquiry|Send Inquiry/i.test(html), `${file} missing inquiry CTA`);
@@ -366,5 +372,16 @@ test('brand pages include cross-links and inquiry CTA', () => {
   }
 });
 
+test('JETSEAL worked / fill examples decode via JetsealDecoder', () => {
+  const html = read('jetseal.html');
+  const examples = [...new Set([...extractFillExamples(html), ...extractWorkedExampleCodes(html, 'jetseal')])];
+  assert.ok(examples.length >= 5, 'expected >=5 JETSEAL examples');
+  for (const pn of examples) {
+    const r = decodeJetseal(pn);
+    assert.strictEqual(r.ok, true, `JETSEAL example failed: ${pn} — ${r.error}`);
+  }
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);
+

@@ -1,6 +1,6 @@
 const { createClient } = require('@supabase/supabase-js');
 
-const ALLOWED_TYPES = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton'];
+const ALLOWED_TYPES = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton', 'jetseal'];
 
 function createSupabase() {
   const url = process.env.SUPABASE_URL;

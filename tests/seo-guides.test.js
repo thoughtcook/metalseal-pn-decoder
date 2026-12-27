@@ -103,6 +103,7 @@ const EXPECTED_URLS = [
   `${SITE}/garlock`,
   `${SITE}/trelleborg`,
   `${SITE}/eaton`,
+  `${SITE}/jetseal`,
   `${SITE}/guides/`,
   `${SITE}/guides/parker-c-ring-part-number`,
   `${SITE}/guides/parker-o-ring-part-number`,
@@ -135,9 +136,9 @@ test('vercel.json enables cleanUrls', () => {
   assert.strictEqual(cfg.cleanUrls, true);
 });
 
-test('sitemap.xml lists exactly 32 canonical URLs', () => {
+test('sitemap.xml lists exactly 33 canonical URLs', () => {
   const locs = sitemapLocs();
-  assert.strictEqual(locs.length, 32, `expected 32 URLs, got ${locs.length}`);
+  assert.strictEqual(locs.length, 33, `expected 33 URLs, got ${locs.length}`);
   for (const u of EXPECTED_URLS) {
     assert.ok(locs.includes(u), `missing ${u}`);
   }

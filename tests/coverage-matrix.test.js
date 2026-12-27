@@ -17,6 +17,7 @@ const { SERIES: techneticsSeries } = require('../js/technetics-decoder.js');
 const { TYPES: garlockTypes } = require('../js/garlock-decoder.js');
 const { TYPES: trelleborgTypes } = require('../js/trelleborg-decoder.js');
 const eatonDecoder = require('../js/eaton-decoder.js');
+const jetsealDecoder = require('../js/jetseal-decoder.js');
 const eatonSeries = Object.assign(
   {},
   eatonDecoder.C_SEAL_TYPES,
@@ -70,7 +71,7 @@ const htmsHtml = read('htms.html');
 const parkerSealTypes = extractObjectLiteral(parkerHtml, 'sealTypes');
 const htmsSealDescriptions = extractObjectLiteral(htmsHtml, 'sealDescriptions');
 
-const OEM_IDS = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton'];
+const OEM_IDS = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton', 'jetseal'];
 const PAGES = [
   'index.html',
   'parker.html',
@@ -79,6 +80,7 @@ const PAGES = [
   'garlock.html',
   'trelleborg.html',
   'eaton.html',
+  'jetseal.html',
 ];
 
 test('Sonkit is 100% covered across every product row', () => {
@@ -95,7 +97,7 @@ test('Sonkit is 100% covered across every product row', () => {
   assert.strictEqual(sonkit.covered, matrix.PRODUCTS.length);
 });
 
-test('matrix brands include Sonkit + all 6 OEM decoders', () => {
+test('matrix brands include Sonkit + all 7 OEM decoders', () => {
   const ids = matrix.BRANDS.map((b) => b.id);
   assert.deepStrictEqual(ids, ['sonkit', ...OEM_IDS]);
   for (const id of OEM_IDS) {
@@ -112,6 +114,7 @@ test('every covered OEM source code exists in that brand decoder or HELICOFLEX c
     garlock: garlockTypes,
     trelleborg: trelleborgTypes,
     eaton: eatonSeries,
+    jetseal: jetsealDecoder.GEOMETRIES,
   };
   const helicoflex = matrix.TECHNETICS_HELICOFLEX_SERIES;
 
@@ -156,7 +159,7 @@ test('every covered OEM source code exists in that brand decoder or HELICOFLEX c
 });
 
 test('Technetics HELICOFLEX® rows are present with expected series tags', () => {
-  assert.strictEqual(matrix.PRODUCTS.length, 16);
+  assert.strictEqual(matrix.PRODUCTS.length, 18);
 
   const spring = matrix.PRODUCTS.find((p) => p.id === 'c-ring-spring');
   assert.ok(spring.coverage.technetics.covered);
@@ -196,11 +199,11 @@ test('Technetics HELICOFLEX® rows are present with expected series tags', () =>
 
   const tech = matrix.brandCoverageCounts().find((c) => c.id === 'technetics');
   assert.strictEqual(tech.covered, 5);
-  assert.strictEqual(tech.total, 16);
-  assert.strictEqual(tech.percent, 31);
+  assert.strictEqual(tech.total, 18);
+  assert.strictEqual(tech.percent, 28);
 
   const sonkit = matrix.brandCoverageCounts().find((c) => c.id === 'sonkit');
-  assert.strictEqual(sonkit.covered, 16);
+  assert.strictEqual(sonkit.covered, 18);
   assert.strictEqual(sonkit.percent, 100);
 });
 
@@ -225,11 +228,11 @@ test('manufacturersForProduct always includes Sonkit when product exists', () =>
 test('footnote documents verified-catalog scope including HELICOFLEX®', () => {
   assert.ok(/verified official manufacturer catalogs/i.test(matrix.FOOTNOTE));
   assert.ok(/HELICOFLEX/i.test(matrix.FOOTNOTE));
-  assert.ok(/6 OEM decoders/i.test(matrix.FOOTNOTE));
+  assert.ok(/7 OEM decoders/i.test(matrix.FOOTNOTE));
   assert.ok(/Sonkit manufactures full-line/i.test(matrix.FOOTNOTE));
 });
 
-test('all 7 pages include Sonkit independent badge + legal disclaimer', () => {
+test('all decoder pages include Sonkit independent badge + legal disclaimer', () => {
   for (const page of PAGES) {
     const html = read(page);
     assert.ok(
@@ -299,6 +302,7 @@ test('brand pages strengthen Sonkit quote CTA without dropping inquiry modal', (
     'garlock.html',
     'trelleborg.html',
     'eaton.html',
+    'jetseal.html',
   ]) {
     const html = read(page);
     assert.ok(html.includes('openInquiryModal'), `${page} missing inquiry modal hook`);

@@ -15,7 +15,7 @@ An open-source, zero-build engineering utility for decoding industrial metal sea
 | **Technetics Group** | `technetics.html` | Machined static metal seals (Series `1100`, `8100`, `9100`, `9200`, `9300`) | `9200-187-10250-12 08-(T)`, `8100-18-01-03 (T)` |
 | **Garlock Helicoflex** | `garlock.html` | Commercial Metal O-Rings (Catalog Reference MOR 4) | `U2312-03625SEA`, `U6312-03625PFD` |
 | **Trelleborg** | `trelleborg.html` | Wills Rings® O & C (`MOT`, `MOV`, `MOW`, `MCX`, `MCY`) — metric & inch | `MOTCG1000-1HS`, `MCXCG1500-1NU2` |
-| **Eaton Aerospace** | `eaton.html` | Resilient Metallic Seals (Form No. TF100-35D: C-Seals `61`–`63`, E-Seals `66`–`69`, Boss `80`) | `614A91-0036-C`, `664-90-0036-C` |
+| **Eaton, JETSEAL Aerospace** | `eaton.html` | Resilient Metallic Seals (Form No. TF100-35D: C-Seals `61`–`63`, E-Seals `66`–`69`, Boss `80`) | `614A91-0036-C`, `664-90-0036-C` |
 
 ---
 
