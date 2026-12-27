@@ -203,13 +203,39 @@ function kvRows(obj, codeLabel = 'Code', valueLabel = 'Description') {
   });
 }
 
+function stripHtml(p) {
+  return String(p || '').replace(/\.html$/i, '');
+}
+
+function guideUrlPath(slug) {
+  if (!slug || slug === 'index.html') return '/guides/';
+  return `/guides/${stripHtml(slug)}`;
+}
+
+function cleanHref(href) {
+  if (!href || /^(https?:|mailto:|tel:|#)/i.test(href)) return href;
+  if (href === '../index.html' || href === 'index.html' && false) return '/';
+  if (href === 'index.html') return '/guides/';
+  if (href.startsWith('../')) {
+    const rest = href.slice(3);
+    if (rest === 'index.html') return '/';
+    return '/' + rest.replace(/\.html(?=([?#]|$))/i, '');
+  }
+  if (href.startsWith('/')) {
+    if (href === '/index.html') return '/';
+    return href.replace(/\.html(?=([?#]|$))/i, '');
+  }
+  return '/guides/' + href.replace(/\.html(?=([?#]|$))/i, '');
+}
+
 function breadcrumbLd(pageTitle, slug) {
+  const pathUrl = guideUrlPath(slug);
   return {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/guides/` },
-      { '@type': 'ListItem', position: 3, name: pageTitle, item: `${SITE}/guides/${slug}` },
+      { '@type': 'ListItem', position: 3, name: pageTitle, item: `${SITE}${pathUrl}` },
     ],
   };
 }
@@ -234,7 +260,7 @@ function techArticleLd(page) {
     dateModified: LASTMOD,
     author: { '@type': 'Organization', name: 'Sonkit Sealing' },
     publisher: { '@type': 'Organization', name: 'Sonkit Sealing', url: 'https://www.sonkitsealing.com/' },
-    mainEntityOfPage: `${SITE}/guides/${page.slug}`,
+    mainEntityOfPage: `${SITE}${guideUrlPath(page.slug)}`,
     about: page.about || 'Metal seal part-number decoding and Sonkit Suggested Equivalents',
   };
 }
@@ -243,7 +269,7 @@ function relatedLinks(links) {
   if (!links || !links.length) return '';
   return `<nav class="related-guides" aria-label="Related Guides">
       <h2>Related Guides</h2>
-      <ul>${links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul>
+      <ul>${links.map((l) => `<li><a href="${esc(cleanHref(l.href))}">${esc(l.label)}</a></li>`).join('')}</ul>
     </nav>`;
 }
 
@@ -258,9 +284,9 @@ function examplesHtml(examples, brandFile) {
         : `<p class="sonkit-eq"><span class="sonkit-xref-label">Sonkit Cross-Reference · Suggested Equivalent</span><br>${esc(ex.sonkitNote || 'Request Sonkit engineering cross-check — no positional Sonkit PN map in decoder for this family.')}</p>`;
       const deep =
         ex.pn && brandFile
-          ? `<p><a class="btn-decode" href="../${esc(brandFile)}?pn=${encodeURIComponent(ex.pn)}">Decode in Live Tool →</a></p>`
+          ? `<p><a class="btn-decode" href="/${esc(stripHtml(brandFile))}?pn=${encodeURIComponent(ex.pn)}">Decode in Live Tool →</a></p>`
           : ex.pn
-            ? `<p><a class="btn-decode" href="../index.html">Open Manufacturer Portal →</a></p>`
+            ? `<p><a class="btn-decode" href="/">Open Manufacturer Portal →</a></p>`
             : '';
       return `<article class="example-card">
         <h3><code>${esc(ex.pn || ex.label)}</code></h3>
@@ -284,14 +310,14 @@ function faqHtml(faqs) {
 }
 
 function renderPage(page) {
-  const canonical = `${SITE}/guides/${page.slug}`;
+  const canonical = `${SITE}${guideUrlPath(page.slug)}`;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [breadcrumbLd(page.h1, page.slug), techArticleLd(page), faqLd(page.faqs)],
   };
   const brandBtn = page.decoder
-    ? `<a class="btn-primary" href="../${esc(page.decoder)}">Launch ${esc(page.brand)} Decoder</a>`
-    : `<a class="btn-primary" href="../index.html">Open Manufacturer Portal</a>`;
+    ? `<a class="btn-primary" href="/${esc(stripHtml(page.decoder))}">Launch ${esc(page.brand)} Decoder</a>`
+    : `<a class="btn-primary" href="/">Open Manufacturer Portal</a>`;
   const quoteBtn = `<a class="btn-sonkit-quote" href="mailto:johnny@sonkit.cn?subject=${encodeURIComponent('Sonkit Quote / Engineering Cross-Check — ' + page.h1)}">Request Sonkit Quote / Engineering Cross-Check</a>`;
 
   return `<!DOCTYPE html>
@@ -315,10 +341,10 @@ function renderPage(page) {
     <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
     </script>
-    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../css/sonkit-common.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/css/sonkit-common.css">
     <style>
       body.guide-page { background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--font-sans); margin: 0; }
       .guide-header { background: var(--nav-bg); color: #fff; }
@@ -380,18 +406,18 @@ ${JSON.stringify(jsonLd, null, 2)}
 <body class="guide-page" data-translation-file="${esc(page.brandKey || 'htms')}">
 <header class="guide-header">
   <div class="inner">
-    <a class="logo" href="../index.html"><img src="../icon-192.png" alt="">MetalSeal<span>PN Decoder</span></a>
+    <a class="logo" href="/"><img src="/icon-192.png" alt="">MetalSeal<span>PN Decoder</span></a>
     <nav aria-label="Primary">
-      <a href="../index.html">Home</a>
+      <a href="/">Home</a>
       &nbsp;·&nbsp;
-      <a href="index.html">Guides</a>
-      ${page.decoder ? `&nbsp;·&nbsp;<a href="../${esc(page.decoder)}">${esc(page.brand)} Decoder</a>` : ''}
+      <a href="/guides/">Guides</a>
+      ${page.decoder ? `&nbsp;·&nbsp;<a href="/${esc(stripHtml(page.decoder))}">${esc(page.brand)} Decoder</a>` : ''}
     </nav>
   </div>
 </header>
 <section class="guide-hero">
   <div class="inner">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / ${esc(page.h1)}</nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / ${esc(page.h1)}</nav>
     <h1>${esc(page.h1)}</h1>
     <p class="lede">${esc(page.lede)}</p>
     <p class="sonkit-independent-badge">${BADGE}</p>
@@ -418,8 +444,8 @@ ${JSON.stringify(jsonLd, null, 2)}
 <footer class="site-legal-footer">
   <div class="footer-inner">
     <div class="footer-links">
-      <a href="../index.html">Home</a>
-      <a href="index.html">Guides</a>
+      <a href="/">Home</a>
+      <a href="/guides/">Guides</a>
       <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a>
       <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:johnny@sonkit.cn">Contact</a>
@@ -492,7 +518,7 @@ function buildGuides(cat) {
       },
       {
         q: 'Where can I decode a live Parker PN?',
-        a: 'Use the Parker decoder at /parker.html with ?pn=<part_number> deep links.',
+        a: 'Use the Parker decoder at /parker with ?pn=<part_number> deep links.',
       },
     ],
     related: [
@@ -2582,7 +2608,7 @@ function renderHub(pages) {
           '@type': 'ListItem',
           position: i + 1,
           name: p.h1,
-          url: `${SITE}/guides/${p.slug}`,
+          url: `${SITE}${guideUrlPath(p.slug)}`,
         })),
       },
     ],
@@ -2609,8 +2635,8 @@ function renderHub(pages) {
     <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
     </script>
-    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-    <link rel="stylesheet" href="../css/sonkit-common.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="stylesheet" href="/css/sonkit-common.css">
     <style>
       body.guide-page { background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--font-sans); margin: 0; }
       .guide-header { background: var(--nav-bg); color: #fff; }
@@ -2645,11 +2671,11 @@ ${JSON.stringify(jsonLd, null, 2)}
 </head>
 <body class="guide-page">
 <header class="guide-header"><div class="inner">
-  <a class="logo" href="../index.html"><img src="../icon-192.png" alt="">MetalSeal<span>PN Decoder</span></a>
-  <nav><a href="../index.html">Home</a> · <a href="index.html">Guides</a></nav>
+  <a class="logo" href="/"><img src="/icon-192.png" alt="">MetalSeal<span>PN Decoder</span></a>
+  <nav><a href="/">Home</a> · <a href="/guides/">Guides</a></nav>
 </div></header>
 <section class="guide-hero"><div class="inner">
-  <nav class="breadcrumb"><a href="../index.html">Home</a> / Guides</nav>
+  <nav class="breadcrumb"><a href="/">Home</a> / Guides</nav>
   <h1>${esc(hubPage.h1)}</h1>
   <p class="lede">${esc(hubPage.lede)}</p>
   <p class="sonkit-independent-badge">${BADGE}</p>
@@ -2659,7 +2685,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     ${groups
       .map(
         (g) => `<section class="hub-card"><h2>${esc(g.title)}</h2><ul>${g.items
-          .map((p) => `<li><a href="${esc(p.slug)}">${esc(p.h1)}</a></li>`)
+          .map((p) => `<li><a href="${esc(guideUrlPath(p.slug))}">${esc(p.h1)}</a></li>`)
           .join('')}</ul></section>`
       )
       .join('\n')}
@@ -2669,8 +2695,8 @@ ${JSON.stringify(jsonLd, null, 2)}
 </main>
 <footer class="site-legal-footer"><div class="footer-inner">
   <div class="footer-links">
-    <a href="../index.html">Home</a>
-    <a href="index.html">Guides</a>
+    <a href="/">Home</a>
+    <a href="/guides/">Guides</a>
     <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a>
     <a href="mailto:johnny@sonkit.cn">Contact</a>
   </div>

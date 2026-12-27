@@ -5,12 +5,12 @@
 ## Decoders
 
 - [Home](https://www.metalseal-pn-decoder.com/): Manufacturer selection for all six decoders
-- [Parker Engineered Seals](https://www.metalseal-pn-decoder.com/parker.html): C-Rings, Spring C-Rings, E-Rings, O-Rings, U-Rings, Wire Rings, Axial C-Rings (English E / Metric M series)
-- [High Tech Metal Seals (HTMS)](https://www.metalseal-pn-decoder.com/htms.html): Resilient metal seals including CI/CE, OVI/OVE, JCE, and related types
-- [Technetics Group](https://www.metalseal-pn-decoder.com/technetics.html): Machined Static Metal Seals series 1100, 8100/8101, 9100/9101, 9200/9201, 9300/9301
-- [Garlock Helicoflex](https://www.metalseal-pn-decoder.com/garlock.html): Metal O-Rings only (Catalog Reference MOR 4)
-- [Trelleborg Wills Rings®](https://www.metalseal-pn-decoder.com/trelleborg.html): Wills Rings O (MOT/MOV/MOW) and C (MCX/MCY), metric and inch (Tables 19–20 & 24–25)
-- [Eaton Resilient Metallic Seals](https://www.metalseal-pn-decoder.com/eaton.html): C-Seals 61/62/63, E-Seals 66–69, Boss C-Seals 80 (Form No. TF100-35D, October 2013)
+- [Parker Engineered Seals](https://www.metalseal-pn-decoder.com/parker): C-Rings, Spring C-Rings, E-Rings, O-Rings, U-Rings, Wire Rings, Axial C-Rings (English E / Metric M series)
+- [High Tech Metal Seals (HTMS)](https://www.metalseal-pn-decoder.com/htms): Resilient metal seals including CI/CE, OVI/OVE, JCE, and related types
+- [Technetics Group](https://www.metalseal-pn-decoder.com/technetics): Machined Static Metal Seals series 1100, 8100/8101, 9100/9101, 9200/9201, 9300/9301
+- [Garlock Helicoflex](https://www.metalseal-pn-decoder.com/garlock): Metal O-Rings only (Catalog Reference MOR 4)
+- [Trelleborg Wills Rings®](https://www.metalseal-pn-decoder.com/trelleborg): Wills Rings O (MOT/MOV/MOW) and C (MCX/MCY), metric and inch (Tables 19–20 & 24–25)
+- [Eaton Resilient Metallic Seals](https://www.metalseal-pn-decoder.com/eaton): C-Seals 61/62/63, E-Seals 66–69, Boss C-Seals 80 (Form No. TF100-35D, October 2013)
 
 Shareable deep links: append `?pn=<part_number>` to any brand decoder URL (canonical URLs stay clean without the query string).
 
@@ -19,24 +19,24 @@ Shareable deep links: append `?pn=<part_number>` to any brand decoder URL (canon
 Static, catalog-verified code-table guides (Suggested Equivalents for engineering reference only):
 
 - [Guides hub](https://www.metalseal-pn-decoder.com/guides/): Index of series guides + OEM→Sonkit cross-reference pages
-- [Parker C-Ring CI/CE/CA SI/SE](https://www.metalseal-pn-decoder.com/guides/parker-c-ring-part-number.html)
-- [Parker O-Ring ON/OM/OI/OE/OP/OR](https://www.metalseal-pn-decoder.com/guides/parker-o-ring-part-number.html)
-- [Parker → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/parker-metal-seal-cross-reference.html)
-- [HTMS O-Ring OI/OVI/OGI/OSI](https://www.metalseal-pn-decoder.com/guides/htms-metal-o-ring-oi-ovi-ogi.html)
-- [HTMS C-Ring CI/CE/CSI/JCE](https://www.metalseal-pn-decoder.com/guides/htms-metal-c-ring-ci-ce-cse-jce.html)
-- [HTMS → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/htms-metal-seal-cross-reference.html)
-- [Trelleborg Wills Rings O MOT/MOV/MOW](https://www.metalseal-pn-decoder.com/guides/trelleborg-wills-rings-o-mot-mov-mow.html)
-- [Trelleborg Wills Rings C MCX/MCY](https://www.metalseal-pn-decoder.com/guides/trelleborg-wills-rings-c-mcx-mcy.html)
-- [Trelleborg → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/trelleborg-wills-rings-cross-reference.html)
-- [Eaton C-Seal 61/62/63](https://www.metalseal-pn-decoder.com/guides/eaton-c-seal-61-62-63-decoder.html)
-- [Eaton E-Seal 66–69](https://www.metalseal-pn-decoder.com/guides/eaton-e-seal-66-69-decoder.html)
-- [Eaton → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/eaton-metal-seal-cross-reference.html)
-- [Garlock MOR 4 Metal O-Ring](https://www.metalseal-pn-decoder.com/guides/garlock-mor4-metal-o-ring-decoder.html)
-- [Garlock → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/garlock-metal-o-ring-cross-reference.html)
-- [Technetics Machined Static 1100–9300](https://www.metalseal-pn-decoder.com/guides/technetics-machined-static-metal-seals.html)
-- [Technetics HELICOFLEX® HN/HNV](https://www.metalseal-pn-decoder.com/guides/technetics-helicoflex-hn-hnv-cross-reference.html)
-- [Technetics → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/technetics-metal-seal-cross-reference.html)
-- [O-Ring vs C-Ring vs E-Ring selection](https://www.metalseal-pn-decoder.com/guides/metal-o-ring-vs-c-ring-vs-e-ring.html)
+- [Parker C-Ring CI/CE/CA SI/SE](https://www.metalseal-pn-decoder.com/guides/parker-c-ring-part-number)
+- [Parker O-Ring ON/OM/OI/OE/OP/OR](https://www.metalseal-pn-decoder.com/guides/parker-o-ring-part-number)
+- [Parker → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/parker-metal-seal-cross-reference)
+- [HTMS O-Ring OI/OVI/OGI/OSI](https://www.metalseal-pn-decoder.com/guides/htms-metal-o-ring-oi-ovi-ogi)
+- [HTMS C-Ring CI/CE/CSI/JCE](https://www.metalseal-pn-decoder.com/guides/htms-metal-c-ring-ci-ce-cse-jce)
+- [HTMS → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/htms-metal-seal-cross-reference)
+- [Trelleborg Wills Rings O MOT/MOV/MOW](https://www.metalseal-pn-decoder.com/guides/trelleborg-wills-rings-o-mot-mov-mow)
+- [Trelleborg Wills Rings C MCX/MCY](https://www.metalseal-pn-decoder.com/guides/trelleborg-wills-rings-c-mcx-mcy)
+- [Trelleborg → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/trelleborg-wills-rings-cross-reference)
+- [Eaton C-Seal 61/62/63](https://www.metalseal-pn-decoder.com/guides/eaton-c-seal-61-62-63-decoder)
+- [Eaton E-Seal 66–69](https://www.metalseal-pn-decoder.com/guides/eaton-e-seal-66-69-decoder)
+- [Eaton → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/eaton-metal-seal-cross-reference)
+- [Garlock MOR 4 Metal O-Ring](https://www.metalseal-pn-decoder.com/guides/garlock-mor4-metal-o-ring-decoder)
+- [Garlock → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/garlock-metal-o-ring-cross-reference)
+- [Technetics Machined Static 1100–9300](https://www.metalseal-pn-decoder.com/guides/technetics-machined-static-metal-seals)
+- [Technetics HELICOFLEX® HN/HNV](https://www.metalseal-pn-decoder.com/guides/technetics-helicoflex-hn-hnv-cross-reference)
+- [Technetics → Sonkit Cross-Reference](https://www.metalseal-pn-decoder.com/guides/technetics-metal-seal-cross-reference)
+- [O-Ring vs C-Ring vs E-Ring selection](https://www.metalseal-pn-decoder.com/guides/metal-o-ring-vs-c-ring-vs-e-ring)
 
 ## Part-number formulas (verified against this site’s decoder tables)
 

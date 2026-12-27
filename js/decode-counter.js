@@ -21,12 +21,12 @@ var STYLE_ID = 'decode-counter-flap-styles';
 var memoryRecordedFallback = null;
 
 var BRAND_SCOREBOARD = Object.freeze([
-  { id: 'parker', label: 'Parker', accent: '#fdb913', href: 'parker.html' },
-  { id: 'htms', label: 'HTMS', accent: '#005ca9', href: 'htms.html' },
-  { id: 'technetics', label: 'Technetics', accent: '#e31b23', href: 'technetics.html' },
-  { id: 'garlock', label: 'Garlock', accent: '#059669', href: 'garlock.html' },
-  { id: 'trelleborg', label: 'Trelleborg', accent: '#1d4ed8', href: 'trelleborg.html' },
-  { id: 'eaton', label: 'Eaton', accent: '#0066b3', href: 'eaton.html' }
+  { id: 'parker', label: 'Parker', accent: '#fdb913', href: '/parker' },
+  { id: 'htms', label: 'HTMS', accent: '#005ca9', href: '/htms' },
+  { id: 'technetics', label: 'Technetics', accent: '#e31b23', href: '/technetics' },
+  { id: 'garlock', label: 'Garlock', accent: '#059669', href: '/garlock' },
+  { id: 'trelleborg', label: 'Trelleborg', accent: '#1d4ed8', href: '/trelleborg' },
+  { id: 'eaton', label: 'Eaton', accent: '#0066b3', href: '/eaton' }
 ]);
 
 var HOME_I18N = Object.freeze({

@@ -148,7 +148,7 @@ async function run() {
     DecodeCounter.BRAND_SCOREBOARD.forEach(function (b) {
       assert.ok(b.label);
       assert.ok(b.accent);
-      assert.ok(b.href.endsWith('.html'));
+      assert.ok(b.href === '/' + b.id);
     });
   });
 

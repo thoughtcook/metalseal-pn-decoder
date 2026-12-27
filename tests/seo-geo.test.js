@@ -164,12 +164,12 @@ test('sitemap.xml lists core decoder URLs with lastmod 2026-12-27', () => {
   const xml = read('sitemap.xml');
   for (const loc of [
     'https://www.metalseal-pn-decoder.com/',
-    'https://www.metalseal-pn-decoder.com/parker.html',
-    'https://www.metalseal-pn-decoder.com/htms.html',
-    'https://www.metalseal-pn-decoder.com/technetics.html',
-    'https://www.metalseal-pn-decoder.com/garlock.html',
-    'https://www.metalseal-pn-decoder.com/trelleborg.html',
-    'https://www.metalseal-pn-decoder.com/eaton.html',
+    'https://www.metalseal-pn-decoder.com/parker',
+    'https://www.metalseal-pn-decoder.com/htms',
+    'https://www.metalseal-pn-decoder.com/technetics',
+    'https://www.metalseal-pn-decoder.com/garlock',
+    'https://www.metalseal-pn-decoder.com/trelleborg',
+    'https://www.metalseal-pn-decoder.com/eaton',
     'https://www.metalseal-pn-decoder.com/guides/',
   ]) {
     assert.ok(xml.includes(`<loc>${loc}</loc>`), `Missing ${loc}`);
@@ -192,7 +192,7 @@ test('llms.txt indexes all brand decoders and verified examples', () => {
   ]) {
     assert.ok(txt.includes(pn), `llms.txt missing example ${pn}`);
   }
-  assert.ok(txt.includes('https://www.metalseal-pn-decoder.com/parker.html'));
+  assert.ok(txt.includes('https://www.metalseal-pn-decoder.com/parker'));
   assert.ok(txt.includes('MOR 4'));
   assert.ok(txt.includes('9900247GBGA0425'));
   assert.ok(txt.includes('TF100-35D'));
@@ -201,12 +201,12 @@ test('llms.txt indexes all brand decoders and verified examples', () => {
 // --- Page SEO ---
 const pages = [
   { file: 'index.html', canonical: 'https://www.metalseal-pn-decoder.com/', faq: false, types: ['WebSite', 'ItemList'] },
-  { file: 'parker.html', canonical: 'https://www.metalseal-pn-decoder.com/parker.html', faq: true, types: ['WebApplication', 'FAQPage'] },
-  { file: 'htms.html', canonical: 'https://www.metalseal-pn-decoder.com/htms.html', faq: true, types: ['WebApplication', 'FAQPage'] },
-  { file: 'technetics.html', canonical: 'https://www.metalseal-pn-decoder.com/technetics.html', faq: true, types: ['WebApplication', 'FAQPage'] },
-  { file: 'garlock.html', canonical: 'https://www.metalseal-pn-decoder.com/garlock.html', faq: true, types: ['WebApplication', 'FAQPage'] },
-  { file: 'trelleborg.html', canonical: 'https://www.metalseal-pn-decoder.com/trelleborg.html', faq: true, types: ['WebApplication', 'FAQPage'] },
-  { file: 'eaton.html', canonical: 'https://www.metalseal-pn-decoder.com/eaton.html', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'parker.html', canonical: 'https://www.metalseal-pn-decoder.com/parker', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'htms.html', canonical: 'https://www.metalseal-pn-decoder.com/htms', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'technetics.html', canonical: 'https://www.metalseal-pn-decoder.com/technetics', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'garlock.html', canonical: 'https://www.metalseal-pn-decoder.com/garlock', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'trelleborg.html', canonical: 'https://www.metalseal-pn-decoder.com/trelleborg', faq: true, types: ['WebApplication', 'FAQPage'] },
+  { file: 'eaton.html', canonical: 'https://www.metalseal-pn-decoder.com/eaton', faq: true, types: ['WebApplication', 'FAQPage'] },
 ];
 
 for (const page of pages) {
@@ -359,10 +359,10 @@ test('Eaton worked / fill examples decode via EatonDecoder', () => {
 test('brand pages include cross-links and inquiry CTA', () => {
   for (const file of ['parker.html', 'htms.html', 'technetics.html', 'garlock.html', 'trelleborg.html', 'eaton.html']) {
     const html = read(file);
-    assert.ok(html.includes('index.html'), `${file} missing home link`);
+    assert.ok(html.includes('href="/"'), `${file} missing home link`);
     assert.ok(/openInquiryModal|btn-send-inquiry|Send Inquiry/i.test(html), `${file} missing inquiry CTA`);
-    assert.ok(html.includes('trelleborg.html') || file === 'trelleborg.html', `${file} missing Trelleborg cross-link`);
-    assert.ok(html.includes('eaton.html') || file === 'eaton.html', `${file} missing Eaton cross-link`);
+    assert.ok(html.includes('href="/trelleborg"') || file === 'trelleborg.html', `${file} missing Trelleborg cross-link`);
+    assert.ok(html.includes('href="/eaton"') || file === 'eaton.html', `${file} missing Eaton cross-link`);
   }
 });
 

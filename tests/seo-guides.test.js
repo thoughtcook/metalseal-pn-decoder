@@ -90,44 +90,50 @@ function urlToFile(loc) {
   assert.ok(loc.startsWith(SITE + '/'), `unexpected host in ${loc}`);
   let rel = loc.slice((SITE + '/').length);
   if (rel === '' || rel === '/') return 'index.html';
-  if (rel.endsWith('/')) rel += 'index.html';
+  if (rel.endsWith('/')) return rel + 'index.html';
+  if (!path.extname(rel)) return rel + '.html';
   return rel;
 }
 
 const EXPECTED_URLS = [
   `${SITE}/`,
-  `${SITE}/parker.html`,
-  `${SITE}/htms.html`,
-  `${SITE}/technetics.html`,
-  `${SITE}/garlock.html`,
-  `${SITE}/trelleborg.html`,
-  `${SITE}/eaton.html`,
+  `${SITE}/parker`,
+  `${SITE}/htms`,
+  `${SITE}/technetics`,
+  `${SITE}/garlock`,
+  `${SITE}/trelleborg`,
+  `${SITE}/eaton`,
   `${SITE}/guides/`,
-  `${SITE}/guides/parker-c-ring-part-number.html`,
-  `${SITE}/guides/parker-o-ring-part-number.html`,
-  `${SITE}/guides/parker-e-ring-u-ring-wire-ring.html`,
-  `${SITE}/guides/parker-metal-seal-material-plating-codes.html`,
-  `${SITE}/guides/htms-metal-o-ring-oi-ovi-ogi.html`,
-  `${SITE}/guides/htms-metal-c-ring-ci-ce-cse-jce.html`,
-  `${SITE}/guides/htms-specialty-radial-oysterseal-commaseal.html`,
-  `${SITE}/guides/trelleborg-wills-rings-o-mot-mov-mow.html`,
-  `${SITE}/guides/trelleborg-wills-rings-c-mcx-mcy.html`,
-  `${SITE}/guides/trelleborg-wills-rings-material-coating-codes.html`,
-  `${SITE}/guides/eaton-c-seal-61-62-63-decoder.html`,
-  `${SITE}/guides/eaton-e-seal-66-69-decoder.html`,
-  `${SITE}/guides/eaton-boss-seal-80-and-plating-codes.html`,
-  `${SITE}/guides/garlock-mor4-metal-o-ring-decoder.html`,
-  `${SITE}/guides/garlock-metal-o-ring-material-plating.html`,
-  `${SITE}/guides/technetics-machined-static-metal-seals.html`,
-  `${SITE}/guides/technetics-helicoflex-hn-hnv-cross-reference.html`,
-  `${SITE}/guides/metal-o-ring-vs-c-ring-vs-e-ring.html`,
-  `${SITE}/guides/parker-metal-seal-cross-reference.html`,
-  `${SITE}/guides/htms-metal-seal-cross-reference.html`,
-  `${SITE}/guides/trelleborg-wills-rings-cross-reference.html`,
-  `${SITE}/guides/eaton-metal-seal-cross-reference.html`,
-  `${SITE}/guides/garlock-metal-o-ring-cross-reference.html`,
-  `${SITE}/guides/technetics-metal-seal-cross-reference.html`,
+  `${SITE}/guides/parker-c-ring-part-number`,
+  `${SITE}/guides/parker-o-ring-part-number`,
+  `${SITE}/guides/parker-e-ring-u-ring-wire-ring`,
+  `${SITE}/guides/parker-metal-seal-material-plating-codes`,
+  `${SITE}/guides/htms-metal-o-ring-oi-ovi-ogi`,
+  `${SITE}/guides/htms-metal-c-ring-ci-ce-cse-jce`,
+  `${SITE}/guides/htms-specialty-radial-oysterseal-commaseal`,
+  `${SITE}/guides/trelleborg-wills-rings-o-mot-mov-mow`,
+  `${SITE}/guides/trelleborg-wills-rings-c-mcx-mcy`,
+  `${SITE}/guides/trelleborg-wills-rings-material-coating-codes`,
+  `${SITE}/guides/eaton-c-seal-61-62-63-decoder`,
+  `${SITE}/guides/eaton-e-seal-66-69-decoder`,
+  `${SITE}/guides/eaton-boss-seal-80-and-plating-codes`,
+  `${SITE}/guides/garlock-mor4-metal-o-ring-decoder`,
+  `${SITE}/guides/garlock-metal-o-ring-material-plating`,
+  `${SITE}/guides/technetics-machined-static-metal-seals`,
+  `${SITE}/guides/technetics-helicoflex-hn-hnv-cross-reference`,
+  `${SITE}/guides/metal-o-ring-vs-c-ring-vs-e-ring`,
+  `${SITE}/guides/parker-metal-seal-cross-reference`,
+  `${SITE}/guides/htms-metal-seal-cross-reference`,
+  `${SITE}/guides/trelleborg-wills-rings-cross-reference`,
+  `${SITE}/guides/eaton-metal-seal-cross-reference`,
+  `${SITE}/guides/garlock-metal-o-ring-cross-reference`,
+  `${SITE}/guides/technetics-metal-seal-cross-reference`,
 ];
+
+test('vercel.json enables cleanUrls', () => {
+  const cfg = JSON.parse(read('vercel.json'));
+  assert.strictEqual(cfg.cleanUrls, true);
+});
 
 test('sitemap.xml lists exactly 32 canonical URLs', () => {
   const locs = sitemapLocs();
@@ -166,7 +172,9 @@ test('guide pages have unique titles, descriptions, matching canonicals, JSON-LD
     const desc = metaContent(html, 'name', 'description');
     const canon = canonicalHref(html);
     const expectedCanon =
-      file === 'index.html' ? `${SITE}/guides/` : `${SITE}/guides/${file}`;
+      file === 'index.html'
+        ? `${SITE}/guides/`
+        : `${SITE}/guides/${file.replace(/\.html$/, '')}`;
 
     assert.ok(title && title.length > 10, `${rel} title missing/short`);
     assert.ok(!titles.has(title), `duplicate title: ${title}`);
@@ -216,10 +224,22 @@ test('guide pages have zero broken internal relative links', () => {
     for (const href of hrefs) {
       const bare = href.split('?')[0].split('#')[0];
       if (!bare) continue;
-      const target = path.normalize(path.join(root, 'guides', bare));
+      let target;
+      if (bare === '/') {
+        target = path.join(root, 'index.html');
+      } else if (bare.startsWith('/')) {
+        const sub = bare.slice(1);
+        target = sub.endsWith('/')
+          ? path.join(root, sub, 'index.html')
+          : path.extname(sub)
+            ? path.join(root, sub)
+            : path.join(root, sub + '.html');
+      } else {
+        target = path.normalize(path.join(root, 'guides', bare));
+      }
       assert.ok(
         fs.existsSync(target),
-        `${rel} broken relative link ${href} → ${path.relative(root, target)}`
+        `${rel} broken internal link ${href} → ${path.relative(root, target)}`
       );
     }
   }
@@ -242,12 +262,12 @@ test('IndexNow key file exists and matches ping-indexnow.mjs', () => {
 
 test('portal and brand pages link to guides', () => {
   const index = read('index.html');
-  assert.ok(index.includes('href="guides/"') || index.includes("href='guides/'"));
+  assert.ok(index.includes('href="/guides/"') || index.includes("href='/guides/'"));
   assert.ok(index.includes('Engineering Reference'));
   for (const brand of ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']) {
     const html = read(`${brand}.html`);
     assert.ok(html.includes('related-guides-bar'), `${brand}.html missing related-guides-bar`);
-    assert.ok(html.includes('guides/'), `${brand}.html missing guides links`);
+    assert.ok(html.includes('/guides/'), `${brand}.html missing guides links`);
   }
 });
 
@@ -273,14 +293,14 @@ test('llms.txt lists guides hub and key series / cross-reference pages', () => {
   const txt = read('llms.txt');
   assert.ok(txt.includes('/guides/'));
   for (const slug of [
-    'parker-c-ring-part-number.html',
-    'htms-metal-o-ring-oi-ovi-ogi.html',
-    'trelleborg-wills-rings-o-mot-mov-mow.html',
-    'eaton-c-seal-61-62-63-decoder.html',
-    'garlock-mor4-metal-o-ring-decoder.html',
-    'technetics-machined-static-metal-seals.html',
-    'metal-o-ring-vs-c-ring-vs-e-ring.html',
-    'parker-metal-seal-cross-reference.html',
+    '/guides/parker-c-ring-part-number',
+    '/guides/htms-metal-o-ring-oi-ovi-ogi',
+    '/guides/trelleborg-wills-rings-o-mot-mov-mow',
+    '/guides/eaton-c-seal-61-62-63-decoder',
+    '/guides/garlock-mor4-metal-o-ring-decoder',
+    '/guides/technetics-machined-static-metal-seals',
+    '/guides/metal-o-ring-vs-c-ring-vs-e-ring',
+    '/guides/parker-metal-seal-cross-reference',
   ]) {
     assert.ok(txt.includes(slug), `llms.txt missing ${slug}`);
   }

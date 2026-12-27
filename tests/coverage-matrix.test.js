@@ -100,7 +100,7 @@ test('matrix brands include Sonkit + all 6 OEM decoders', () => {
   assert.deepStrictEqual(ids, ['sonkit', ...OEM_IDS]);
   for (const id of OEM_IDS) {
     const brand = matrix.BRANDS.find((b) => b.id === id);
-    assert.ok(brand.href.endsWith(`${id === 'technetics' ? 'technetics' : id}.html`) || brand.href.includes(id));
+    assert.strictEqual(brand.href, `/${id}`);
   }
 });
 
