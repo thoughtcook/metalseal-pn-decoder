@@ -596,23 +596,23 @@
     <script src="js/garlock-decoder.js"></script>
     <script src="js/decode-counter.js"></script>
     <link rel="stylesheet" href="css/sonkit-common.css">
+    <link rel="stylesheet" href="/css/studio.css" media="screen">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <script src="/js/studio.js" defer></script>
 </head>
 <body data-translation-file="garlock">
 
-<header>
-    <a href="/" class="logo">
-        <img src="icon-192.png" alt="MetalSeal Decoder Icon">
-        MetalSeal<span>PN Decoder</span>
-    </a>
-    <nav class="nav-links">
-        <a href="/" class="back-home-btn">← Back to Home</a>
-        <a href="/guides/">Guides</a>
-        <a href="/parker">Parker Decoder</a>
-        <a href="/htms">HTMS Decoder</a>
-        <a href="/technetics">Technetics Decoder</a>
-        <a href="/trelleborg">Trelleborg Decoder</a>
-            <a href="/eaton">Eaton Decoder</a>
+<header class="mast">
+  <div class="frame">
+    <a href="/" class="identity" aria-label="MetalSeal PN Decoder home"><img src="/images/mark.svg" width="34" height="34" alt="">MetalSeal<span>PN Decoder</span></a>
+    <nav aria-label="Primary">
+      <a href="/#decode">Decoder</a>
+      <a href="/#cross-reference">Cross-reference</a>
+      <a href="/guides/">Guides</a>
     </nav>
+    <a class="back-catalog" href="/#brand-selection">All decoders <span>↗</span></a>
+    <button type="button" class="toggle-menu" aria-expanded="false" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
 </header>
 
 <div class="main-content">
@@ -664,7 +664,7 @@
                 <span class="example-link" onclick="fillExample('U8420-05000SON')" data-i18n="exampleTubing4">U8420-05000SON</span>
             </div>
 
-            <div id="errorMsg" class="error-msg"></div>
+            <div id="errorMsg" class="error-msg" role="alert"></div>
             <div id="warnBanner" class="warn-banner"></div>
 
             <div id="result" class="result-section">
@@ -1339,16 +1339,16 @@
         }
     });
 
-    (function applyPnQueryParam() {
+    window.addEventListener('translationsReady', function applyPnQueryParam() {
         try {
             const pn = new URLSearchParams(window.location.search).get('pn');
             if (!pn) return;
             const input = document.getElementById('garlockInput');
-            if (!input) return;
+            if (!input || input.value) return;
             input.value = pn;
             decodeGarlockUI();
         } catch (e) {}
-    })();
+    }, { once: true });
 </script>
 <script src="i18n.js"></script>
 

@@ -14,7 +14,8 @@ const I18n = {
         this.translationFile = translationFile;
 
         // Load saved language preference or use default
-        const savedLang = localStorage.getItem('selectedLanguage') || defaultLang;
+        let savedLang = defaultLang;
+        try { savedLang = localStorage.getItem('selectedLanguage') || defaultLang; } catch { /* Storage unavailable */ }
         await this.loadLanguage(savedLang);
 
         // Apply translations to the page
@@ -22,6 +23,8 @@ const I18n = {
 
         // Setup language switcher if exists
         this.setupLanguageSwitcher();
+        // A deep link should render once, with the selected language already loaded.
+        window.dispatchEvent(new CustomEvent('translationsReady'));
     },
 
     // Load translation file
@@ -32,7 +35,7 @@ const I18n = {
 
             this.translations = await response.json();
             this.currentLang = lang;
-            localStorage.setItem('selectedLanguage', lang);
+            try { localStorage.setItem('selectedLanguage', lang); } catch { /* Storage unavailable */ }
 
             // Update HTML lang attribute
             document.documentElement.lang = lang;

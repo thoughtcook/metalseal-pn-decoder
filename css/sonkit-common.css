@@ -1,10 +1,9 @@
 /* ==========================================================================
    Metal Seal PN Decoder — Precision Industrial Design System (DESIGN.md v2)
-   Shared across index.html + all 6 OEM decoder pages (Parker, HTMS,
-   Technetics, Garlock, Trelleborg, Eaton)
+   Shared across index.html + all 7 OEM decoder pages (Parker, HTMS,
+   Technetics, Garlock, Trelleborg, Eaton, JETSEAL)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   --font-sans: 'IBM Plex Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
@@ -1489,4 +1488,37 @@ body[data-page="portal"] .btn-submit-comment:hover {
 .related-guides-bar .sep {
   color: var(--border-strong);
   margin: 0 0.35rem;
+}
+
+/* Keep generated guide pages consistent with the decoder navigation. */
+@media screen {
+  body.guide-page {
+    --font-sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:"SFMono-Regular",Menlo,Consolas,monospace;
+    --sonkit-primary:#104db9; --sonkit-hover:#0e419d;
+    margin:0; background:#f5f8fc; font-family:var(--font-sans)
+  }
+  .guide-page .guide-header { padding:0; background:#fff; border-bottom:1px solid #dce2ea; color:#a0acc2; box-shadow:none }
+  .guide-page .guide-header .inner { width:min(86%,1250px); max-width:none; min-height:76px; padding:10px 0; margin:auto }
+  .guide-page .guide-header .logo { gap:0; font-size:21px; letter-spacing:-1px; font-weight:720; color:#101c30 }
+  .guide-page .guide-header .logo span { margin-left:5px; color:#526077; font-weight:440 }
+  .guide-page .guide-header .logo img { content:url('/images/mark.svg'); margin-right:10px; height:34px; width:34px; border:0; background:none; padding:0 }
+  .guide-page .guide-header nav a { margin:0 5px; color:#293649; font-size:14px; font-weight:510 }
+  .guide-page .guide-header nav a:hover { color:#145deb }
+  .guide-page .guide-hero { background:radial-gradient(ellipse at top right,#203a65,transparent 63%),#0c182d; padding:54px 5% }
+  .guide-page .guide-hero h1 { font-size:clamp(30px,3.15vw,46px); font-weight:620; letter-spacing:-.035em; line-height:1.1; text-wrap:balance }
+  .guide-page .guide-hero .lede { color:#c9d5e9; font-size:17px }
+  .guide-page .guide-hero .sonkit-independent-badge { display:block; background:transparent; padding:0; border:none; color:#c9d5e9 }
+  .guide-page .guide-hero :is(.sonkit-independent-badge,.breadcrumb) a { color:#a6caff }
+  .guide-page .guide-main :is(.hub-card,.guide-section,.example-card) { border:1px solid #dee6f0; border-radius:16px; box-shadow:none }
+  .guide-page .guide-main .hub-card a { color:#1453c4 }
+  @media(max-width:720px) {
+    .guide-page .guide-header .inner { width:90%; gap:7px; min-height:62px }
+    .guide-page .guide-header .logo { font-size:17px }
+    .guide-page .guide-header .logo img { width:28px; height:28px; margin-right:6px }
+    .guide-page .guide-header nav a { font-size:12px; margin:0 }
+    .guide-page .guide-hero { padding:32px 5% }
+    .guide-page .guide-main { min-width:0; overflow-wrap:anywhere }
+    .guide-page .guide-main .hub-grid { grid-template-columns:1fr }
+  }
 }

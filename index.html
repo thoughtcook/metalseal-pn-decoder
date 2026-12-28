@@ -13,21 +13,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock, Trelleborg, Eaton &amp; JETSEAL</title>
-    <meta name="description" content="Free online tool to decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, Eaton Resilient Metallic Seals, and JETSEAL metallic seals part numbers. Instant decoding of C-Rings, O-Rings, E-Rings, V-Seals, Omega Seals, machined static metal seals, MOR 4 Metal O-Rings, Wills Rings O &amp; C, and Eaton C/E/Boss seals.">
+    <meta name="description" content="Decode metal seal part numbers from Parker, HTMS, Technetics, Garlock, Trelleborg, Eaton and JETSEAL. Check dimensions, materials and suggested Sonkit equivalents.">
     <meta name="keywords" content="metal seal decoder, Parker part number, HTMS decoder, Technetics decoder, Garlock decoder, Helicoflex, MOR 4, Trelleborg, Wills Rings, Eaton, JETSEAL, JETCAT, TF100-35D, machined metal seals, C-Ring specifications, O-Ring decoder, industrial seals">
     <link rel="canonical" href="https://www.metalseal-pn-decoder.com/">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock &amp; Trelleborg">
-    <meta property="og:description" content="Decode Parker, HTMS, Technetics, Garlock Helicoflex, Trelleborg Wills Rings®, Eaton, and JETSEAL metallic seals part numbers instantly. Get dimensions, materials, and performance data.">
+    <meta property="og:title" content="Metal Seal Part Number Decoder | Seven Manufacturer Catalogs">
+    <meta property="og:description" content="Decode metal seal part numbers from Parker, HTMS, Technetics, Garlock, Trelleborg, Eaton and JETSEAL. Check dimensions, materials and suggested Sonkit equivalents.">
     <meta property="og:url" content="https://www.metalseal-pn-decoder.com/">
     <meta property="og:site_name" content="Metal Seal Part Number Decoder">
-    <meta property="og:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+    <meta property="og:image" content="https://www.metalseal-pn-decoder.com/images/spring-c-ring-section.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Metal Seal Part Number Decoder | Parker, HTMS, Technetics, Garlock &amp; Trelleborg">
-    <meta name="twitter:description" content="Decode Parker, HTMS, Technetics, Garlock Helicoflex, and Trelleborg Wills Rings® metal seal part numbers instantly. Get dimensions, materials, and performance data.">
-    <meta name="twitter:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
+    <meta name="twitter:title" content="Metal Seal Part Number Decoder | Seven Manufacturer Catalogs">
+    <meta name="twitter:description" content="Decode metal seal part numbers from Parker, HTMS, Technetics, Garlock, Trelleborg, Eaton and JETSEAL. Check dimensions, materials and suggested Sonkit equivalents.">
+    <meta name="twitter:image" content="https://www.metalseal-pn-decoder.com/images/spring-c-ring-section.webp">
 
     <script type="application/ld+json">
     {
@@ -122,58 +122,6 @@
             background-color: #f8f9fa;
             color: var(--text-main);
         }
-
-        /* --- Navigation --- */
-        header {
-            background-color: var(--header-bg);
-            color: white;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        .logo img {
-            height: 40px;
-            width: 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-
-        .logo span { color: #ddd; font-weight: 300; }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-        nav a:hover { color: var(--parker-gold); }
-
-        /* --- Hero Section --- */
-        .hero {
-            background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
-            color: white;
-            text-align: center;
-            padding: 4rem 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .hero h1 { margin: 0; font-size: 2.5rem; font-weight: 300; }
-        .hero > p { margin-top: 10px; font-size: 1.2rem; opacity: 0.9; }
 
         /* --- Coverage Dashboard --- */
         .coverage-dashboard {
@@ -620,125 +568,6 @@
         .brand-garlock-text { color: var(--garlock-emerald); font-family: sans-serif; font-weight: 700; letter-spacing: 0.5px; }
         .brand-trelleborg-text { color: var(--trelleborg-indigo); font-family: sans-serif; font-weight: 700; letter-spacing: 0.5px; }
 
-        /* --- Decoder Application Area (Hidden by default) --- */
-        #app-container {
-            margin-top: 50px;
-            margin-bottom: 50px;
-            display: none; /* Hidden until a brand is selected */
-            animation: fadeIn 0.5s;
-        }
-        
-        .decoder-frame {
-            border: none;
-            width: 100%;
-            min-height: 800px;
-            border-radius: 8px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
-        }
-
-        .back-btn {
-            display: inline-block;
-            margin-bottom: 15px;
-            color: #666;
-            cursor: pointer;
-            font-size: 0.9em;
-        }
-        .back-btn:hover { text-decoration: underline; }
-
-        /* --- Features Section --- */
-        .features-section {
-            padding: 60px 0;
-            background: white;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            color: var(--text-main);
-            margin-bottom: 50px;
-            font-weight: 300;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .feature-card {
-            text-align: center;
-            padding: 30px 20px;
-            border-radius: 8px;
-            background: #f8f9fa;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.2rem;
-            color: var(--header-bg);
-            margin-bottom: 10px;
-        }
-
-        .feature-card p {
-            color: #666;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        /* --- Statistics Section --- */
-        .stats-section {
-            padding: 40px 0;
-            background: var(--header-bg);
-            color: white;
-            text-align: center;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 768px) {
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-        }
-
-        .stat-item h3 {
-            font-size: 3rem;
-            margin: 0 0 10px 0;
-            color: var(--parker-gold);
-            font-weight: 700;
-        }
-
-        .stat-item p {
-            font-size: 1rem;
-            margin: 0;
-            opacity: 0.9;
-        }
-
-        .stat-item small {
-            font-size: 0.85rem;
-            opacity: 0.7;
-            display: block;
-            margin-top: 5px;
-        }
-
         /* --- Preview Section --- */
         .preview-section {
             padding: 60px 0;
@@ -882,30 +711,6 @@
             .preview-section {
                 padding: 40px 0;
             }
-        }
-
-        /* --- About Section --- */
-        .about-section {
-            padding: 60px 0;
-            background: #f8f9fa;
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-content p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #555;
-            margin-bottom: 20px;
-        }
-
-        .about-content .highlight-text {
-            color: var(--header-bg);
-            font-weight: 600;
         }
 
         /* --- Comments Section --- */
@@ -1408,36 +1213,66 @@
         }
     </style>
     <link rel="stylesheet" href="css/sonkit-common.css">
+    <link rel="stylesheet" href="/css/studio.css" media="screen">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <script src="/js/studio.js" defer></script>
 </head>
 <body data-page="portal">
 
-<header>
-    <div class="logo">
-        <img src="icon-192.png" alt="MetalSeal Decoder Icon">
-        MetalSeal<span>PN Decoder</span>
-    </div>
-    <nav>
-        <a href="#" onclick="showHome(); return false;">Home</a>
-        <a href="/guides/">Guides</a>
-        <a href="#about">About</a>
-        <a href="mailto:johnny@sonkit.cn">Contact</a>
-        <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener">LinkedIn</a>
+<header class="mast">
+  <div class="frame">
+    <a href="/" class="identity" aria-label="MetalSeal PN Decoder home"><img src="/images/mark.svg" width="34" height="34" alt="">MetalSeal<span>PN Decoder</span></a>
+    <nav aria-label="Primary">
+      <a href="/#decode">Decoder</a>
+      <a href="/#cross-reference">Cross-reference</a>
+      <a href="/guides/">Guides</a>
     </nav>
+    <button type="button" id="review" aria-label="Engineering review"><span class="review-label"><span class="long">Engineering </span>review</span> <span>↗</span></button>
+    <button type="button" class="toggle-menu" aria-expanded="false" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
 </header>
-
-<div class="hero">
-    <h1>Decode Industrial Metal Seal Specifications</h1>
-    <p>The universal tool for engineers to verify dimensions, materials, and performance data.</p>
-    <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
-</div>
-
-<!-- Brand Selection (Decoder) -->
-<div class="container" id="brand-selection" style="margin-top: -50px;">
-    <!-- Unified live multi-brand decode scoreboard (split-flap) -->
-    <div id="brandScoreboard" class="brand-scoreboard" hidden aria-live="polite" aria-label="Live decode scoreboard"></div>
-
-    <div class="brand-grid">
-        <a href="/parker" class="brand-card parker" style="text-decoration: none; color: inherit;">
+<main>
+<section class="stage" id="decode">
+  <div class="frame stage-inner">
+    <div class="intro">
+      <div class="kicker"><i></i> Metal seal engineering</div>
+      <h1>Decode metal seal<br><span>part numbers.</span></h1>
+      <p>Turn a part number into dimensions, materials, and a suggested Sonkit cross-reference.</p>
+      <form id="lookup" role="search" autocomplete="off">
+        <div class="searchbar">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.1"/><path d="M16 16l5 5"/></svg>
+          <input id="pn" type="text" aria-label="Metal seal part number" placeholder="Enter a part number" required maxlength="95" spellcheck="false" autocapitalize="characters">
+          <button class="decode-btn">Decode <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div id="resolution" role="status"></div>
+        <div id="choices" hidden></div>
+        <div class="try"><span>Try<span class="long"> an example</span></span><button type="button">ECI-003160-12-14-6-CPC</button><button type="button">U2312-03625SEA</button></div>
+      </form>
+    </div>
+    <figure class="instrument" aria-label="Spring-energized C-ring views">
+      <div class="object" id="object">
+        <img src="/images/spring-c-ring-section.webp" alt="Double-jacketed metal C-ring cutaway with its helical spring exposed" width="1024" height="1024" fetchpriority="high">
+        <img src="/images/spring-c-ring-cutaway.webp" alt="Standing metal C-ring showing both jacket layers and spring" width="1024" height="1024" loading="lazy" hidden>
+        <img src="/images/spring-c-ring-full-ring.webp" alt="Complete metal C-ring with an outward-facing opening" width="1024" height="1024" loading="lazy" hidden>
+        <svg viewBox="0 0 500 500" class="leaders" aria-hidden="true">
+          <path d="M234 160l77-77h65M135 262l-78 94H0"/>
+          <circle cx="234" cy="160" r="5"/><circle cx="135" cy="262" r="5"/>
+        </svg>
+        <span class="liner">Outer jacket</span>
+        <span class="spring">Coil spring</span>
+      </div>
+      <figcaption>
+        <button type="button" aria-label="Previous seal view"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div aria-live="polite"><b>01 / 03</b> <span>C-ring detail</span></div>
+        <button type="button" aria-label="Next seal view"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section id="brand-selection" class="frame">
+  <h2>Choose a manufacturer</h2>
+<div class="brand-grid">
+        <a href="/parker" class="brand-card parker" aria-label="Open Parker decoder">
             <div class="brand-logo-area">
                 <span class="brand-parker-text">Parker</span>
             </div>
@@ -1446,7 +1281,7 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
 
-        <a href="/htms" class="brand-card htms" style="text-decoration: none; color: inherit;">
+        <a href="/htms" class="brand-card htms" aria-label="Open HTMS decoder">
             <div class="brand-logo-area">
                 <span class="brand-htms-text">HTMS</span>
             </div>
@@ -1455,7 +1290,7 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
 
-        <a href="/technetics" class="brand-card tech" style="text-decoration: none; color: inherit;">
+        <a href="/technetics" class="brand-card tech" aria-label="Open Technetics decoder">
             <div class="brand-logo-area">
                 <span class="brand-tech-text">Technetics</span>
             </div>
@@ -1464,16 +1299,16 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
 
-        <a href="/garlock" class="brand-card garlock" style="text-decoration: none; color: inherit;">
+        <a href="/garlock" class="brand-card garlock" aria-label="Open Garlock decoder">
             <div class="brand-logo-area">
                 <span class="brand-garlock-text">Garlock</span>
             </div>
-            <h3>Garlock Helicoflex</h3>
+            <h3>Garlock MOR 4</h3>
             <p>Decode Metal O-Rings from Catalog Reference MOR 4 — materials, tubing, wall, type, and coatings.</p>
             <span class="btn-select">Launch Decoder</span>
         </a>
 
-        <a href="/trelleborg" class="brand-card trelleborg" style="text-decoration: none; color: inherit;">
+        <a href="/trelleborg" class="brand-card trelleborg" aria-label="Open Trelleborg decoder">
             <div class="brand-logo-area">
                 <span class="brand-trelleborg-text">Trelleborg</span>
             </div>
@@ -1482,7 +1317,7 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
 
-        <a href="/eaton" class="brand-card eaton" style="text-decoration: none; color: inherit;">
+        <a href="/eaton" class="brand-card eaton" aria-label="Open Eaton decoder">
             <div class="brand-logo-area">
                 <span class="brand-eaton-text">Eaton</span>
             </div>
@@ -1491,7 +1326,7 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
 
-        <a href="/jetseal" class="brand-card jetseal" style="text-decoration: none; color: inherit;">
+        <a href="/jetseal" class="brand-card jetseal" aria-label="Open JETSEAL decoder">
             <div class="brand-logo-area">
                 <span class="brand-jetseal-text">JETSEAL</span>
             </div>
@@ -1500,6 +1335,49 @@
             <span class="btn-select">Launch Decoder</span>
         </a>
     </div>
+
+    </section>
+<section id="cross-reference" class="learn">
+  <div class="frame walk">
+    <div>
+      <div class="kicker"><i></i> Cross-reference</div>
+      <h2>Read the code. <br>Check the fit.</h2>
+      <p>Select a field in this Parker code to see what it means. Before ordering a replacement, confirm the groove, material and operating conditions with an engineer.</p>
+      <a class="go" href="/parker?pn=ECI-003160-12-14-6-CPC">Open full decode <span>→</span></a>
+    </div>
+    <article class="decode-card">
+      <h3>Parker <span>Metal C-ring</span></h3>
+      <div id="segments" role="group" aria-label="Explore fields in this example part number">
+        <button aria-pressed="true" data-title="Seal type" data-note="Inch series C-ring for internal pressure.">ECI</button>-<button aria-pressed="false" data-title="Outside diameter" data-note="3.160 inches, or 80.26 mm rounded.">003160</button>-<button aria-pressed="false" data-title="Cross section" data-note="3.96 mm free height with a 0.61 mm wall.">12</button>-<button aria-pressed="false" data-title="Material" data-note="Alloy 718, a nickel-based alloy.">14</button>-<button aria-pressed="false" data-title="Heat treatment" data-note="Solution and precipitation heat treatment.">6</button>-<button aria-pressed="false" data-title="Finish" data-note="Copper plating, thickness code C.">CPC</button>
+      </div>
+      <div class="reading" aria-live="polite"><strong>Seal type</strong><span>Inch series C-ring for internal pressure.</span></div>
+      <div class="mapped"><div>Sonkit <span>Suggested equivalent</span></div>
+        <code>CI-OD80.26*3.96*0.61mm-Alloy718-SAAH-Cu38/64</code>
+        <a href="/guides/parker-metal-seal-cross-reference">Check the mapping ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="frame resources" id="engineering-guides">
+  <div class="kicker"><i></i> Engineering Reference</div>
+  <div class="resource-head"><h2>Catalog guides</h2><a class="go" href="/guides/">All guides →</a></div>
+<ul class="directory">
+            <li><a href="/guides/parker-c-ring-part-number">Parker C-Ring CI/CE/CA</a></li>
+            <li><a href="/guides/parker-o-ring-part-number">Parker O-Ring codes</a></li>
+            <li><a href="/guides/htms-metal-o-ring-oi-ovi-ogi">HTMS O-Ring OVI/OGI</a></li>
+            <li><a href="/guides/htms-metal-c-ring-ci-ce-cse-jce">HTMS C-Ring / JCE</a></li>
+            <li><a href="/guides/trelleborg-wills-rings-o-mot-mov-mow">Wills Rings® O</a></li>
+            <li><a href="/guides/eaton-c-seal-61-62-63-decoder">Eaton C-Seal 61–63</a></li>
+            <li><a href="/guides/garlock-mor4-metal-o-ring-decoder">Garlock MOR 4</a></li>
+            <li><a href="/guides/technetics-machined-static-metal-seals">Technetics Machined Static</a></li>
+            <li><a href="/guides/metal-o-ring-vs-c-ring-vs-e-ring">O-Ring vs C-Ring vs E-Ring</a></li>
+            <li><a href="/guides/parker-metal-seal-cross-reference">Parker → Sonkit X-Ref</a></li>
+            <li><a href="/guides/htms-metal-seal-cross-reference">HTMS → Sonkit X-Ref</a></li>
+            <li><a href="/guides/eaton-metal-seal-cross-reference">Eaton → Sonkit X-Ref</a></li>
+        </ul>
+  <details id="catalogs"><summary>Catalog coverage and usage</summary>
+    <!-- Unified live multi-brand decode scoreboard (split-flap) -->
+    <div id="brandScoreboard" class="brand-scoreboard" hidden aria-live="polite" aria-label="Live decode scoreboard"></div>
 
     <!-- Metal Ring Seal Product Coverage Dashboard -->
     <section class="coverage-dashboard" id="coverage-dashboard" aria-labelledby="coverage-dashboard-title">
@@ -1551,84 +1429,9 @@
         </div>
     </section>
 
-    <section class="guides-portal-section" id="engineering-guides" aria-labelledby="engineering-guides-title">
-        <h2 id="engineering-guides-title" class="section-title" style="text-align:left;margin-bottom:0.5rem;">Engineering Reference &amp; Cross-Reference Guides</h2>
-        <p style="color:#475569;max-width:46rem;line-height:1.55;margin:0 0 1.1rem;">Catalog-verified part-number syntax tables, worked examples, and Sonkit <strong>Suggested Equivalents</strong> for engineering reference — served as fast static HTML.</p>
-        <p style="margin:0 0 0.85rem;"><a href="/guides/" style="color:#0D7A6F;font-weight:700;text-decoration:none;">Browse all guides →</a></p>
-        <ul class="guides-portal-list" style="display:grid;gap:0.45rem 1.25rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding-left:1.1rem;margin:0;color:#475569;">
-            <li><a href="/guides/parker-c-ring-part-number" style="color:#0D7A6F;">Parker C-Ring CI/CE/CA</a></li>
-            <li><a href="/guides/parker-o-ring-part-number" style="color:#0D7A6F;">Parker O-Ring codes</a></li>
-            <li><a href="/guides/htms-metal-o-ring-oi-ovi-ogi" style="color:#0D7A6F;">HTMS O-Ring OVI/OGI</a></li>
-            <li><a href="/guides/htms-metal-c-ring-ci-ce-cse-jce" style="color:#0D7A6F;">HTMS C-Ring / JCE</a></li>
-            <li><a href="/guides/trelleborg-wills-rings-o-mot-mov-mow" style="color:#0D7A6F;">Wills Rings® O</a></li>
-            <li><a href="/guides/eaton-c-seal-61-62-63-decoder" style="color:#0D7A6F;">Eaton C-Seal 61–63</a></li>
-            <li><a href="/guides/garlock-mor4-metal-o-ring-decoder" style="color:#0D7A6F;">Garlock MOR 4</a></li>
-            <li><a href="/guides/technetics-machined-static-metal-seals" style="color:#0D7A6F;">Technetics Machined Static</a></li>
-            <li><a href="/guides/metal-o-ring-vs-c-ring-vs-e-ring" style="color:#0D7A6F;">O-Ring vs C-Ring vs E-Ring</a></li>
-            <li><a href="/guides/parker-metal-seal-cross-reference" style="color:#0D7A6F;">Parker → Sonkit X-Ref</a></li>
-            <li><a href="/guides/htms-metal-seal-cross-reference" style="color:#0D7A6F;">HTMS → Sonkit X-Ref</a></li>
-            <li><a href="/guides/eaton-metal-seal-cross-reference" style="color:#0D7A6F;">Eaton → Sonkit X-Ref</a></li>
-        </ul>
-    </section>
-</div>
 
-<!-- Features Section -->
-<section class="features-section" id="features">
-    <div class="container">
-        <h2 class="section-title">Core Features</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>Instant Decoding</h3>
-                <p>One-click decoding of Parker, HTMS and other seal part numbers with real-time format validation</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔄</div>
-                <h3>Dual Unit System</h3>
-                <p>Automatic Imperial/Metric conversions with precision calculations</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔬</div>
-                <h3>Material Database</h3>
-                <p>Complete material specifications, heat treatments, and plating information</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Performance Data</h3>
-                <p>Reference seating loads, working pressures, and springback values</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Statistics Section -->
-<section class="stats-section">
-    <div class="container">
-        <div class="stats-grid">
-            <div class="stat-item">
-                <h3>6</h3>
-                <p>Manufacturers</p>
-                <small>Parker · HTMS · Technetics · Garlock · Trelleborg · Eaton · JETSEAL</small>
-            </div>
-            <div class="stat-item">
-                <h3>35+</h3>
-                <p>Seal Types</p>
-                <small>C-Ring, O-Ring, E-Ring, U-Ring & More</small>
-            </div>
-            <div class="stat-item">
-                <h3>⚡ Fast</h3>
-                <p>Instant Results</p>
-                <small>Decode in Seconds</small>
-            </div>
-            <div class="stat-item">
-                <h3>5</h3>
-                <p>Languages Supported</p>
-                <small>EN | 中文 | RU | FR | ES</small>
-            </div>
-        </div>
-    </div>
-</section>
-
+  </details>
+  <details id="demos"><summary>Watch decoder walkthroughs</summary>
 <!-- Preview Section -->
 <section class="preview-section" aria-labelledby="preview-section-title">
     <div class="preview-header">
@@ -1649,7 +1452,7 @@
                 <div class="preview-btn">Launch Decoder</div>
             </div>
             <div class="preview-media">
-                <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="parker-preview-poster.webp" width="800" height="438" aria-label="Parker PN Decoder Preview">
+                <video class="preview-video" muted loop playsinline preload="none" poster="parker-preview-poster.webp" width="800" height="438" aria-label="Parker PN Decoder Preview">
                     <source src="parker-preview.webm" type="video/webm">
                     <source src="parker-preview.mp4" type="video/mp4">
                 </video>
@@ -1662,7 +1465,7 @@
                 <div class="preview-btn">Launch Decoder</div>
             </div>
             <div class="preview-media">
-                <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="htms-preview-poster.webp" width="800" height="438" aria-label="HTMS PN Decoder Preview">
+                <video class="preview-video" muted loop playsinline preload="none" poster="htms-preview-poster.webp" width="800" height="438" aria-label="HTMS PN Decoder Preview">
                     <source src="htms-preview.webm" type="video/webm">
                     <source src="htms-preview.mp4" type="video/mp4">
                 </video>
@@ -1675,7 +1478,7 @@
                 <div class="preview-btn">Launch Decoder</div>
             </div>
             <div class="preview-media">
-                <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="technetics-preview-poster.webp" width="800" height="438" aria-label="Technetics PN Decoder Preview">
+                <video class="preview-video" muted loop playsinline preload="none" poster="technetics-preview-poster.webp" width="800" height="438" aria-label="Technetics PN Decoder Preview">
                     <source src="technetics-preview.webm" type="video/webm">
                     <source src="technetics-preview.mp4" type="video/mp4">
                 </video>
@@ -1688,7 +1491,7 @@
                 <div class="preview-btn">Launch Decoder</div>
             </div>
             <div class="preview-media">
-                <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="garlock-preview-poster.webp" width="800" height="438" aria-label="Garlock PN Decoder Preview">
+                <video class="preview-video" muted loop playsinline preload="none" poster="garlock-preview-poster.webp" width="800" height="438" aria-label="Garlock PN Decoder Preview">
                     <source src="garlock-preview.webm" type="video/webm">
                     <source src="garlock-preview.mp4" type="video/mp4">
                 </video>
@@ -1701,7 +1504,7 @@
                 <div class="preview-btn">Launch Decoder</div>
             </div>
             <div class="preview-media">
-                <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="trelleborg-preview-poster.webp" width="800" height="438" aria-label="Trelleborg Wills Rings Decoder Preview">
+                <video class="preview-video" muted loop playsinline preload="none" poster="trelleborg-preview-poster.webp" width="800" height="438" aria-label="Trelleborg Wills Rings Decoder Preview">
                     <source src="trelleborg-preview.webm" type="video/webm">
                     <source src="trelleborg-preview.mp4" type="video/mp4">
                 </video>
@@ -1714,7 +1517,7 @@
                 <div class="preview-btn">Launch Decoder</div>
             </div>
             <div class="preview-media">
-                <video class="preview-video" autoplay muted loop playsinline preload="metadata" poster="eaton-preview-poster.webp" width="800" height="438" aria-label="Eaton PN Decoder Preview">
+                <video class="preview-video" muted loop playsinline preload="none" poster="eaton-preview-poster.webp" width="800" height="438" aria-label="Eaton PN Decoder Preview">
                     <source src="eaton-preview.webm" type="video/webm">
                     <source src="eaton-preview.mp4" type="video/mp4">
                 </video>
@@ -1723,38 +1526,13 @@
     </div>
 </section>
 
-<div class="container" id="app-container">
-    <span class="back-btn" onclick="showHome()">← Back to Manufacturer Selection</span>
-    <h2 id="app-title" style="border-bottom: 2px solid #eee; padding-bottom: 10px; color: #444;">Decoder</h2>
-    <div id="decoder-content" style="background: white; padding: 20px; border-radius: 8px;">
-        <p style="text-align:center; color:#999;">Loading Module...</p>
-    </div>
-</div>
 
-<!-- About Section -->
-<section class="about-section" id="about">
-    <div class="container">
-        <h2 class="section-title">About</h2>
-        <div class="about-content">
-            <p>
-                I am a <span class="highlight-text">sealing specialist and product manager</span> with over 10 years of experience
-                in extreme condition applications, dedicated to delivering <span class="highlight-text">optimal and cost-effective</span>
-                metal sealing solutions.
-            </p>
-            <p>
-                This tool was created to help engineers quickly decode and verify metal seal specifications
-                from various manufacturers. Built with precision and attention to detail,
-                it reflects the same commitment to quality that I bring to every sealing solution.
-            </p>
-            <p style="margin-top: 30px;">
-                <strong>Connect with me:</strong><br>
-                📧 <a href="mailto:johnny@sonkit.cn" style="color: var(--htms-blue);">johnny@sonkit.cn</a> |
-                💼 <a href="https://www.linkedin.com/in/johnny-at-sonkit/" target="_blank" rel="noopener" style="color: var(--htms-blue);">LinkedIn Profile</a>
-            </p>
-        </div>
-    </div>
-</section>
-
+  </details>
+  <details id="about"><summary>About this tool</summary>
+    <p class="sonkit-independent-badge">Independent engineering reference by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+    <p>Compare catalog codes from seven manufacturers. The part number describes the seal, but the drawing and operating conditions determine whether it fits. For a second look, contact <a href="mailto:johnny@sonkit.cn">johnny@sonkit.cn</a>.</p>
+  </details>
+  <details><summary>Feedback and sharing</summary>
 <!-- Comments Section -->
 <section class="comments-section" id="comments">
     <div class="container">
@@ -1851,6 +1629,22 @@
     </div>
 </section>
 
+
+  </details>
+</section>
+</main>
+<dialog id="request" aria-labelledby="request-title">
+  <button type="button" aria-label="Close" class="x">×</button>
+  <div class="kicker"><i></i> Sonkit Sealing</div>
+  <h2 id="request-title">Engineering review</h2>
+  <p>Prepare a request for Johnny at Sonkit. Attach a drawing in your email app if available.</p>
+  <form id="draft">
+    <label>Part number or seal type<input id="part" required maxlength="120" placeholder="e.g. ECI-003160-12-14-6-CPC"></label>
+    <label>Application details <span>(optional)</span><textarea rows="4" maxlength="850" placeholder="Media, pressure, temperature, groove dimensions and quantity"></textarea></label>
+    <button class="decode-btn">Open email draft ↗</button>
+    <a href="mailto:johnny@sonkit.cn">johnny@sonkit.cn</a>
+  </form>
+</dialog>
 <footer class="site-legal-footer">
     <div class="footer-inner">
         <div class="footer-links">
@@ -1886,32 +1680,6 @@
             root: '#brandScoreboard',
             brands: DecodeCounter.BRAND_SCOREBOARD
         });
-    }
-
-    // Smooth scroll for About section
-    document.addEventListener('DOMContentLoaded', function() {
-        const aboutLink = document.querySelector('a[href="#about"]');
-        if (aboutLink) {
-            aboutLink.addEventListener('click', function(e) {
-                e.preventDefault();
-                const aboutSection = document.getElementById('about');
-                if (aboutSection) {
-                    aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        }
-    });
-
-    function showHome() {
-        document.getElementById('brand-selection').style.display = 'block';
-        document.getElementById('app-container').style.display = 'none';
-        document.querySelector('.hero').style.display = 'block';
-        document.querySelector('.features-section').style.display = 'block';
-        document.querySelector('.stats-section').style.display = 'block';
-        document.querySelector('.about-section').style.display = 'block';
-
-        // Scroll to top
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Comments functionality
@@ -2250,10 +2018,17 @@
         });
     });
 
-    // Load comments on page load
+    // Load feedback services only if the visitor opens the discussion.
     document.addEventListener('DOMContentLoaded', () => {
-        loadRecaptcha();
-        loadComments(1);
+        const discussion = document.getElementById('comments').closest('details');
+        const initDiscussion = () => {
+            if (!discussion.open) return;
+            discussion.removeEventListener('toggle', initDiscussion);
+            loadRecaptcha();
+            loadComments(1);
+        };
+        discussion.addEventListener('toggle', initDiscussion);
+        initDiscussion();
 
         // Single-focus preview tabs (only one demo video visible/playing at a time)
         const previewTabs = document.querySelectorAll('.preview-tab[data-preview-brand]');
@@ -2269,7 +2044,7 @@
                 panel.dataset.previewActive = active ? 'true' : 'false';
                 const video = panel.querySelector('video');
                 if (video) {
-                    if (active) {
+                    if (active && document.getElementById('demos').open && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
                         const p = video.play();
                         if (p && typeof p.catch === 'function') p.catch(() => {});
                     } else {
@@ -2293,7 +2068,7 @@
                     const video = entry.target;
                     const panel = video.closest('.preview-item');
                     const isPanelActive = !panel || panel.dataset.previewActive === 'true';
-                    if (entry.isIntersecting && isPanelActive) {
+                    if (entry.isIntersecting && isPanelActive && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
                         const playPromise = video.play();
                         if (playPromise && typeof playPromise.catch === 'function') {
                             playPromise.catch(() => {});
@@ -2310,7 +2085,7 @@
 </script>
 
 <!-- Google reCAPTCHA -->
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
 
 </body>
 </html>

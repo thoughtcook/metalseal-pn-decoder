@@ -12,17 +12,17 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTMS Metal Seal Part Number Decoder (Pro v2)</title>
+    <title>HTMS Metal Seal Part Number Decoder</title>
     <meta name="description" content="Free online HTMS (High Tech Metal Seals) part number decoder for CI, CE, OVI, JCE and other resilient metal seals with materials, heat treatment, plating, and dual unit conversion.">
     <link rel="canonical" href="https://www.metalseal-pn-decoder.com/htms">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="HTMS Metal Seal Part Number Decoder (Pro v2)">
+    <meta property="og:title" content="HTMS Metal Seal Part Number Decoder">
     <meta property="og:description" content="Free online HTMS (High Tech Metal Seals) part number decoder for CI, CE, OVI, JCE and other resilient metal seals with materials, heat treatment, plating, and dual unit conversion.">
     <meta property="og:url" content="https://www.metalseal-pn-decoder.com/htms">
     <meta property="og:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
     <meta property="og:site_name" content="Metal Seal Part Number Decoder">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HTMS Metal Seal Part Number Decoder (Pro v2)">
+    <meta name="twitter:title" content="HTMS Metal Seal Part Number Decoder">
     <meta name="twitter:description" content="Free online HTMS (High Tech Metal Seals) part number decoder for CI, CE, OVI, JCE and other resilient metal seals with materials, heat treatment, plating, and dual unit conversion.">
     <meta name="twitter:image" content="https://www.metalseal-pn-decoder.com/icon-512.png">
 
@@ -32,7 +32,7 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "HTMS Metal Seal Part Number Decoder (Pro v2)",
+          "name": "HTMS Metal Seal Part Number Decoder",
           "url": "https://www.metalseal-pn-decoder.com/htms",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
@@ -897,24 +897,24 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="stylesheet" href="css/sonkit-common.css">
+    <link rel="stylesheet" href="/css/studio.css" media="screen">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <script src="/js/studio.js" defer></script>
 </head>
 <body data-translation-file="htms">
 
 <!-- Navigation Bar -->
-<header>
-    <a href="/" class="logo">
-        <img src="icon-192.png" alt="MetalSeal Decoder Icon">
-        MetalSeal<span>PN Decoder</span>
-    </a>
-    <nav class="nav-links">
-        <a href="/" class="back-home-btn">← Back to Home</a>
-        <a href="/guides/">Guides</a>
-        <a href="/parker">Parker Decoder</a>
-        <a href="/technetics">Technetics Decoder</a>
-        <a href="/garlock">Garlock Decoder</a>
-        <a href="/trelleborg">Trelleborg Decoder</a>
-            <a href="/eaton">Eaton Decoder</a>
+<header class="mast">
+  <div class="frame">
+    <a href="/" class="identity" aria-label="MetalSeal PN Decoder home"><img src="/images/mark.svg" width="34" height="34" alt="">MetalSeal<span>PN Decoder</span></a>
+    <nav aria-label="Primary">
+      <a href="/#decode">Decoder</a>
+      <a href="/#cross-reference">Cross-reference</a>
+      <a href="/guides/">Guides</a>
     </nav>
+    <a class="back-catalog" href="/#brand-selection">All decoders <span>↗</span></a>
+    <button type="button" class="toggle-menu" aria-expanded="false" aria-label="Toggle navigation"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
 </header>
 
 <div class="main-content">
@@ -974,7 +974,7 @@
         <span class="example-link" onclick="fillExample('JCE-005000-4.00M-2/E-1-S50')" data-i18n="exampleJCE">JCE (double layer material)</span>
     </div>
 
-    <div id="errorMsg" class="error-msg"></div>
+    <div id="errorMsg" class="error-msg" role="alert"></div>
 
     <div id="result" class="result-section">
         <div class="section-header" data-i18n="section1Title">1. Seal Type & Size</div>
@@ -2536,16 +2536,16 @@
         return `${sonkitType}-${sizeStr}-${sonkitMat}-${sonkitHT}-${sonkitCoating}`;
     }
 
-    (function applyPnQueryParam() {
+    window.addEventListener('translationsReady', function applyPnQueryParam() {
         try {
             const pn = new URLSearchParams(window.location.search).get('pn');
             if (!pn) return;
             const input = document.getElementById('htmsInput');
-            if (!input) return;
+            if (!input || input.value) return;
             input.value = pn;
             decodeHTMS();
         } catch (e) {}
-    })();
+    }, { once: true });
 </script>
 
 <script src="i18n.js"></script>
