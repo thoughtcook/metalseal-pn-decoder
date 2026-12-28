@@ -600,6 +600,7 @@
     <link rel="stylesheet" href="/css/studio.css" media="screen">
     <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
     <script src="/js/studio.js" defer></script>
+    <script src="/js/decoder-history.js" defer></script>
 </head>
 <body data-translation-file="eaton">
 
@@ -1374,6 +1375,7 @@
     }
 
     async function saveQueryToDatabase(partNumber, decoderType, decodedData) {
+        window.SealHistory?.save(decoderType, partNumber);
         if (decodeCounter) {
             await decodeCounter.recordSuccessfulDecode(partNumber, decodedData);
             return;
