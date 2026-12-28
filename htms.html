@@ -922,7 +922,13 @@
     <div class="hero">
         <h1 data-i18n="pageTitle">HTMS Metal Seal Part Number Decoder</h1>
         <p data-i18n="pageSubtitle">Decode High Tech Metal Seals specifications instantly</p>
-        <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+        <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+            <div class="decode-counter-board">
+                <span class="decode-counter-live" aria-hidden="true"></span>
+                <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
+            </div>
+        </div>
     <nav class="related-guides-bar" aria-label="Related Guides">
       <strong>Related Guides:</strong>
       <a href="/guides/">All Guides</a><span class="sep">·</span>
@@ -966,13 +972,6 @@
         <span class="example-link" onclick="fillExample('CI-009931-3.96M-2/0-1-SN50')" data-i18n="exampleCI">CI (standard)</span>
         <span class="example-link" onclick="fillExample('OVI-009965-3.18M-3/0-1-S50')" data-i18n="exampleOVI">OVI (O-Ring)</span>
         <span class="example-link" onclick="fillExample('JCE-005000-4.00M-2/E-1-S50')" data-i18n="exampleJCE">JCE (double layer material)</span>
-    </div>
-    <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
-        <div class="decode-counter-board">
-            <span class="decode-counter-live" aria-hidden="true"></span>
-            <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
-            <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
-        </div>
     </div>
 
     <div id="errorMsg" class="error-msg"></div>

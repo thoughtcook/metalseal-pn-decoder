@@ -619,7 +619,13 @@
     <div class="hero">
         <h1 data-i18n="pageTitle">Trelleborg Wills Rings® Part Number Decoder</h1>
         <p data-i18n="pageSubtitle">Decode Wills Rings O &amp; C part numbers from the April 2025 catalog (Tables 19–20 &amp; 24–25)</p>
-        <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+        <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+            <div class="decode-counter-board">
+                <span class="decode-counter-live" aria-hidden="true"></span>
+                <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
+            </div>
+        </div>
     <nav class="related-guides-bar" aria-label="Related Guides">
       <strong>Related Guides:</strong>
       <a href="/guides/">All Guides</a><span class="sep">·</span>
@@ -660,13 +666,6 @@
                 <span class="example-link" onclick="fillExample('MCYOR1050-1LR2')" data-i18n="exampleMcy">MCYOR1050-1LR2</span>
                 <span class="example-link" onclick="fillExample('MOTBS1000-1HS')" data-i18n="exampleMotBs">MOTBS1000-1HS</span>
                 <span class="example-link" onclick="fillExample('MCXCS5000-1NU2')" data-i18n="exampleMcxCs">MCXCS5000-1NU2</span>
-            </div>
-            <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
-                <div class="decode-counter-board">
-                    <span class="decode-counter-live" aria-hidden="true"></span>
-                    <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
-                    <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
-                </div>
             </div>
 
             <div id="errorMsg" class="error-msg"></div>

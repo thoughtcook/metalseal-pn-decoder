@@ -232,13 +232,27 @@ test('footnote documents verified-catalog scope including HELICOFLEX®', () => {
   assert.ok(/Sonkit manufactures full-line/i.test(matrix.FOOTNOTE));
 });
 
-test('all decoder pages include Sonkit independent badge + legal disclaimer', () => {
+test('all decoder pages include Sonkit attribution + legal disclaimer (counter in decoder heroes)', () => {
   for (const page of PAGES) {
     const html = read(page);
-    assert.ok(
-      html.includes('sonkit-independent-badge'),
-      `${page} missing independent badge`
-    );
+    if (page === 'index.html') {
+      assert.ok(
+        html.includes('sonkit-independent-badge'),
+        `${page} missing independent badge`
+      );
+    } else {
+      assert.ok(
+        !html.includes('sonkit-independent-badge'),
+        `${page} should omit redundant top independent badge (kept in footer)`
+      );
+      const heroStart = html.indexOf('<div class="hero">');
+      const heroEnd = html.indexOf('<div id="language-switcher">', heroStart);
+      assert.ok(heroStart >= 0 && heroEnd > heroStart, `${page} missing hero section`);
+      assert.ok(
+        html.slice(heroStart, heroEnd).includes('id="decodeCounter"'),
+        `${page} decodeCounter should sit inside the hero under the page title`
+      );
+    }
     assert.ok(
       html.includes('https://www.sonkitsealing.com/'),
       `${page} missing Sonkit link`

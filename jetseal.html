@@ -620,7 +620,13 @@
     <div class="hero">
         <h1 data-i18n="pageTitle">JETSEAL Metallic Seals Part Number Decoder</h1>
         <p data-i18n="pageSubtitle">Decode JETSEAL C-Seals, E-Seals, V-Seals &amp; Omega Seals from JETCAT No. 02–05 Intelligent Part Numbering</p>
-        <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+        <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+            <div class="decode-counter-board">
+                <span class="decode-counter-live" aria-hidden="true"></span>
+                <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
+            </div>
+        </div>
     <nav class="related-guides-bar" aria-label="Related Guides">
       <strong>Related Guides:</strong>
       <a href="/guides/">All Guides</a><span class="sep">·</span>
@@ -659,13 +665,6 @@
                 <span class="example-link" onclick="fillExample('JME 04497-030106-SSB')" data-i18n="exampleOmega">JME 04497-030106-SSB</span>
                 <span class="example-link" onclick="fillExample('JCA 01500-050304-AAA')" data-i18n="exampleCA">JCA 01500-050304-AAA</span>
                 <span class="example-link" onclick="fillExample('JEE 03000-020206')" data-i18n="exampleUnplated">JEE 03000-020206</span>
-            </div>
-            <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
-                <div class="decode-counter-board">
-                    <span class="decode-counter-live" aria-hidden="true"></span>
-                    <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
-                    <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
-                </div>
             </div>
 
             <div id="errorMsg" class="error-msg"></div>

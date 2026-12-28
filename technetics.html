@@ -581,7 +581,13 @@
     <div class="hero">
         <h1 data-i18n="pageTitle">Technetics Machined Static Metal Seals Decoder</h1>
         <p data-i18n="pageSubtitle">Decode Series 1100, 8100, 9100, 9200, and 9300 part numbers from the official catalog</p>
-        <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+        <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+            <div class="decode-counter-board">
+                <span class="decode-counter-live" aria-hidden="true"></span>
+                <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
+            </div>
+        </div>
     <nav class="related-guides-bar" aria-label="Related Guides">
       <strong>Related Guides:</strong>
       <a href="/guides/">All Guides</a><span class="sep">·</span>
@@ -619,13 +625,6 @@
                 <span class="example-link" onclick="fillExample('8100-24-1201')" data-i18n="exampleCustom455">Custom 455</span>
                 <span class="example-link" onclick="fillExample('8100-24-0103')" data-i18n="exampleGold">Gold plating</span>
                 <span class="example-link" onclick="fillExample('9300-036-0307')" data-i18n="example9300">9300 (page 19)</span>
-            </div>
-            <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
-                <div class="decode-counter-board">
-                    <span class="decode-counter-live" aria-hidden="true"></span>
-                    <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
-                    <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
-                </div>
             </div>
 
             <div id="errorMsg" class="error-msg"></div>

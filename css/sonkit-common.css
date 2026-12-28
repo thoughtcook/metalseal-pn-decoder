@@ -278,6 +278,15 @@ body[data-translation-file] .hero h1 {
   color: #99F6E4;
 }
 
+/* Decoder hero counter placement (replaces top independent badge on OEM pages) */
+body[data-translation-file] .hero .decode-counter {
+  margin: 0.95rem auto 0.85rem;
+}
+
+body[data-translation-file] .hero .decode-counter-board {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
 /* --------------------------------------------------------------------------
    Segmented 5-Language Switcher (Crisp Industrial Bar)
    -------------------------------------------------------------------------- */

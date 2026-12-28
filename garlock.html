@@ -619,7 +619,13 @@
     <div class="hero">
         <h1 data-i18n="pageTitle">Garlock Helicoflex Metal O-Rings Decoder (MOR 4)</h1>
         <p data-i18n="pageSubtitle">Decode commercial Metal O-Ring part numbers from Catalog Reference MOR 4</p>
-        <p class="sonkit-independent-badge">Independent Metal Seal Decoder &amp; Cross-Reference Tool — Powered by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
+        <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
+            <div class="decode-counter-board">
+                <span class="decode-counter-live" aria-hidden="true"></span>
+                <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
+                <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
+            </div>
+        </div>
     <nav class="related-guides-bar" aria-label="Related Guides">
       <strong>Related Guides:</strong>
       <a href="/guides/">All Guides</a><span class="sep">·</span>
@@ -656,13 +662,6 @@
                 <span class="example-link" onclick="fillExample('U6312-03625PFD')" data-i18n="examplePF">U6312-03625PFD</span>
                 <span class="example-link" onclick="fillExample('U8312-03625SON')" data-i18n="exampleSO">U8312-03625SON</span>
                 <span class="example-link" onclick="fillExample('U8420-05000SON')" data-i18n="exampleTubing4">U8420-05000SON</span>
-            </div>
-            <div id="decodeCounter" class="decode-counter" hidden aria-live="polite">
-                <div class="decode-counter-board">
-                    <span class="decode-counter-live" aria-hidden="true"></span>
-                    <span class="decode-counter-label" data-i18n="decodeCounterLabel">Part numbers decoded:</span>
-                    <div class="decode-counter-value sf-digits" id="decodeCounterValue"></div>
-                </div>
             </div>
 
             <div id="errorMsg" class="error-msg"></div>
