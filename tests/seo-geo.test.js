@@ -237,9 +237,9 @@ for (const page of pages) {
 test('index.html preview videos reference existing lightweight assets', () => {
   const html = read('index.html');
   assert.ok(!html.includes('preview.gif'), 'GIF embeds should be removed from index.html');
-  const brands = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton'];
-  // Original GIF byte sizes (pre-conversion). Trelleborg never shipped a GIF —
-  // use a 2.5 MB baseline so the lightweight video must stay under ~875 KB total.
+  const brands = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton', 'jetseal'];
+  // Original GIF byte sizes (pre-conversion). Brands without a legacy GIF use a
+  // 2.5 MB baseline so the lightweight video must stay under ~875 KB total.
   const gifBytes = {
     parker: 2593316,
     htms: 5113477,
@@ -247,6 +247,7 @@ test('index.html preview videos reference existing lightweight assets', () => {
     garlock: 11235007,
     trelleborg: 2500000,
     eaton: 2500000,
+    jetseal: 2500000,
   };
   for (const b of brands) {
     assert.ok(html.includes(`${b}-preview.webm`));
@@ -265,7 +266,7 @@ test('index.html preview videos reference existing lightweight assets', () => {
 });
 
 test('legacy preview GIFs are removed from the site root', () => {
-  for (const b of ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton']) {
+  for (const b of ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton', 'jetseal']) {
     assert.ok(!exists(`${b}-preview.gif`), `${b}-preview.gif should be deleted`);
   }
 });

@@ -44,6 +44,7 @@ Temporary Items
 # Local scratch & recording artifacts
 .tmp-preview-record/
 .tmp-preview-record-eaton/
+.tmp-preview-record-*/
 temp_script.js
 convert.js
 csv_to_xlsx.py

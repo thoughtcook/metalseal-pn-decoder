@@ -651,6 +651,15 @@
             background: #004a94;
         }
 
+        .preview-item.jetseal .preview-btn {
+            background: var(--jetseal-steel);
+            color: #fff;
+        }
+
+        .preview-item.jetseal .preview-btn:hover {
+            background: #374151;
+        }
+
         .preview-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
@@ -1443,6 +1452,7 @@
             <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="garlock"><span class="preview-tab-dot" style="background:#16A34A"></span>Garlock</button>
             <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="trelleborg"><span class="preview-tab-dot" style="background:#6D28D9"></span>Trelleborg</button>
             <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="eaton"><span class="preview-tab-dot" style="background:#0284C7"></span>Eaton</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-brand="jetseal"><span class="preview-tab-dot" style="background:#4B5563"></span>JETSEAL</button>
         </div>
     </div>
     <div class="preview-container">
@@ -1520,6 +1530,19 @@
                 <video class="preview-video" muted loop playsinline preload="none" poster="eaton-preview-poster.webp" width="800" height="438" aria-label="Eaton PN Decoder Preview">
                     <source src="eaton-preview.webm" type="video/webm">
                     <source src="eaton-preview.mp4" type="video/mp4">
+                </video>
+            </div>
+        </a>
+
+        <a href="/jetseal" class="preview-item jetseal" data-preview-panel="jetseal">
+            <div class="preview-text">
+                <div class="preview-caption">JETSEAL PN Decoder Preview</div>
+                <div class="preview-btn">Launch Decoder</div>
+            </div>
+            <div class="preview-media">
+                <video class="preview-video" muted loop playsinline preload="none" poster="jetseal-preview-poster.webp" width="800" height="438" aria-label="JETSEAL PN Decoder Preview">
+                    <source src="jetseal-preview.webm" type="video/webm">
+                    <source src="jetseal-preview.mp4" type="video/mp4">
                 </video>
             </div>
         </a>

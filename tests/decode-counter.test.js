@@ -428,15 +428,15 @@ async function run() {
       { cls: 'eaton', varName: '--eaton-blue' },
       { cls: 'jetseal', varName: '--jetseal-steel' }
     ];
-    // Preview demo tabs/videos exist for the six brands that shipped recorded demos.
-    // JETSEAL is on the brand grid + scoreboard; preview media can land in a follow-up.
+    // Preview demo tabs/videos exist for all seven OEM brands.
     var previewBrands = [
       { cls: 'parker', varName: '--parker-gold' },
       { cls: 'htms', varName: '--htms-blue' },
       { cls: 'tech', varName: '--technetics-red' },
       { cls: 'garlock', varName: '--garlock-emerald' },
       { cls: 'trelleborg', varName: '--trelleborg-indigo' },
-      { cls: 'eaton', varName: '--eaton-blue' }
+      { cls: 'eaton', varName: '--eaton-blue' },
+      { cls: 'jetseal', varName: '--jetseal-steel' }
     ];
 
     assert.ok(/\.btn-select\s*\{[^}]*border-radius:\s*50px/.test(html) || /\.btn-select\s*\{[^}]*padding:/.test(html), 'btn-select base pill style missing');

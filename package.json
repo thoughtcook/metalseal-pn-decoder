@@ -26,7 +26,8 @@
     "test:save-query-api": "node tests/save-query-api.test.js",
     "record:garlock-preview": "node scripts/record-garlock-preview.mjs",
     "record:trelleborg-preview": "node scripts/record-trelleborg-preview.mjs",
-    "record:eaton-preview": "node scripts/record-eaton-preview.mjs"
+    "record:eaton-preview": "node scripts/record-eaton-preview.mjs",
+    "record:oem-previews": "node scripts/record-oem-previews.mjs"
   },
   "keywords": [
     "metal-seal",
