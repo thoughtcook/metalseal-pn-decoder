@@ -124,17 +124,18 @@
       table.code-table th, table.code-table td { border: 1px solid var(--border-default); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
       table.code-table th { background: var(--bg-subtle); color: var(--ink-primary); font-weight: 600; }
       table.code-table code { font-family: var(--font-mono); color: var(--brand-text, #0D7A6F); }
-      .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-      .btn-primary, .btn-decode { display: inline-block; background: #0f766e; color: #fff !important; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; border: 1.5px solid #0f766e; }
-      .btn-primary:hover, .btn-decode:hover { background: #0A645B; border-color: #0A645B; }
-      .btn-sonkit-quote { display: inline-block; background: #ffffff !important; color: #0f766e !important; border: 1.5px solid #0f766e !important; text-decoration: none; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem; box-shadow: none; }
-      .btn-sonkit-quote:hover { background: #F0FDFA !important; color: #0A645B !important; border-color: #0A645B !important; }
-      .example-card { border-top: 1px solid var(--border-default); padding: 1rem 0; }
-      .example-card:first-of-type { border-top: 0; padding-top: 0; }
-      .example-card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
-      .decode-list { margin: 0 0 0.75rem; padding-left: 1.1rem; }
-      .sonkit-eq { background: var(--sonkit-bg); border: 1px solid var(--sonkit-border); border-radius: var(--radius-sm); padding: 0.75rem 0.9rem; }
-      .sonkit-xref-label { font-size: 0.78rem; font-weight: 600; color: var(--sonkit-primary); text-transform: uppercase; letter-spacing: 0.04em; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.15rem; }
+      .btn-primary, .btn-decode { display: inline-flex; align-items: center; justify-content: center; background: #145deb; color: #fff !important; text-decoration: none; padding: 0.68rem 1.15rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; border: 1.5px solid #145deb; transition: background 0.18s ease, border-color 0.18s ease; }
+      .btn-primary:hover, .btn-decode:hover { background: #0953d2; border-color: #0953d2; }
+      .btn-sonkit-quote { display: inline-flex; align-items: center; justify-content: center; background: #ffffff !important; color: #104db9 !important; border: 1.5px solid #104db9 !important; text-decoration: none; padding: 0.68rem 1.15rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem; box-shadow: none; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
+      .btn-sonkit-quote:hover { background: #eff5ff !important; color: #0b3c96 !important; border-color: #0b3c96 !important; }
+      .example-card { border: 1px solid #dee6f0; border-radius: 14px; background: #fafcff; padding: 1.15rem 1.25rem; margin-top: 1rem; }
+      .example-card:first-of-type { margin-top: 0.85rem; }
+      .example-card h3 { margin: 0 0 0.55rem; font-size: 1rem; }
+      .example-card > p:last-child { margin-bottom: 0; }
+      .decode-list { margin: 0 0 0.85rem; padding-left: 1.2rem; }
+      .sonkit-eq { background: #eff5ff; border: 1px solid #b8d1ff; border-radius: 10px; padding: 0.75rem 0.95rem; margin: 0 0 0.85rem; }
+      .sonkit-xref-label { font-size: 0.78rem; font-weight: 600; color: #104db9; text-transform: uppercase; letter-spacing: 0.04em; }
       .related-guides ul { display: grid; gap: 0.35rem; padding-left: 1.1rem; margin: 0; }
       .related-guides a { color: var(--sonkit-primary); }
       .faq-item { border-top: 1px solid var(--border-default); padding: 0.85rem 0; }
@@ -158,12 +159,11 @@
 <body class="guide-page" data-translation-file="trelleborg">
 <header class="guide-header">
   <div class="inner">
-    <a class="logo" href="/"><img src="/icon-192.png" alt="">MetalSeal<span>PN Decoder</span></a>
+    <a class="logo" href="/"><img src="/images/mark.svg" width="34" height="34" alt="">MetalSeal<span>PN Decoder</span></a>
     <nav aria-label="Primary">
       <a href="/">Home</a>
-      &nbsp;·&nbsp;
       <a href="/guides/">Guides</a>
-      &nbsp;·&nbsp;<a href="/trelleborg">Trelleborg Decoder</a>
+      <a href="/trelleborg">Trelleborg Decoder</a>
     </nav>
   </div>
 </header>
@@ -253,7 +253,7 @@
     <div class="legal-disclaimer">
       <h3>Trademark &amp; Engineering Cross-Reference Disclaimer</h3>
       
-            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, or Eaton.</p>
+            <p><strong>metalseal-pn-decoder.com</strong> is an independent engineering reference and cross-reference tool operated by <strong>Sonkit Sealing</strong>. It is <strong>not affiliated with, sponsored by, authorized by, or endorsed by</strong> Parker Hannifin, HTMS (High Tech Metal Seals), Technetics Group, Garlock, Trelleborg Sealing Solutions, Eaton, or JETSEAL.</p>
             <p>All brand names, trademarks, and series designations are the property of their respective owners and are used solely for identification and cross-reference purposes (nominative fair use).</p>
             <p>Decoded outputs and Sonkit cross-reference part numbers are <strong>Suggested Equivalents</strong> for engineering reference only — not guaranteed drop-in replacements. Final seal selection, groove dimensions, materials, and certifications (aerospace, nuclear, high-pressure, etc.) must be verified against engineering drawings and actual operating conditions.</p>
     </div>

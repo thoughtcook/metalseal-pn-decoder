@@ -75,7 +75,7 @@
               "name": "How do I send an inquiry for a decoded Parker PN?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use Send Inquiry in the result card; the form prefills the part number."
+                "text": "Use Request Sonkit Quote / Engineering Cross-Check in the result card; the form prefills the part number."
               }
             }
           ]
@@ -1190,7 +1190,8 @@
         <a href="/technetics">Technetics</a>
         <a href="/garlock">Garlock</a>
         <a href="/trelleborg">Trelleborg</a>
-            <a href="/eaton">Eaton</a>
+        <a href="/eaton">Eaton</a>
+        <a href="/jetseal">JETSEAL</a>
     </nav>
 
     <section id="geo-reference" class="geo-reference" aria-labelledby="geo-reference-heading">
@@ -1332,7 +1333,7 @@
         </div>
         <div class="faq-item">
             <p class="faq-q">How do I send an inquiry for a decoded Parker PN?</p>
-            <p class="faq-a">Use Send Inquiry in the result card; the form prefills the part number.</p>
+            <p class="faq-a">Use Request Sonkit Quote / Engineering Cross-Check in the result card; the form prefills the part number.</p>
         </div>
     </section>
 </div>
@@ -2618,7 +2619,7 @@
             const currentLang = window.currentLanguage || 'en';
             
             // Call API to save query
-            const response = await fetch('/api/save-query.js', {
+            const response = await fetch('/api/save-query', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

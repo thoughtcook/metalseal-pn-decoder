@@ -289,8 +289,8 @@ function createDecodeCounter(options) {
     fetchImpl = fetch.bind(typeof globalThis !== 'undefined' ? globalThis : window);
   }
 
-  var countUrl = opts.countUrl || '/api/save-query.js';
-  var saveUrl = opts.saveUrl || '/api/save-query.js';
+  var countUrl = opts.countUrl || '/api/save-query';
+  var saveUrl = opts.saveUrl || '/api/save-query';
   var getLanguage = typeof opts.getLanguage === 'function' ? opts.getLanguage : function () { return 'en'; };
 
   var count = null;
@@ -778,7 +778,7 @@ function mountBrandScoreboard(options) {
   if (!fetchImpl && typeof fetch !== 'undefined') {
     fetchImpl = fetch.bind(typeof globalThis !== 'undefined' ? globalThis : window);
   }
-  var countUrl = opts.countUrl || '/api/save-query.js';
+  var countUrl = opts.countUrl || '/api/save-query';
   var lang = opts.lang || (typeof navigator !== 'undefined' && navigator.language) || 'en';
   var labels = homeLabels(lang);
 

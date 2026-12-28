@@ -75,7 +75,7 @@
               "name": "How can I request a quote for a decoded HTMS part number?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "After decoding, click Send Inquiry in the results. The inquiry form prefills your part number so you can add quantities and contact details."
+                "text": "After decoding, click Request Sonkit Quote / Engineering Cross-Check in the results. The inquiry form prefills your part number so you can add quantities and contact details."
               }
             }
           ]
@@ -1107,7 +1107,8 @@
         <a href="/technetics">Technetics</a>
         <a href="/garlock">Garlock</a>
         <a href="/trelleborg">Trelleborg</a>
-            <a href="/eaton">Eaton</a>
+        <a href="/eaton">Eaton</a>
+        <a href="/jetseal">JETSEAL</a>
     </nav>
 
     <section id="geo-reference" class="geo-reference" aria-labelledby="geo-reference-heading">
@@ -1242,7 +1243,7 @@
         </div>
         <div class="faq-item">
             <p class="faq-q">How can I request a quote for a decoded HTMS part number?</p>
-            <p class="faq-a">After decoding, click Send Inquiry in the results. The inquiry form prefills your part number so you can add quantities and contact details.</p>
+            <p class="faq-a">After decoding, click Request Sonkit Quote / Engineering Cross-Check in the results. The inquiry form prefills your part number so you can add quantities and contact details.</p>
         </div>
     </section>
 </div>
@@ -2353,7 +2354,7 @@
             const currentLang = window.currentLanguage || 'en';
             
             // Call API to save query
-            const response = await fetch('/api/save-query.js', {
+            const response = await fetch('/api/save-query', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

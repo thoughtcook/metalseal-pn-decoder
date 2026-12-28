@@ -75,7 +75,7 @@
               "name": "What does Eaton material code 5 mean?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Material code 5 is not defined in the TF100-35D material table (confirm with Eaton). The Boss C-Seal page recommends Inconel X-750 nearby but does not assign code 5 to X-750. Use Send Inquiry with the decoded specification for engineering cross-reference."
+                "text": "Material code 5 is not defined in the TF100-35D material table (confirm with Eaton). The Boss C-Seal page recommends Inconel X-750 nearby but does not assign code 5 to X-750. Use Request Sonkit Quote / Engineering Cross-Check with the decoded specification for engineering cross-reference."
               }
             }
           ]
@@ -972,7 +972,7 @@
             <dt>What is the Eaton E-Seal part number format?</dt>
             <dd>SS H - M P - DDDD - C where SS = 66–69 (standard or high-flex, internal or external), H = free height 3/4/5, M = material (9 = Inconel 718, W = Waspaloy on high-flex), P = unplated 0/O/Ø only, DDDD = dash, -C required. Example: 664-90-0036-C; high-flex Waspaloy: 684-W0-0036-C.</dd>
             <dt>What does Eaton material code 5 mean?</dt>
-            <dd>Material code 5 is not defined in the TF100-35D material table (confirm with Eaton). The Boss C-Seal page recommends Inconel X-750 nearby but does not assign code 5 to X-750. Use Send Inquiry with the decoded specification for engineering cross-reference.</dd>
+            <dd>Material code 5 is not defined in the TF100-35D material table (confirm with Eaton). The Boss C-Seal page recommends Inconel X-750 nearby but does not assign code 5 to X-750. Use Request Sonkit Quote / Engineering Cross-Check with the decoded specification for engineering cross-reference.</dd>
         </dl>
     </section>
 
@@ -984,6 +984,7 @@
         <a href="/technetics">Technetics</a>
         <a href="/garlock">Garlock</a>
         <a href="/trelleborg">Trelleborg</a>
+        <a href="/jetseal">JETSEAL</a>
     </nav>
 </div>
 
@@ -1379,7 +1380,7 @@
         }
         try {
             const currentLang = (typeof I18n !== 'undefined' && I18n.currentLang) ? I18n.currentLang : 'en';
-            await fetch('/api/save-query.js', {
+            await fetch('/api/save-query', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

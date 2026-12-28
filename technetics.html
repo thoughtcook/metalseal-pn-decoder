@@ -76,7 +76,7 @@
               "name": "How do I inquire about a decoded Technetics PN?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use Send Inquiry in the result card; the form prefills the part number."
+                "text": "Use Request Sonkit Quote / Engineering Cross-Check in the result card; the form prefills the part number."
               }
             }
           ]
@@ -736,7 +736,8 @@
         <a href="/htms">HTMS</a>
         <a href="/garlock">Garlock</a>
         <a href="/trelleborg">Trelleborg</a>
-            <a href="/eaton">Eaton</a>
+        <a href="/eaton">Eaton</a>
+        <a href="/jetseal">JETSEAL</a>
     </nav>
 
     <section id="geo-reference" class="geo-reference">
@@ -833,7 +834,7 @@
         </div>
         <div class="faq-item">
             <p class="faq-q">How do I inquire about a decoded Technetics PN?</p>
-            <p class="faq-a">Use Send Inquiry in the result card; the form prefills the part number.</p>
+            <p class="faq-a">Use Request Sonkit Quote / Engineering Cross-Check in the result card; the form prefills the part number.</p>
         </div>
     </section>
 </div>
@@ -1035,7 +1036,7 @@
         }
         try {
             const currentLang = (typeof I18n !== 'undefined' && I18n.currentLang) ? I18n.currentLang : 'en';
-            await fetch('/api/save-query.js', {
+            await fetch('/api/save-query', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

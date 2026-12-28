@@ -1503,19 +1503,22 @@ body[data-page="portal"] .btn-submit-comment:hover {
   .guide-page .guide-header .logo { gap:0; font-size:21px; letter-spacing:-1px; font-weight:720; color:#101c30 }
   .guide-page .guide-header .logo span { margin-left:5px; color:#526077; font-weight:440 }
   .guide-page .guide-header .logo img { content:url('/images/mark.svg'); margin-right:10px; height:34px; width:34px; border:0; background:none; padding:0 }
-  .guide-page .guide-header nav a { margin:0 5px; color:#293649; font-size:14px; font-weight:510 }
+  .guide-page .guide-header nav { display:flex; align-items:center; gap:20px; flex-wrap:wrap }
+  .guide-page .guide-header nav a { margin:0; color:#293649; font-size:14px; font-weight:510 }
   .guide-page .guide-header nav a:hover { color:#145deb }
   .guide-page .guide-hero { background:radial-gradient(ellipse at top right,#203a65,transparent 63%),#0c182d; padding:54px 5% }
   .guide-page .guide-hero h1 { font-size:clamp(30px,3.15vw,46px); font-weight:620; letter-spacing:-.035em; line-height:1.1; text-wrap:balance }
   .guide-page .guide-hero .lede { color:#c9d5e9; font-size:17px }
   .guide-page .guide-hero .sonkit-independent-badge { display:block; background:transparent; padding:0; border:none; color:#c9d5e9 }
   .guide-page .guide-hero :is(.sonkit-independent-badge,.breadcrumb) a { color:#a6caff }
-  .guide-page .guide-main :is(.hub-card,.guide-section,.example-card) { border:1px solid #dee6f0; border-radius:16px; box-shadow:none }
+  .guide-page .guide-main :is(.sheet,.hub-card,.guide-section,.example-card) { border:1px solid #dee6f0; border-radius:16px; box-shadow:none }
+  .guide-page .guide-main .example-card { padding:1.15rem 1.25rem; background:#fafcff }
   .guide-page .guide-main .hub-card a { color:#1453c4 }
   @media(max-width:720px) {
     .guide-page .guide-header .inner { width:90%; gap:7px; min-height:62px }
     .guide-page .guide-header .logo { font-size:17px }
     .guide-page .guide-header .logo img { width:28px; height:28px; margin-right:6px }
+    .guide-page .guide-header nav { gap:12px }
     .guide-page .guide-header nav a { font-size:12px; margin:0 }
     .guide-page .guide-hero { padding:32px 5% }
     .guide-page .guide-main { min-width:0; overflow-wrap:anywhere }

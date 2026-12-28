@@ -109,6 +109,14 @@
     };
   });
 
+  all('.resources details').forEach(details => {
+    const summary = details.querySelector('summary');
+    if (!summary) return;
+    const syncExpanded = () => summary.setAttribute('aria-expanded', String(details.open));
+    syncExpanded();
+    details.addEventListener('toggle', syncExpanded);
+  });
+
   const dialog = one('#request');
   one('#review').onclick = () => {
     if (pn.value.trim()) one('#part').value = pn.value.trim();

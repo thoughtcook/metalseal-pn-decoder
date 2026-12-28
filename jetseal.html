@@ -630,8 +630,8 @@
       <strong>Related Guides:</strong>
       <a href="/guides/">All Guides</a><span class="sep">·</span>
       <a href="/guides/metal-o-ring-vs-c-ring-vs-e-ring">O vs C vs E</a><span class="sep">·</span>
-      <a href="http://www.jetseal.comcastbiz.net/pdf/csealcatalog.pdf" rel="noopener noreferrer" target="_blank">C-Seal Catalog</a><span class="sep">·</span>
-      <a href="http://www.jetseal.comcastbiz.net/pdf/esealcatalog.pdf" rel="noopener noreferrer" target="_blank">E-Seal Catalog</a>
+      <a href="https://jetseal.com/products_c_seals/" rel="noopener noreferrer" target="_blank">C-Seal Catalog</a><span class="sep">·</span>
+      <a href="https://jetseal.com/products_e_seals/" rel="noopener noreferrer" target="_blank">E-Seal Catalog</a>
     </nav>
 
     </div>
@@ -649,7 +649,7 @@
             <div class="catalog-cite">
                 <span data-i18n="catalogCiteLabel">Official catalogs:</span>
                 <strong data-i18n="catalogCiteLink">JETSEAL JETCAT No. 02–05</strong>
-                <span data-i18n="catalogCiteNote"> — C-Seals, E-Seals, V-Seals, Omega Seals. <a href="http://www.jetseal.comcastbiz.net/pdf/csealcatalog.pdf" rel="noopener noreferrer" target="_blank">C</a> · <a href="http://www.jetseal.comcastbiz.net/pdf/esealcatalog.pdf" rel="noopener noreferrer" target="_blank">E</a> · <a href="http://www.jetseal.comcastbiz.net/pdf/vsealcatalog.pdf" rel="noopener noreferrer" target="_blank">V</a> · <a href="http://www.jetseal.comcastbiz.net/pdf/omegacatalog.pdf" rel="noopener noreferrer" target="_blank">Omega</a> (hosted by JETSEAL).</span>
+                <span data-i18n="catalogCiteNote"> — C-Seals, E-Seals, V-Seals, Omega Seals. <a href="https://jetseal.com/products_c_seals/" rel="noopener noreferrer" target="_blank">C</a> · <a href="https://jetseal.com/products_e_seals/" rel="noopener noreferrer" target="_blank">E</a> · <a href="https://jetseal.com/products_v_seals/" rel="noopener noreferrer" target="_blank">V</a> · <a href="https://jetseal.com/products_omega_seals/" rel="noopener noreferrer" target="_blank">Omega</a> (official JETSEAL site).</span>
             </div>
 
             <div class="input-group">
@@ -784,10 +784,10 @@
         <p>JETSEAL English-unit Intelligent Part Numbers follow <span class="geo-formula">J&lt;GEOM&gt; &lt;DIAM&gt;-&lt;CS&gt;&lt;MAT&gt;&lt;HT&gt;[-&lt;PLATING&gt;]</span>. Optional space after geometry and optional spaces around hyphens are accepted. Omit plating for unplated / bare metal.</p>
         <div class="geo-cite">
             <strong>Primary catalog citations:</strong> JETCAT No. 02 (C-Seals), No. 03 (E-Seals), No. 04 (V-Seals), No. 05 (Omega Seals) —
-            <a href="http://www.jetseal.comcastbiz.net/pdf/csealcatalog.pdf" rel="noopener noreferrer" target="_blank">csealcatalog.pdf</a>,
-            <a href="http://www.jetseal.comcastbiz.net/pdf/esealcatalog.pdf" rel="noopener noreferrer" target="_blank">esealcatalog.pdf</a>,
-            <a href="http://www.jetseal.comcastbiz.net/pdf/vsealcatalog.pdf" rel="noopener noreferrer" target="_blank">vsealcatalog.pdf</a>,
-            <a href="http://www.jetseal.comcastbiz.net/pdf/omegacatalog.pdf" rel="noopener noreferrer" target="_blank">omegacatalog.pdf</a>
+            <a href="https://jetseal.com/products_c_seals/" rel="noopener noreferrer" target="_blank">C-Seals (JETCAT No. 02)</a>,
+            <a href="https://jetseal.com/products_e_seals/" rel="noopener noreferrer" target="_blank">E-Seals (JETCAT No. 03)</a>,
+            <a href="https://jetseal.com/products_v_seals/" rel="noopener noreferrer" target="_blank">V-Seals (JETCAT No. 04)</a>,
+            <a href="https://jetseal.com/products_omega_seals/" rel="noopener noreferrer" target="_blank">Omega Seals (JETCAT No. 05)</a>
         </div>
 
         <h3>Seal geometry codes</h3>
@@ -1225,7 +1225,7 @@
         }
         try {
             const currentLang = (typeof I18n !== 'undefined' && I18n.currentLang) ? I18n.currentLang : 'en';
-            await fetch('/api/save-query.js', {
+            await fetch('/api/save-query', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

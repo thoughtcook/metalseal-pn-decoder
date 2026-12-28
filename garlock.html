@@ -75,7 +75,7 @@
               "name": "How do I request a quote for a decoded part number?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use the Send Inquiry button in the result card; it opens the inquiry form with the part number prefilled."
+                "text": "Use the Request Sonkit Quote / Engineering Cross-Check button in the result card; it opens the inquiry form with the part number prefilled."
               }
             }
           ]
@@ -878,7 +878,7 @@
             <dt>What do type codes SE, PF, NP, and SO mean?</dt>
             <dd>SE = Self-energized on ID; PF = Pressure Filled; NP = Not self-energized, not pressure filled; SO = Self-energized on OD (decoder TYPES table).</dd>
             <dt>How do I request a quote for a decoded part number?</dt>
-            <dd>Use the Send Inquiry button in the result card; it opens the inquiry form with the part number prefilled.</dd>
+            <dd>Use the Request Sonkit Quote / Engineering Cross-Check button in the result card; it opens the inquiry form with the part number prefilled.</dd>
         </dl>
     </section>
 
@@ -889,7 +889,8 @@
         <a href="/htms">HTMS</a>
         <a href="/technetics">Technetics</a>
         <a href="/trelleborg">Trelleborg</a>
-            <a href="/eaton">Eaton</a>
+        <a href="/eaton">Eaton</a>
+        <a href="/jetseal">JETSEAL</a>
     </nav>
 </div>
 
@@ -1179,7 +1180,7 @@
         }
         try {
             const currentLang = (typeof I18n !== 'undefined' && I18n.currentLang) ? I18n.currentLang : 'en';
-            await fetch('/api/save-query.js', {
+            await fetch('/api/save-query', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

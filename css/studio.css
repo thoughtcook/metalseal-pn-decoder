@@ -70,21 +70,25 @@ body header.mast {
 .instrument figcaption b { font:500 12px var(--font-mono); color:#64758d; border-right:1px solid #cad3df; padding-right:13px }
 .instrument button { border-radius:50%; width:37px; height:37px; border:1px solid #d3dce7; background:#ffffffad; color:var(--night); cursor:pointer; transition:.2s }
 .instrument button:hover { background:white; border-color:var(--blue); color:var(--blue) }
-#brand-selection { padding:39px 0 45px }
+#brand-selection { padding:39px 0 46px }
 #brand-selection h2 { justify-content:center; color:#65758c; font-size:11px; gap:18px }
 #brand-selection h2:before,#brand-selection h2:after { content:""; height:1px; width:42px; background:var(--line) }
-#brand-selection .brand-grid { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:21px auto 0; padding:0 }
-#brand-selection .brand-card { display:block; background:none; box-shadow:none; border:0; padding:4px 0; margin:0; min-height:0; width:auto; height:auto; text-decoration:none; color:#394861; transition:.2s }
-#brand-selection .brand-card:hover { transform:translateY(-2px); color:var(--blue) }
+#brand-selection .brand-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; margin:22px auto 0; padding:0 }
+#brand-selection .brand-card { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:#fff; border:1px solid #d4dfec; border-radius:12px; padding:11px 12px; margin:0; min-height:52px; width:100%; height:auto; box-shadow:0 2px 6px rgba(16,28,48,.05),0 1px 2px rgba(16,28,48,.04); text-decoration:none; color:#24344c; cursor:pointer; transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease,color .18s ease }
+#brand-selection .brand-card:after { content:"→"; font:600 13px/1 var(--font-sans); color:#8c9cb3; flex-shrink:0; transition:transform .18s ease,color .18s ease }
+#brand-selection .brand-card:hover { transform:translateY(-2px); background:#f4f8ff; border-color:#7ea8fa; color:var(--blue); box-shadow:0 8px 20px -8px rgba(20,93,235,.28),0 2px 6px rgba(16,28,48,.06) }
+#brand-selection .brand-card:hover:after { color:var(--blue); transform:translateX(2px) }
+#brand-selection .brand-card:active { transform:translateY(0); box-shadow:0 2px 5px rgba(16,28,48,.08) }
+#brand-selection .brand-card:focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-color:var(--blue) }
 #brand-selection .brand-card :is(h3,p,.btn-select) { display:none }
-#brand-selection .brand-logo-area { background:none; height:36px; min-height:0; margin:0; padding:0; border:0; display:flex; align-items:center; justify-content:center; color:inherit }
-#brand-selection .brand-logo-area span { font:900 clamp(17px,1.68vw,24px)/1 "Arial Black",Arial,sans-serif; color:inherit; letter-spacing:-.055em; text-transform:uppercase; background:none; padding:0 }
-#brand-selection .brand-logo-area .brand-parker-text { font:bold clamp(24px,2.3vw,34px)/1 Georgia,serif; letter-spacing:-.07em; text-transform:lowercase }
-#brand-selection .brand-logo-area :is(.brand-htms-text,.brand-jetseal-text) { font-style:italic; letter-spacing:-.035em }
-#brand-selection .brand-logo-area .brand-tech-text { text-transform:none; letter-spacing:-.06em; font-weight:680 }
-#brand-selection .brand-logo-area .brand-trelleborg-text { letter-spacing:.015em; font-size:clamp(13px,1.21vw,18px) }
+#brand-selection .brand-logo-area { background:none; height:28px; min-height:0; min-width:0; margin:0; padding:0; border:0; display:flex; align-items:center; justify-content:center; color:inherit }
+#brand-selection .brand-logo-area span { font:850 clamp(13px,1.15vw,17px)/1 "Arial Black",Arial,sans-serif; color:inherit; letter-spacing:-.04em; text-transform:uppercase; background:none; padding:0; white-space:nowrap }
+#brand-selection .brand-logo-area .brand-parker-text { font:700 clamp(17px,1.5vw,22px)/1 Georgia,serif; letter-spacing:-.05em; text-transform:lowercase }
+#brand-selection .brand-logo-area :is(.brand-htms-text,.brand-jetseal-text) { font-style:italic; letter-spacing:-.03em }
+#brand-selection .brand-logo-area .brand-tech-text { text-transform:none; letter-spacing:-.05em; font-weight:700 }
+#brand-selection .brand-logo-area .brand-trelleborg-text { letter-spacing:.01em; font-size:clamp(11px,.96vw,14px) }
 #brand-selection .brand-logo-area .brand-garlock-text { text-transform:none; font-style:italic }
-#brand-selection .brand-logo-area .brand-eaton-text { letter-spacing:-.085em; transform:scaleX(1.07) }
+#brand-selection .brand-logo-area .brand-eaton-text { letter-spacing:-.05em }
 
 /* Field-by-field reference */
 .learn { background:#0c182d radial-gradient(ellipse at top right,#203a65,transparent 63%); color:white }
@@ -149,15 +153,21 @@ body[data-translation-file] #language-switcher { background:none; border:none; p
 body[data-translation-file] .decoder-wrapper .container { border:1px solid #dfe6ee; border-radius:22px; box-shadow:0 12px 40px #21355509 }
 body[data-translation-file] .decoder-wrapper { padding-top:14px }
 body[data-translation-file] .input-group input[type="text"] { padding:14px; background:#f9fbff; font-size:17px; border-radius:11px }
-body[data-translation-file] .input-group>button { border-radius:11px }
+body[data-translation-file] .input-group>button,
+body[data-translation-file] .input-group>.decode-btn { height:auto; min-height:48px; padding:0 24px; border-radius:11px; background:var(--brand-accent); color:var(--brand-on-fill); font:600 15px/1 var(--font-sans); box-shadow:0 2px 6px rgba(20,93,235,.2) }
+body[data-translation-file] .input-group>button:hover,
+body[data-translation-file] .input-group>.decode-btn:hover { background:var(--brand-hover); filter:none }
 body[data-translation-file] .example-link { border-radius:8px; font-size:13px }
 body[data-translation-file] .section-header { color:#193765; background:#f0f5fc; font-size:15px; font-weight:600; text-transform:none; letter-spacing:0 }
 body[data-translation-file] .grid-row { padding:14px 18px }
 body[data-translation-file] .grid-row .value { min-width:0; overflow-wrap:anywhere }
-body[data-translation-file] .hero .decode-counter-board { background:#182944; border-radius:13px; padding:6px 12px }
+body[data-translation-file] .hero .decode-counter-board { background:#182944; border:1px solid #2b4062; border-radius:13px; padding:7px 14px; box-shadow:0 6px 18px rgba(16,28,48,.14) }
+body[data-translation-file] .hero .decode-counter-label { color:#eef3fa; font-weight:560 }
 body[data-translation-file] .geo-reference { border-radius:18px; overflow-x:auto }
 @media(max-width:1100px) {
   .frame { width:91% }
+  #brand-selection .brand-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:10px }
+  #brand-selection .brand-card { flex:0 1 calc(25% - 8px); min-width:148px; width:auto }
   .searchbar { gap:9px; padding-left:13px }
   .searchbar .decode-btn { padding:0 15px; gap:8px }
   .try { gap:6px }
@@ -200,12 +210,14 @@ body[data-translation-file] .geo-reference { border-radius:18px; overflow-x:auto
   .object { width:100%; max-width:400px; margin:4px auto -5%; font-size:clamp(10px,2.5vw,12px) }
   .instrument figcaption { margin-left:0; gap:10px; font-size:13px }
   .stage:before { mask-image:radial-gradient(ellipse 80% 42% at 60% 74%,black,transparent) }
-  #brand-selection { padding:30px 0 35px }
-  #brand-selection .brand-grid { flex-wrap:wrap; gap:12px 0; justify-content:space-evenly }
-  #brand-selection .brand-card { padding:2px; flex:0 0 24% }
-  #brand-selection .brand-card:nth-child(n+5) { flex-basis:30% }
-  #brand-selection .brand-logo-area span { font-size:clamp(13px,3.9vw,20px) }
-  #brand-selection .brand-logo-area .brand-trelleborg-text { font-size:clamp(11px,3.1vw,16px) }
+  #brand-selection { padding:30px 0 36px }
+  #brand-selection .brand-grid { display:flex; flex-wrap:wrap; gap:9px; justify-content:center }
+  #brand-selection .brand-card { flex:1 1 calc(50% - 9px); max-width:calc(50% - 4.5px); min-width:0; min-height:46px; padding:10px 10px; border-radius:10px; gap:5px }
+  #brand-selection .brand-card:last-child { flex:0 1 calc(50% - 4.5px) }
+  #brand-selection .brand-card:after { font-size:12px }
+  #brand-selection .brand-logo-area span { font-size:clamp(13px,3.6vw,16px) }
+  #brand-selection .brand-logo-area .brand-parker-text { font-size:clamp(16px,4.4vw,20px) }
+  #brand-selection .brand-logo-area .brand-trelleborg-text { font-size:clamp(11.5px,3.2vw,14px) }
   .walk { gap:30px; padding:52px 0 }
   .walk h2 { text-wrap:balance }
 

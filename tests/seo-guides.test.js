@@ -283,8 +283,8 @@ test('guide pages keep high-contrast quote CTA and unclipped dark hero', () => {
     assert.ok(!html.includes('#F6F7F9 55%') && !html.includes('#F6F7F9 50%'), `${file} still has clipped hero gradient`);
     if (html.includes('btn-sonkit-quote')) {
       assert.ok(
-        html.includes('background: #ffffff !important') && html.includes('color: #0f766e !important'),
-        `${file} quote CTA must be white bg + teal text`
+        html.includes('background: #ffffff !important') && html.includes('color: #104db9 !important'),
+        `${file} quote CTA must be white bg + high-contrast studio blue text`
       );
     }
   }
