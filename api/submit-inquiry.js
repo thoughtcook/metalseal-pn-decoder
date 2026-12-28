@@ -1,15 +1,6 @@
 const crypto = require('crypto');
-const { createClient } = require('@supabase/supabase-js');
+const {call}=require('../lib/sql');
 const nodemailer = require('nodemailer');
-
-function createSupabase() {
-  const url = process.env.SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY;
-  if (!url || !anonKey) {
-    throw new Error('Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variable');
-  }
-  return createClient(url, anonKey);
-}
 
 // Email configuration
 // 支持两种方式：
@@ -325,54 +316,11 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'reCAPTCHA verification failed' });
     }
     
-    // Initialize Supabase client
-    const supabase = createSupabase();
-    
-    // Get client IP and user agent
-    const ip_address = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || req.socket.remoteAddress || null;
-    const user_agent = req.headers['user-agent'] || null;
-    
-    // Generate UUID client-side so INSERT does not need RETURNING/.select() under anon RLS
-    const inquiryId = crypto.randomUUID();
-    const { error: inquiryError } = await supabase
-      .from('inquiries')
-      .insert([
-        {
-          id: inquiryId,
-          company_name,
-          contact_name,
-          contact_position: contact_position || null,
-          email,
-          phone: phone || null,
-          decoder_type: decoder_type || 'unknown',
-          language: language || 'en',
-          ip_address,
-          user_agent,
-          status: 'pending'
-        }
-      ]);
-    
-    if (inquiryError) {
-      console.error('Inquiry insert error:', inquiryError);
-      return res.status(500).json({ error: 'Failed to save inquiry' });
-    }
-    
-    // Insert inquiry items (parts)
-    const inquiryItems = parts.map(part => ({
-      inquiry_id: inquiryId,
-      part_number: part.part_number,
-      quantity: part.quantity
-    }));
-    
-    const { error: itemsError } = await supabase
-      .from('inquiry_items')
-      .insert(inquiryItems);
-    
-    if (itemsError) {
-      console.error('Inquiry items insert error:', itemsError);
-      // Continue even if items fail - we have the main inquiry
-    }
-    
+    const ip=req.headers['x-forwarded-for']||req.headers['x-real-ip']||req.socket?.remoteAddress;
+    const inquiryId=crypto.randomUUID();
+    await call('inquiry',{id:inquiryId,company_name,contact_name,contact_position:contact_position||null,email,phone:phone||null,
+      decoder_type:decoder_type||'unknown',language:language||'en',ip_address:ip?String(ip).split(',')[0].trim():null,
+      user_agent:req.headers['user-agent']||null,parts:parts.map(({part_number,quantity})=>({part_number,quantity}))});
     // Send emails
     const emailResults = await sendEmails({
       company_name,
@@ -393,9 +341,7 @@ module.exports = async (req, res) => {
     });
     
   } catch (error) {
-    console.error('API error:', error);
+    console.error('API error:',error.code);
     res.status(500).json({ error: 'Internal server error' });
   }
 };
-
-

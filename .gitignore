@@ -53,3 +53,6 @@ Parker_to_Sonkit.xlsx
 
 # Dependencies
 node_modules/
+
+# Vercel static output
+/dist/

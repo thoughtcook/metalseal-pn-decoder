@@ -1,4 +1,6 @@
 {
   "version": 2,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "buildCommand": "node lib/verify.cjs && node scripts/build-static.cjs",
+  "outputDirectory": "dist"
 }

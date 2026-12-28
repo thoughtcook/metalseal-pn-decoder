@@ -1,13 +1,4 @@
-const { createClient } = require('@supabase/supabase-js');
-
-function createSupabase() {
-  const url = process.env.SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY;
-  if (!url || !anonKey) {
-    throw new Error('Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variable');
-  }
-  return createClient(url, anonKey);
-}
+const {call}=require('../lib/sql');
 
 // Verify reCAPTCHA
 async function verifyRecaptcha(token) {
@@ -79,37 +70,10 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'reCAPTCHA verification failed' });
     }
 
-    // Initialize Supabase client
-    const supabase = createSupabase();
-
-    // Get client IP and user agent
-    const ip_address = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || req.socket.remoteAddress || null;
-    const user_agent = req.headers['user-agent'] || null;
-
-    // Insert comment
-    const { data, error } = await supabase
-      .from('comments')
-      .insert([
-        {
-          name: name.trim(),
-          email: email ? email.trim() : null,
-          company_name: company_name ? company_name.trim() : null,
-          content: content.trim(),
-          rating: rating ? parseInt(rating) : null,
-          parent_id: parent_id ? parseInt(parent_id) : null,
-          ip_address: ip_address ? ip_address.split(',')[0].trim() : null,
-          user_agent: user_agent,
-          status: 'approved' // Immediately approved as per requirements
-        }
-      ])
-      .select()
-      .single();
-
-    if (error) {
-      console.error('Error saving comment:', error);
-      return res.status(500).json({ error: 'Failed to save comment' });
-    }
-
+    const ip=req.headers['x-forwarded-for']||req.headers['x-real-ip']||req.socket?.remoteAddress;
+    const data=await call('comment',{name:name.trim(),email:email?.trim()||null,company_name:company_name?.trim()||null,
+      content:content.trim(),rating:rating?parseInt(rating):null,parent_id:parent_id?parseInt(parent_id):null,
+      ip_address:ip?String(ip).split(',')[0].trim():null,user_agent:req.headers['user-agent']||null});
     // Return success
     return res.status(200).json({
       success: true,
@@ -118,11 +82,7 @@ module.exports = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('API error:', error);
+    console.error('API error:',error.code);
     return res.status(500).json({ error: 'Internal server error' });
   }
 };
-
-
-
-

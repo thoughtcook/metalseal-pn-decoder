@@ -1,17 +1,9 @@
-const { createClient } = require('@supabase/supabase-js');
+const {call}=require('../lib/sql');
 
 const ALLOWED_TYPES = ['parker', 'htms', 'technetics', 'garlock', 'trelleborg', 'eaton', 'jetseal'];
 
-function createSupabase() {
-  const url = process.env.SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY;
-  if (!url || !anonKey) {
-    throw new Error('Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variable');
-  }
-  return createClient(url, anonKey);
-}
-
 async function fetchDecodeCount(supabase, brand) {
+  if(!supabase)return {count:(await call('counts'))[brand]||0,source:'cloudsql',warning:null};
   let count = null;
   let source = 'rpc';
 
@@ -52,6 +44,11 @@ async function fetchDecodeCount(supabase, brand) {
 async function fetchAllDecodeCounts(supabase, brands, fetchOne) {
   const list = Array.isArray(brands) && brands.length ? brands : ALLOWED_TYPES;
   const fetchFn = typeof fetchOne === 'function' ? fetchOne : fetchDecodeCount;
+  if(!supabase && !fetchOne){
+    const values=await call('counts');
+    const counts=Object.fromEntries(list.map(k=>[k,values[k]||0]));
+    return {counts,total:Object.values(counts).reduce((a,b)=>a+b,0),source:'cloudsql'};
+  }
   const results = await Promise.all(list.map((brand) => fetchFn(supabase, brand)));
 
   const counts = {};
@@ -90,7 +87,7 @@ async function fetchAllDecodeCounts(supabase, brands, fetchOne) {
 }
 
 async function handleGetCounts(req, res, deps) {
-  const createClientFn = (deps && deps.createSupabase) || createSupabase;
+  const createClientFn = (deps && deps.createSupabase) || (()=>null);
   const fetchOne = (deps && deps.fetchDecodeCount) || fetchDecodeCount;
   const fetchAll = (deps && deps.fetchAllDecodeCounts) || fetchAllDecodeCounts;
 
@@ -164,11 +161,11 @@ module.exports = async (req, res) => {
     try {
       return await handleGetCounts(req, res);
     } catch (error) {
-      console.error('decode-count GET error:', error);
+      console.error('decode-count GET error:',error.code);
       return res.status(200).json({
         success: false,
         count: null,
-        warning: error.message || 'Count unavailable'
+        warning: 'Count unavailable'
       });
     }
   }
@@ -181,12 +178,12 @@ module.exports = async (req, res) => {
   try {
     return await handlePostSave(req, res);
   } catch (error) {
-    console.error('API error:', error);
+    console.error('API error:',error.code);
     // Don't fail the request if logging fails
     return res.status(200).json({
       success: true,
       message: 'Query processed (logging failed)',
-      warning: error.message
+      warning: 'Logging unavailable'
     });
   }
 };
@@ -196,7 +193,7 @@ module.exports = async (req, res) => {
  * Inserts without .select()/.single() so anon RLS (INSERT-only) succeeds.
  */
 async function handlePostSave(req, res, deps) {
-  const createClientFn = (deps && deps.createSupabase) || createSupabase;
+  const createClientFn = (deps && deps.createSupabase) || (()=>null);
   const fetchOne = (deps && deps.fetchDecodeCount) || fetchDecodeCount;
 
   const {
@@ -225,6 +222,11 @@ async function handlePostSave(req, res, deps) {
   // decoder_queries RLS grants anon INSERT only (no SELECT). INSERT…RETURNING
   // would fail with Postgres 42501 even when the row was written.
   const partNumberNorm = String(part_number).toUpperCase().trim();
+  if(!supabase){
+    const count=await call('decode',{part_number:partNumberNorm,decoder_type:decoderTypeNorm,language:language||'en',
+      ip_address:ip_address?String(ip_address).split(',')[0].trim():null,user_agent,decoded_data:decoded_data||null});
+    return res.status(200).json({success:true,message:'Query logged successfully',part_number:partNumberNorm,count});
+  }
   const { error } = await supabase
     .from('decoder_queries')
     .insert([
