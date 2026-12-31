@@ -126,7 +126,7 @@ body header.mast {
 .resources summary::-webkit-details-marker { display:none }
 .resources summary:after { content:"+"; font-size:24px; font-weight:350 }
 .resources details[open] summary:after { content:"−" }
-.resources .brand-scoreboard { margin:0 auto 26px }
+#brand-selection #brandScoreboard { margin:28px auto 0 }
 #about p { color:var(--slate); max-width:750px; margin:10px 0; padding:0; font:400 16px/1.6 var(--font-sans); display:block; background:none; border:0 }
 #about a { color:var(--blue) }
 .resources .preview-section { padding:20px; border-radius:18px }
@@ -240,6 +240,7 @@ body[data-translation-file] .geo-reference { border-radius:18px; overflow-x:auto
   .instrument figcaption { margin-left:0; gap:10px; font-size:13px }
   .stage:before { mask-image:radial-gradient(ellipse 80% 42% at 60% 74%,black,transparent) }
   #brand-selection { padding:30px 0 36px }
+  #brand-selection #brandScoreboard { margin:20px auto 0 }
   #brand-selection .brand-grid { display:flex; flex-wrap:wrap; gap:9px; justify-content:center }
   #brand-selection .brand-card { flex:1 1 calc(50% - 9px); max-width:calc(50% - 4.5px); min-width:0; min-height:46px; padding:10px 10px; border-radius:10px; gap:5px }
   #brand-selection .brand-card:last-child { flex:0 1 calc(50% - 4.5px) }

@@ -28,10 +28,14 @@ test('Incomplete or unidentified prefixes leave the manufacturer undecided', () 
   }
 });
 
-test('Homepage comments section is directly visible (not collapsed inside details) and uses clean API routes', () => {
+test('Homepage comments section and live scoreboard are directly visible (not collapsed inside details)', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.doesNotMatch(html, /<details[^>]*>\s*<summary>\s*Feedback and sharing\s*<\/summary>/i);
   assert.match(html, /<section class="comments-section" id="comments"/);
+  const brandSection = html.match(/<section id="brand-selection"[\s\S]*?<\/section>/)?.[0] || '';
+  assert.match(brandSection, /id="brandScoreboard"/);
+  const catalogsDetails = html.match(/<details id="catalogs"[\s\S]*?<\/details>/)?.[0] || '';
+  assert.doesNotMatch(catalogsDetails, /id="brandScoreboard"/);
   assert.match(html, /fetch\(`\/api\/get-comments\?page=/);
   assert.match(html, /fetch\('\/api\/submit-comment'/);
   assert.doesNotMatch(html, /\/api\/(?:get-comments|submit-comment)\.js/);
