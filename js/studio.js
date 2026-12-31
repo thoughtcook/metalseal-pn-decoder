@@ -51,7 +51,25 @@
   }
 
   const pn = one('#pn'), status = one('#resolution'), choices = one('#choices');
-  const brands = all('#brand-selection .brand-card');
+  const fallbackBrands = [
+    { id: 'parker', label: 'Parker' },
+    { id: 'htms', label: 'HTMS' },
+    { id: 'technetics', label: 'Technetics' },
+    { id: 'garlock', label: 'Garlock' },
+    { id: 'trelleborg', label: 'Trelleborg' },
+    { id: 'eaton', label: 'Eaton' },
+    { id: 'jetseal', label: 'JETSEAL' }
+  ];
+  function listBrands() {
+    const scoreLinks = all('#brandScoreboard a[data-brand]');
+    if (scoreLinks.length) {
+      return scoreLinks.map(el => ({
+        id: el.dataset.brand,
+        label: (el.querySelector('.brand-score-name') || el).textContent.trim()
+      }));
+    }
+    return fallbackBrands;
+  }
   function clear() {
     status.textContent = '';
     choices.hidden = true;
@@ -75,10 +93,10 @@
       return;
     }
     status.textContent = 'No unique format match. Check the code or choose its manufacturer to continue.';
-    for (const item of brands) {
+    for (const item of listBrands()) {
       const a = document.createElement('a');
-      a.textContent = item.querySelector('.brand-logo-area span').textContent;
-      a.href = destination(item.pathname.slice(1),code);
+      a.textContent = item.label;
+      a.href = destination(item.id,code);
       choices.append(a);
     }
     choices.hidden = false;

@@ -35,7 +35,7 @@ body header.mast {
 .stage:before { content:""; inset:0; position:absolute; background:linear-gradient(90deg,#33659d0a 1px,transparent 1px),linear-gradient(#33659d0a 1px,transparent 1px); background-size:48px 48px; mask-image:radial-gradient(ellipse 39% 78% at 76% 45%,black 20%, transparent 98%) }
 .stage-inner { display:grid; position:relative; grid-template-columns:51% 49%; align-items:center; padding:clamp(40px,3.6vw,58px) 0 }
 .intro { position:relative; z-index:1; padding:24px 0 34px }
-.kicker,#brand-selection h2 { font:600 11px/1.4 var(--font-mono); text-transform:uppercase; letter-spacing:1.6px; margin:0; color:#175bce; display:flex; align-items:center; gap:11px }
+.kicker { font:600 11px/1.4 var(--font-mono); text-transform:uppercase; letter-spacing:1.6px; margin:0; color:#175bce; display:flex; align-items:center; gap:11px }
 .kicker i { width:25px; height:2px; background:currentColor }
 .stage h1 { margin:23px 0 21px; font-size:clamp(42px,5.18vw,75px); font-weight:650; line-height:1.035; letter-spacing:-.044em; word-spacing:.035em; color:var(--night) }
 .stage h1 span { color:var(--blue) }
@@ -70,25 +70,8 @@ body header.mast {
 .instrument figcaption b { font:500 12px var(--font-mono); color:#64758d; border-right:1px solid #cad3df; padding-right:13px }
 .instrument button { border-radius:50%; width:37px; height:37px; border:1px solid #d3dce7; background:#ffffffad; color:var(--night); cursor:pointer; transition:.2s }
 .instrument button:hover { background:white; border-color:var(--blue); color:var(--blue) }
-#brand-selection { padding:39px 0 46px }
-#brand-selection h2 { justify-content:center; color:#65758c; font-size:11px; gap:18px }
-#brand-selection h2:before,#brand-selection h2:after { content:""; height:1px; width:42px; background:var(--line) }
-#brand-selection .brand-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; margin:22px auto 0; padding:0 }
-#brand-selection .brand-card { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:#fff; border:1px solid #d4dfec; border-radius:12px; padding:11px 12px; margin:0; min-height:52px; width:100%; height:auto; box-shadow:0 2px 6px rgba(16,28,48,.05),0 1px 2px rgba(16,28,48,.04); text-decoration:none; color:#24344c; cursor:pointer; transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease,color .18s ease }
-#brand-selection .brand-card:after { content:"→"; font:600 13px/1 var(--font-sans); color:#8c9cb3; flex-shrink:0; transition:transform .18s ease,color .18s ease }
-#brand-selection .brand-card:hover { transform:translateY(-2px); background:#f4f8ff; border-color:#7ea8fa; color:var(--blue); box-shadow:0 8px 20px -8px rgba(20,93,235,.28),0 2px 6px rgba(16,28,48,.06) }
-#brand-selection .brand-card:hover:after { color:var(--blue); transform:translateX(2px) }
-#brand-selection .brand-card:active { transform:translateY(0); box-shadow:0 2px 5px rgba(16,28,48,.08) }
-#brand-selection .brand-card:focus-visible { outline:2px solid var(--blue); outline-offset:2px; border-color:var(--blue) }
-#brand-selection .brand-card :is(h3,p,.btn-select) { display:none }
-#brand-selection .brand-logo-area { background:none; height:28px; min-height:0; min-width:0; margin:0; padding:0; border:0; display:flex; align-items:center; justify-content:center; color:inherit }
-#brand-selection .brand-logo-area span { font:850 clamp(13px,1.15vw,17px)/1 "Arial Black",Arial,sans-serif; color:inherit; letter-spacing:-.04em; text-transform:uppercase; background:none; padding:0; white-space:nowrap }
-#brand-selection .brand-logo-area .brand-parker-text { font:700 clamp(17px,1.5vw,22px)/1 Georgia,serif; letter-spacing:-.05em; text-transform:lowercase }
-#brand-selection .brand-logo-area :is(.brand-htms-text,.brand-jetseal-text) { font-style:italic; letter-spacing:-.03em }
-#brand-selection .brand-logo-area .brand-tech-text { text-transform:none; letter-spacing:-.05em; font-weight:700 }
-#brand-selection .brand-logo-area .brand-trelleborg-text { letter-spacing:.01em; font-size:clamp(11px,.96vw,14px) }
-#brand-selection .brand-logo-area .brand-garlock-text { text-transform:none; font-style:italic }
-#brand-selection .brand-logo-area .brand-eaton-text { letter-spacing:-.05em }
+#brand-selection { padding:34px 0 44px }
+#brand-selection #brandScoreboard { margin:0 auto }
 
 /* Field-by-field reference */
 .learn { background:#0c182d radial-gradient(ellipse at top right,#203a65,transparent 63%); color:white }
@@ -126,7 +109,6 @@ body header.mast {
 .resources summary::-webkit-details-marker { display:none }
 .resources summary:after { content:"+"; font-size:24px; font-weight:350 }
 .resources details[open] summary:after { content:"−" }
-#brand-selection #brandScoreboard { margin:28px auto 0 }
 #about p { color:var(--slate); max-width:750px; margin:10px 0; padding:0; font:400 16px/1.6 var(--font-sans); display:block; background:none; border:0 }
 #about a { color:var(--blue) }
 .resources .preview-section { padding:20px; border-radius:18px }
@@ -190,13 +172,11 @@ body[data-translation-file] .example-link { border-radius:8px; font-size:13px }
 body[data-translation-file] .section-header { color:#193765; background:#f0f5fc; font-size:15px; font-weight:600; text-transform:none; letter-spacing:0 }
 body[data-translation-file] .grid-row { padding:14px 18px }
 body[data-translation-file] .grid-row .value { min-width:0; overflow-wrap:anywhere }
-body[data-translation-file] .hero .decode-counter-board { background:#182944; border:1px solid #2b4062; border-radius:13px; padding:7px 14px; box-shadow:0 6px 18px rgba(16,28,48,.14) }
-body[data-translation-file] .hero .decode-counter-label { color:#eef3fa; font-weight:560 }
+body[data-translation-file] .hero .decode-counter-board { background:linear-gradient(180deg,#ffffff 0%,#f4f8fd 100%); border:1px solid #d5dfed; border-radius:13px; padding:7px 14px; box-shadow:0 6px 18px -10px rgba(16,28,48,.16) }
+body[data-translation-file] .hero .decode-counter-label { color:#293649; font-weight:600 }
 body[data-translation-file] .geo-reference { border-radius:18px; overflow-x:auto }
 @media(max-width:1100px) {
   .frame { width:91% }
-  #brand-selection .brand-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:10px }
-  #brand-selection .brand-card { flex:0 1 calc(25% - 8px); min-width:148px; width:auto }
   .searchbar { gap:9px; padding-left:13px }
   .searchbar .decode-btn { padding:0 15px; gap:8px }
   .try { gap:6px }
@@ -227,7 +207,7 @@ body[data-translation-file] .geo-reference { border-radius:18px; overflow-x:auto
   .stage-inner { padding:42px 0 27px }
   .intro { padding:0 }
   .stage h1 { font-size:clamp(32px,10.08vw,61px); margin:16px 0; line-height:1.06 }
-  .kicker,#brand-selection h2 { font-size:10px; letter-spacing:1.4px }
+  .kicker { font-size:10px; letter-spacing:1.4px }
   .intro>p { font-size:clamp(16px,3vw,18px); line-height:1.45 }
   #lookup { margin-top:22px }
   .searchbar { border-radius:14px; padding:6px 6px 6px 12px }
@@ -239,15 +219,7 @@ body[data-translation-file] .geo-reference { border-radius:18px; overflow-x:auto
   .object { width:100%; max-width:400px; margin:4px auto -5%; font-size:clamp(10px,2.5vw,12px) }
   .instrument figcaption { margin-left:0; gap:10px; font-size:13px }
   .stage:before { mask-image:radial-gradient(ellipse 80% 42% at 60% 74%,black,transparent) }
-  #brand-selection { padding:30px 0 36px }
-  #brand-selection #brandScoreboard { margin:20px auto 0 }
-  #brand-selection .brand-grid { display:flex; flex-wrap:wrap; gap:9px; justify-content:center }
-  #brand-selection .brand-card { flex:1 1 calc(50% - 9px); max-width:calc(50% - 4.5px); min-width:0; min-height:46px; padding:10px 10px; border-radius:10px; gap:5px }
-  #brand-selection .brand-card:last-child { flex:0 1 calc(50% - 4.5px) }
-  #brand-selection .brand-card:after { font-size:12px }
-  #brand-selection .brand-logo-area span { font-size:clamp(13px,3.6vw,16px) }
-  #brand-selection .brand-logo-area .brand-parker-text { font-size:clamp(16px,4.4vw,20px) }
-  #brand-selection .brand-logo-area .brand-trelleborg-text { font-size:clamp(11.5px,3.2vw,14px) }
+  #brand-selection { padding:24px 0 32px }
   .walk { gap:30px; padding:52px 0 }
   .walk h2 { text-wrap:balance }
 

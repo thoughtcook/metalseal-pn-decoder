@@ -177,9 +177,10 @@ async function run() {
     var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'decode-counter.js'), 'utf8');
     assert.ok(src.includes('brand-scoreboard-subtitle'), 'missing subtitle class');
     assert.ok(src.includes("Part numbers we've decoded so far"), 'missing English subtitle copy');
-    assert.ok(src.includes('color:#334155'), 'missing dark-slate subtitle color for metallic panel');
+    assert.ok(src.includes('color:#5c6e87'), 'missing muted slate subtitle color for light panel');
     assert.ok(src.includes('font-size:12.5px'), 'missing ~12.5px subtitle size');
     assert.ok(src.includes('text-transform:none'), 'subtitle must not inherit all-caps');
+    assert.ok(src.includes('brand-scoreboard-footer'), 'missing bottom-center scoreboard footer');
   });
 
   await test('initial count load sets count from API', async function () {
@@ -389,45 +390,34 @@ async function run() {
     assert.strictEqual(store.has('parker:D'), true);
   });
 
-  await test('brushed metallic scoreboard styles are injected (gunmetal flaps + silver panel)', function () {
+  await test('light precision-instrument scoreboard styles and layout are injected', function () {
     var fs = require('fs');
     var src = fs.readFileSync(path.join(__dirname, '..', 'js', 'decode-counter.js'), 'utf8');
-    assert.ok(src.includes('linear-gradient(180deg,#e4e8ef 0%,#d5dce6 52%,#c9d2df 100%)'), 'missing brushed metal panel gradient');
-    assert.ok(src.includes('border:1px solid #aeb8c7'), 'missing machined metallic border');
-    assert.ok(src.includes('inset 0 1px 0 rgba(255,255,255,0.75)'), 'missing specular inner highlight');
-    assert.ok(src.includes('linear-gradient(180deg,#4e5968 0%,#3d4756 100%)'), 'missing gunmetal top flap');
-    assert.ok(src.includes('linear-gradient(180deg,#36404e 0%,#455060 100%)'), 'missing gunmetal bottom flap');
-    assert.ok(src.includes('color:#f8fafc'), 'missing off-white digit color');
-    assert.ok(src.includes('rgba(15,23,42,0.55)'), 'missing hinge crease');
+    assert.ok(src.includes('linear-gradient(180deg,#ffffff 0%,#f6f9fd 100%)'), 'missing light ceramic panel gradient');
+    assert.ok(src.includes('border:1px solid #d5dfed'), 'missing light precision border');
+    assert.ok(src.includes('linear-gradient(180deg,#ffffff 0%,#f3f7fc 100%)'), 'missing light ivory top flap');
+    assert.ok(src.includes('linear-gradient(180deg,#eaf0f8 0%,#f8fbff 100%)'), 'missing light ivory bottom flap');
+    assert.ok(src.includes('color:#101c30'), 'missing deep-navy digit color');
     assert.ok(src.includes('top:calc(var(--sf-h) / -2)'), 'missing fixed H/-2 flap alignment');
-    assert.ok(src.includes('linear-gradient(180deg,#eef1f6 0%,#dfe5ee 100%)'), 'missing metallic brand cell surface');
-    assert.ok(src.includes('color:#1e293b'), 'missing dark-slate label typography');
+    assert.ok(src.includes('brand-scoreboard-choose'), 'missing centered Choose a manufacturer heading');
+    assert.ok(src.includes('brand-scoreboard-meta'), 'missing top-left LIVE DECODES + Total meta group');
+    assert.ok(src.includes('brand-scoreboard-footer'), 'missing bottom-center subtitle footer');
   });
 
-  await test('index.html Eaton Launch Decoder has brand btn-select styling', function () {
+  await test('index.html scoreboard exposes all seven clickable OEM links without redundant brand cards', function () {
     var fs = require('fs');
     var html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    assert.ok(html.includes('class="brand-card eaton"'), 'missing Eaton brand card');
-    assert.ok(/\.eaton\s+\.btn-select\s*\{[^}]*background:\s*var\(--eaton-blue\)/.test(html), 'missing .eaton .btn-select brand color');
-    assert.ok(html.includes('--eaton-blue'), 'missing --eaton-blue CSS variable');
-    var eatonCard = html.slice(html.indexOf('class="brand-card eaton"'));
-    eatonCard = eatonCard.slice(0, eatonCard.indexOf('</a>') + 4);
-    assert.ok(eatonCard.includes('class="btn-select"'), 'Eaton card missing btn-select class');
-    assert.ok(eatonCard.includes('Launch Decoder'), 'Eaton card missing Launch Decoder label');
+    assert.ok(!html.includes('class="brand-grid"'), 'redundant .brand-grid should be removed');
+    assert.ok(!html.includes('class="brand-card '), 'redundant .brand-card buttons should be removed');
+    DecodeCounter.BRAND_SCOREBOARD.forEach(function (b) {
+      assert.ok(html.includes('href="' + b.href + '"'), 'missing scoreboard link for ' + b.id);
+      assert.ok(html.includes('data-brand="' + b.id + '"'), 'missing data-brand for ' + b.id);
+    });
   });
 
-  await test('index.html all Launch Decoder pills are styled (cards + preview sections)', function () {
+  await test('index.html all Launch Decoder preview pills are styled', function () {
     var fs = require('fs');
     var html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    var cardBrands = [
-      { cls: 'parker', varName: '--parker-gold' },
-      { cls: 'htms', varName: '--htms-blue' },
-      { cls: 'tech', varName: '--technetics-red' },
-      { cls: 'garlock', varName: '--garlock-emerald' },
-      { cls: 'trelleborg', varName: '--trelleborg-indigo' },
-      { cls: 'eaton', varName: '--eaton-blue' },
-      { cls: 'jetseal', varName: '--jetseal-steel' }
-    ];
     // Preview demo tabs/videos exist for all seven OEM brands.
     var previewBrands = [
       { cls: 'parker', varName: '--parker-gold' },
@@ -439,15 +429,7 @@ async function run() {
       { cls: 'jetseal', varName: '--jetseal-steel' }
     ];
 
-    assert.ok(/\.btn-select\s*\{[^}]*border-radius:\s*50px/.test(html) || /\.btn-select\s*\{[^}]*padding:/.test(html), 'btn-select base pill style missing');
     assert.ok(/\.preview-btn\s*\{[^}]*border-radius:\s*50px/.test(html), 'preview-btn pill border-radius missing');
-
-    cardBrands.forEach(function (b) {
-      var cardRe = new RegExp('class="brand-card ' + b.cls + '"');
-      assert.ok(cardRe.test(html), 'missing brand card .' + b.cls);
-      var styleRe = new RegExp('\\.' + b.cls + '\\s+\\.btn-select\\s*\\{[^}]*background:\\s*var\\(' + b.varName + '\\)');
-      assert.ok(styleRe.test(html), 'missing card pill color for .' + b.cls);
-    });
 
     previewBrands.forEach(function (b) {
       var itemRe = new RegExp('class="preview-item ' + b.cls + '"');

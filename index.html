@@ -1283,76 +1283,27 @@
     </figure>
   </div>
 </section>
-<section id="brand-selection" class="frame">
-  <h2>Choose a manufacturer</h2>
-<div class="brand-grid">
-        <a href="/parker" class="brand-card parker" aria-label="Open Parker decoder">
-            <div class="brand-logo-area">
-                <span class="brand-parker-text">Parker</span>
-            </div>
-            <h3>Parker Engineered Seals</h3>
-            <p>Decode C-Rings, E-Rings, O-Rings, and U-Rings. Supports English (E) and Metric (M) series.</p>
-            <span class="btn-select">Launch Decoder</span>
-        </a>
-
-        <a href="/htms" class="brand-card htms" aria-label="Open HTMS decoder">
-            <div class="brand-logo-area">
-                <span class="brand-htms-text">HTMS</span>
-            </div>
-            <h3>High Tech Metal Seals</h3>
-            <p>Analyze CI, CE, OVI, JCE and other resilient metal seals. Includes full metric/imperial conversion.</p>
-            <span class="btn-select">Launch Decoder</span>
-        </a>
-
-        <a href="/technetics" class="brand-card tech" aria-label="Open Technetics decoder">
-            <div class="brand-logo-area">
-                <span class="brand-tech-text">Technetics</span>
-            </div>
-            <h3>Technetics Group</h3>
-            <p>Decode Machined Static Metal Seals (Series 1100, 8100, 9100, 9200, 9300).</p>
-            <span class="btn-select">Launch Decoder</span>
-        </a>
-
-        <a href="/garlock" class="brand-card garlock" aria-label="Open Garlock decoder">
-            <div class="brand-logo-area">
-                <span class="brand-garlock-text">Garlock</span>
-            </div>
-            <h3>Garlock MOR 4</h3>
-            <p>Decode Metal O-Rings from Catalog Reference MOR 4 — materials, tubing, wall, type, and coatings.</p>
-            <span class="btn-select">Launch Decoder</span>
-        </a>
-
-        <a href="/trelleborg" class="brand-card trelleborg" aria-label="Open Trelleborg decoder">
-            <div class="brand-logo-area">
-                <span class="brand-trelleborg-text">Trelleborg</span>
-            </div>
-            <h3>Trelleborg Wills Rings®</h3>
-            <p>Decode Wills Rings O &amp; C (MOT/MOV/MOW, MCX/MCY) — metric &amp; inch systems from the April 2025 catalog.</p>
-            <span class="btn-select">Launch Decoder</span>
-        </a>
-
-        <a href="/eaton" class="brand-card eaton" aria-label="Open Eaton decoder">
-            <div class="brand-logo-area">
-                <span class="brand-eaton-text">Eaton</span>
-            </div>
-            <h3>Eaton Resilient Metallic Seals</h3>
-            <p>Decode C-Seals 61/62/63, E-Seals 66–69, and Boss C-Seals 80 from Eaton TF100-35D (October 2013).</p>
-            <span class="btn-select">Launch Decoder</span>
-        </a>
-
-        <a href="/jetseal" class="brand-card jetseal" aria-label="Open JETSEAL decoder">
-            <div class="brand-logo-area">
-                <span class="brand-jetseal-text">JETSEAL</span>
-            </div>
-            <h3>JETSEAL Metallic Seals</h3>
-            <p>Decode C-Seals, E-Seals, V-Seals &amp; Omega Seals from official JETCAT No. 02–05 Intelligent Part Numbering.</p>
-            <span class="btn-select">Launch Decoder</span>
-        </a>
+<section id="brand-selection" class="frame" aria-label="Choose a manufacturer">
+    <!-- Unified live multi-brand decode scoreboard (also serves as the 7-OEM decoder launcher) -->
+    <div id="brandScoreboard" class="brand-scoreboard" aria-live="polite" aria-label="Live decode scoreboard">
+      <div class="brand-scoreboard-header">
+        <div class="brand-scoreboard-meta">
+          <span class="brand-scoreboard-heading"><span class="decode-counter-live" aria-hidden="true"></span><span>LIVE DECODES</span></span>
+        </div>
+        <h2 class="brand-scoreboard-choose">Choose a manufacturer</h2>
+      </div>
+      <div class="brand-scoreboard-grid">
+        <a href="/parker" class="brand-score-cell" data-brand="parker" style="--brand-accent:#fdb913" aria-label="Open Parker decoder"><span class="brand-score-head"><span class="brand-score-name">Parker</span><span class="brand-score-arrow" aria-hidden="true">→</span></span></a>
+        <a href="/htms" class="brand-score-cell" data-brand="htms" style="--brand-accent:#005ca9" aria-label="Open HTMS decoder"><span class="brand-score-head"><span class="brand-score-name">HTMS</span><span class="brand-score-arrow" aria-hidden="true">→</span></span></a>
+        <a href="/technetics" class="brand-score-cell" data-brand="technetics" style="--brand-accent:#e31b23" aria-label="Open Technetics decoder"><span class="brand-score-head"><span class="brand-score-name">Technetics</span><span class="brand-score-arrow" aria-hidden="true">→</span></span></a>
+        <a href="/garlock" class="brand-score-cell" data-brand="garlock" style="--brand-accent:#059669" aria-label="Open Garlock decoder"><span class="brand-score-head"><span class="brand-score-name">Garlock</span><span class="brand-score-arrow" aria-hidden="true">→</span></span></a>
+        <a href="/trelleborg" class="brand-score-cell" data-brand="trelleborg" style="--brand-accent:#1d4ed8" aria-label="Open Trelleborg decoder"><span class="brand-score-head"><span class="brand-score-name">Trelleborg</span><span class="brand-score-arrow" aria-hidden="true">→</span></span></a>
+        <a href="/eaton" class="brand-score-cell" data-brand="eaton" style="--brand-accent:#0066b3" aria-label="Open Eaton decoder"><span class="brand-score-head"><span class="brand-score-name">Eaton</span><span class="brand-score-arrow" aria-hidden="true">→</span></span></a>
+        <a href="/jetseal" class="brand-score-cell" data-brand="jetseal" style="--brand-accent:#4b5563" aria-label="Open JETSEAL decoder"><span class="brand-score-head"><span class="brand-score-name">JETSEAL</span><span class="brand-score-arrow" aria-hidden="true">→</span></span></a>
+      </div>
+      <div class="brand-scoreboard-footer"><span class="brand-scoreboard-subtitle">Part numbers we've decoded so far</span></div>
     </div>
-
-    <!-- Unified live multi-brand decode scoreboard (split-flap) -->
-    <div id="brandScoreboard" class="brand-scoreboard" hidden aria-live="polite" aria-label="Live decode scoreboard"></div>
-    </section>
+</section>
 <section id="cross-reference" class="learn">
   <div class="frame walk">
     <div>
