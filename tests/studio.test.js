@@ -42,3 +42,21 @@ test('Homepage comments section and live scoreboard are directly visible (not co
   assert.match(html, /escapeHtml\(comment\.company_name\)/);
   assert.match(html, /typeof grecaptcha !== 'undefined'/);
 });
+
+test('Sonkit Cross-Reference copy button wiring exists for all OEM pages with Sonkit PN output', () => {
+  const studioJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'studio.js'), 'utf8');
+  const studioCss = fs.readFileSync(path.join(__dirname, '..', 'css', 'studio.css'), 'utf8');
+  assert.match(studioJs, /id = 'btnCopySonkit'/);
+  assert.match(studioJs, /navigator\.clipboard/);
+  assert.match(studioJs, /execCommand\('copy'\)/);
+  assert.match(studioJs, /MutationObserver/);
+  assert.match(studioCss, /\.sonkit-xref-row/);
+  assert.match(studioCss, /\.sonkit-copy-btn/);
+  assert.match(studioCss, /\.sonkit-copy-btn\.is-copied/);
+  for (const brand of ['parker', 'htms', 'garlock', 'trelleborg', 'eaton']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', brand + '.html'), 'utf8');
+    assert.match(html, /id="btnConvertSonkit"/, brand + ' missing #btnConvertSonkit');
+    assert.match(html, /id="sonkitBtnText"/, brand + ' missing #sonkitBtnText');
+    assert.match(html, /\/js\/studio\.js/, brand + ' missing /js/studio.js');
+  }
+});

@@ -278,6 +278,37 @@ body[data-translation-file] .action-buttons .btn-sonkit-quote:after { content:"â
 body[data-translation-file] .action-buttons #btnConvertSonkit:hover { background:#e3eeff!important }
 body[data-translation-file] #sonkitBtnIcon { display:none }
 body[data-translation-file] #btnConvertSonkit:before { content:"â‡„"; font-size:20px; font-family:var(--font-sans) }
+body[data-translation-file] .sonkit-xref-row {
+  display:flex; align-items:stretch; justify-content:center; gap:10px;
+  width:100%; max-width:520px; flex-wrap:nowrap;
+}
+body[data-translation-file] .sonkit-xref-row #btnConvertSonkit {
+  flex:1 1 auto; width:auto!important; max-width:420px; min-width:0;
+}
+body[data-translation-file] #btnConvertSonkit[data-converted="true"] #sonkitBtnText {
+  font-family:var(--font-mono); font-size:0.92em; letter-spacing:-0.02em;
+}
+body[data-translation-file] .sonkit-copy-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  flex:none; padding:0 15px; min-height:46px; border-radius:10px;
+  border:1.5px solid #b8d1ff; background:#ffffff; color:#144db7;
+  font:600 14px/1 var(--font-sans); cursor:pointer; white-space:nowrap;
+  box-shadow:0 2px 6px rgba(16,28,48,.05);
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+body[data-translation-file] .sonkit-copy-btn[hidden] { display:none!important }
+body[data-translation-file] .sonkit-copy-btn:hover {
+  background:#eff5ff; border-color:#145deb; color:#145deb; transform:translateY(-1px);
+}
+body[data-translation-file] .sonkit-copy-btn:active { transform:translateY(0) }
+body[data-translation-file] .sonkit-copy-btn:focus-visible { outline:2px solid #145deb; outline-offset:2px }
+body[data-translation-file] .sonkit-copy-btn.is-copied {
+  background:#ecfdf5; border-color:#34d399; color:#047857;
+}
+@media (max-width:480px) {
+  body[data-translation-file] .sonkit-xref-row { flex-wrap:wrap; gap:8px }
+  body[data-translation-file] .sonkit-copy-btn { min-height:42px; padding:0 14px; font-size:13px }
+}
 @media (max-width:360px) {
   .mast .identity { font-size:15px }
   .mast #review,.mast .back-catalog { gap:2px; padding:7px 8px }

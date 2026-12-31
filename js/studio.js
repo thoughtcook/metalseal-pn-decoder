@@ -47,6 +47,115 @@
       input.setAttribute('aria-label',one('h1').textContent);
       input.setAttribute('spellcheck','false');
     }
+
+    // Add a dedicated Copy button that appears beside #btnConvertSonkit once a Sonkit PN is revealed.
+    const sonkitBtn = one('#btnConvertSonkit');
+    const sonkitText = one('#sonkitBtnText');
+    if (sonkitBtn && sonkitText && !one('#btnCopySonkit')) {
+      const COPY_I18N = {
+        en: { copy: 'Copy', copied: 'Copied', aria: 'Copy Sonkit part number' },
+        zh: { copy: '复制', copied: '已复制', aria: '复制 Sonkit 料号' },
+        ru: { copy: 'Копировать', copied: 'Скопировано', aria: 'Копировать номер детали Sonkit' },
+        fr: { copy: 'Copier', copied: 'Copié', aria: 'Copier la référence Sonkit' },
+        es: { copy: 'Copiar', copied: 'Copiado', aria: 'Copiar referencia Sonkit' }
+      };
+      const getCopyLabels = () => {
+        const raw = (typeof I18n !== 'undefined' && I18n.currentLang) || document.documentElement.lang || 'en';
+        return COPY_I18N[String(raw).toLowerCase().slice(0, 2)] || COPY_I18N.en;
+      };
+      const COPY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+      const row = document.createElement('div');
+      row.className = 'sonkit-xref-row';
+      sonkitBtn.parentNode.insertBefore(row, sonkitBtn);
+      row.appendChild(sonkitBtn);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.id = 'btnCopySonkit';
+      copyBtn.className = 'sonkit-copy-btn';
+      copyBtn.hidden = true;
+      row.appendChild(copyBtn);
+
+      let resetTimer = null;
+      const setCopyState = copied => {
+        const labels = getCopyLabels();
+        copyBtn.classList.toggle('is-copied', copied);
+        copyBtn.setAttribute('aria-label', labels.aria);
+        copyBtn.title = labels.aria;
+        copyBtn.innerHTML = (copied ? CHECK_SVG : COPY_SVG) + '<span class="sonkit-copy-label">' + (copied ? labels.copied : labels.copy) + '</span>';
+      };
+      setCopyState(false);
+
+      const flashCopied = () => {
+        if (resetTimer) clearTimeout(resetTimer);
+        setCopyState(true);
+        resetTimer = setTimeout(() => {
+          resetTimer = null;
+          setCopyState(false);
+        }, 1600);
+      };
+
+      const copyText = text => {
+        if (!text) return Promise.reject(new Error('empty'));
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) resolve(); else reject(new Error('copy failed'));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      };
+
+      const isConverted = () => Boolean(window.currentSonkitPN && sonkitText.textContent.trim() === window.currentSonkitPN);
+      const syncCopyBtn = () => {
+        const active = isConverted();
+        copyBtn.hidden = !active;
+        if (active) sonkitBtn.setAttribute('data-converted', 'true');
+        else {
+          sonkitBtn.removeAttribute('data-converted');
+          if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+          setCopyState(false);
+        }
+      };
+
+      copyBtn.addEventListener('click', () => {
+        const pnToCopy = window.currentSonkitPN || sonkitText.textContent.trim();
+        if (!pnToCopy) return;
+        copyText(pnToCopy).then(flashCopied).catch(err => console.error('Failed to copy Sonkit PN:', err));
+      });
+
+      let wasConvertedOnClick = false;
+      sonkitBtn.addEventListener('click', () => {
+        wasConvertedOnClick = isConverted();
+      }, true);
+      sonkitBtn.addEventListener('click', () => {
+        syncCopyBtn();
+        if (wasConvertedOnClick && isConverted()) flashCopied();
+        wasConvertedOnClick = false;
+      });
+
+      if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(syncCopyBtn);
+        observer.observe(sonkitText, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-i18n'] });
+      }
+      window.addEventListener('translationsReady', () => setCopyState(copyBtn.classList.contains('is-copied')));
+      syncCopyBtn();
+    }
     return;
   }
 
