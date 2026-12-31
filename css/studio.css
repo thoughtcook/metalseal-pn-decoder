@@ -129,8 +129,37 @@ body header.mast {
 .resources .brand-scoreboard { margin:0 auto 26px }
 #about p { color:var(--slate); max-width:750px; margin:10px 0; padding:0; font:400 16px/1.6 var(--font-sans); display:block; background:none; border:0 }
 #about a { color:var(--blue) }
-.resources :is(.preview-section,.comments-section,.share-section) { padding:20px; border-radius:18px }
-.resources :is(.preview-section,.comments-section,.share-section) h2 { font-size:26px }
+.resources .preview-section { padding:20px; border-radius:18px }
+.resources .preview-section h2 { font-size:26px }
+body[data-page="portal"] .comments-section {
+  background:#f8fafd; border-top:1px solid var(--line); padding:72px 0 64px;
+}
+body[data-page="portal"] .comments-heading {
+  margin:14px 0 10px; font-size:clamp(30px,3.2vw,44px); line-height:1.08; letter-spacing:-.035em; font-weight:620; color:var(--night);
+}
+body[data-page="portal"] .comments-lead {
+  margin:0 0 32px; color:var(--slate); font-size:17px; line-height:1.55; max-width:580px;
+}
+body[data-page="portal"] .comments-list-wrapper { max-width:820px }
+body[data-page="portal"] .comment-item {
+  background:#fff; border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:14px; padding:20px 22px; box-shadow:0 4px 16px rgba(16,28,48,.04);
+}
+body[data-page="portal"] .comment-form-title {
+  margin:36px 0 16px; font-size:20px; font-weight:600; letter-spacing:-.02em; color:var(--night);
+}
+body[data-page="portal"] .comment-form-wrapper {
+  background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; max-width:820px; margin-bottom:0; box-shadow:0 8px 28px rgba(16,28,48,.05);
+}
+body[data-page="portal"] .btn-submit-comment {
+  background:linear-gradient(#246dff,#0953e2); border-radius:10px; padding:12px 26px; font-weight:580; box-shadow:0 3px 8px #175bce26;
+}
+body[data-page="portal"] .btn-submit-comment:hover { filter:brightness(.93); background:linear-gradient(#246dff,#0953e2) }
+body[data-page="portal"] .share-section {
+  background:#fff; border-top:1px solid var(--line); padding:48px 0;
+}
+body[data-page="portal"] .share-title {
+  color:var(--night); font-size:18px; font-weight:560; letter-spacing:-.015em; margin:0 0 22px;
+}
 #request { width:min(460px,92vw); border:0; border-radius:25px; margin:auto; color:var(--night); padding:34px; box-shadow:0 32px 100px #07153029 }
 #request::backdrop { background:#07132a63; backdrop-filter:blur(6px) }
 #request h2 { font-size:32px; margin-bottom:12px }
@@ -231,7 +260,9 @@ body[data-translation-file] .geo-reference { border-radius:18px; overflow-x:auto
   .directory { grid-template-columns:1fr; margin-bottom:38px }
   .directory a { padding:13px 0 }
   .resources summary { font-size:18px }
-  .resources :is(.preview-section,.comments-section,.share-section) { padding:10px 0 }
+  .resources .preview-section { padding:10px 0 }
+  body[data-page="portal"] .comments-section { padding:48px 0 44px }
+  body[data-page="portal"] .comment-form-wrapper { padding:20px 18px }
   body[data-translation-file] .hero { padding:24px 15px 9px }
   body[data-translation-file] .decoder-wrapper .container { padding:16px }
   body[data-translation-file] .decoder-wrapper { padding:12px }

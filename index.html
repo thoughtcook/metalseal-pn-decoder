@@ -883,6 +883,9 @@
             display: flex;
             gap: 2px;
             margin-top: 5px;
+            color: #d97706;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
         }
 
         .comment-rating span {
@@ -891,9 +894,10 @@
         }
 
         .comment-content {
-            color: #555;
+            color: #374151;
             line-height: 1.6;
             margin-bottom: 15px;
+            white-space: pre-line;
         }
 
         .comment-reply-btn {
@@ -1556,10 +1560,15 @@
     <p class="sonkit-independent-badge">Independent engineering reference by <a href="https://www.sonkitsealing.com/" target="_blank" rel="noopener">Sonkit Sealing</a></p>
     <p>Compare catalog codes from seven manufacturers. The part number describes the seal, but the drawing and operating conditions determine whether it fits. For a second look, contact <a href="mailto:johnny@sonkit.cn">johnny@sonkit.cn</a>.</p>
   </details>
-  <details><summary>Feedback and sharing</summary>
+</section>
+
 <!-- Comments Section -->
-<section class="comments-section" id="comments">
-    <div class="container">
+<section class="comments-section" id="comments" aria-labelledby="comments-heading">
+    <div class="frame">
+        <div class="kicker"><i></i> Community Feedback</div>
+        <h2 id="comments-heading" class="comments-heading">User comments &amp; reviews</h2>
+        <p class="comments-lead">Share feedback, report a part-number edge case, or tell us which OEM catalog you want next.</p>
+
         <!-- Comments List -->
         <div class="comments-list-wrapper">
             <div id="commentsList" class="comments-list"></div>
@@ -1568,7 +1577,7 @@
         </div>
 
         <!-- Comment Form -->
-        <h2 class="section-title">What do you think of this tool? Leave your comments</h2>
+        <h3 class="comment-form-title">What do you think of this tool? Leave your comments</h3>
         <div class="comment-form-wrapper">
             <form id="commentForm" class="comment-form">
                 <div class="form-row">
@@ -1616,7 +1625,7 @@
 
 <!-- Social Share Section -->
 <section class="share-section">
-    <div class="container">
+    <div class="frame">
         <h3 class="share-title">If this tool has been helpful, please help us share it with more people</h3>
         <div class="share-buttons">
             <a href="#" class="share-btn share-facebook" data-platform="facebook" target="_blank" rel="noopener">
@@ -1651,10 +1660,6 @@
             </a>
         </div>
     </div>
-</section>
-
-
-  </details>
 </section>
 </main>
 <dialog id="request" aria-labelledby="request-title">
@@ -1727,18 +1732,20 @@
         const commentsLoading = document.getElementById('commentsLoading');
         const commentsPagination = document.getElementById('commentsPagination');
 
+        currentPage = page;
         commentsList.innerHTML = '';
         commentsLoading.style.display = 'block';
 
         try {
-            const response = await fetch(`/api/get-comments.js?page=${page}&limit=${commentsPerPage}`);
+            const response = await fetch(`/api/get-comments?page=${page}&limit=${commentsPerPage}`);
             const data = await response.json();
 
-            if (data.success && data.comments) {
+            if (data.success && data.comments && data.comments.length > 0) {
                 commentsList.innerHTML = data.comments.map(comment => renderComment(comment)).join('');
                 renderPagination(data.pagination);
             } else {
                 commentsList.innerHTML = '<p style="text-align: center; color: #999;">No comments yet. Be the first to comment!</p>';
+                commentsPagination.innerHTML = '';
             }
         } catch (error) {
             console.error('Error loading comments:', error);
@@ -1761,7 +1768,7 @@
             : '';
 
         const companyInfo = comment.company_name 
-            ? `<span class="comment-company">@${comment.company_name}</span>`
+            ? `<span class="comment-company">@${escapeHtml(comment.company_name)}</span>`
             : '';
 
         const repliesHtml = comment.replies && comment.replies.length > 0
@@ -1920,7 +1927,7 @@
         }
 
         try {
-            const response = await fetch('/api/submit-comment.js', {
+            const response = await fetch('/api/submit-comment', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -1951,7 +1958,9 @@
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
-        const recaptchaResponse = grecaptcha.getResponse();
+        const recaptchaResponse = typeof grecaptcha !== 'undefined' && typeof grecaptcha.getResponse === 'function'
+            ? grecaptcha.getResponse()
+            : '';
 
         if (!recaptchaResponse) {
             showMessage('commentFormMessage', 'Please complete the reCAPTCHA verification', 'error');
@@ -1962,7 +1971,7 @@
         messageDiv.style.display = 'none';
 
         try {
-            const response = await fetch('/api/submit-comment.js', {
+            const response = await fetch('/api/submit-comment', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -1981,7 +1990,9 @@
             if (data.success) {
                 showMessage('commentFormMessage', 'Comment submitted successfully!', 'success');
                 form.reset();
-                grecaptcha.reset();
+                if (typeof grecaptcha !== 'undefined' && typeof grecaptcha.reset === 'function') {
+                    grecaptcha.reset();
+                }
                 loadComments(1);
             } else {
                 showMessage('commentFormMessage', 'Error: ' + (data.error || 'Unknown error'), 'error');
@@ -2042,17 +2053,22 @@
         });
     });
 
-    // Load feedback services only if the visitor opens the discussion.
+    // Load comments on page load and load reCAPTCHA when the comment section enters view or is focused.
     document.addEventListener('DOMContentLoaded', () => {
-        const discussion = document.getElementById('comments').closest('details');
-        const initDiscussion = () => {
-            if (!discussion.open) return;
-            discussion.removeEventListener('toggle', initDiscussion);
+        loadComments(1);
+        const commentsSection = document.getElementById('comments');
+        if (commentsSection && 'IntersectionObserver' in window) {
+            const recaptchaObserver = new IntersectionObserver((entries, observer) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    loadRecaptcha();
+                    observer.disconnect();
+                }
+            }, { rootMargin: '240px 0px' });
+            recaptchaObserver.observe(commentsSection);
+            commentsSection.addEventListener('focusin', loadRecaptcha, { once: true });
+        } else {
             loadRecaptcha();
-            loadComments(1);
-        };
-        discussion.addEventListener('toggle', initDiscussion);
-        initDiscussion();
+        }
 
         // Single-focus preview tabs (only one demo video visible/playing at a time)
         const previewTabs = document.querySelectorAll('.preview-tab[data-preview-brand]');

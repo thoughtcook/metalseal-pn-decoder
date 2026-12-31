@@ -27,3 +27,14 @@ test('Incomplete or unidentified prefixes leave the manufacturer undecided', () 
     assert.equal(detect(normalize(s)),null);
   }
 });
+
+test('Homepage comments section is directly visible (not collapsed inside details) and uses clean API routes', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /<details[^>]*>\s*<summary>\s*Feedback and sharing\s*<\/summary>/i);
+  assert.match(html, /<section class="comments-section" id="comments"/);
+  assert.match(html, /fetch\(`\/api\/get-comments\?page=/);
+  assert.match(html, /fetch\('\/api\/submit-comment'/);
+  assert.doesNotMatch(html, /\/api\/(?:get-comments|submit-comment)\.js/);
+  assert.match(html, /escapeHtml\(comment\.company_name\)/);
+  assert.match(html, /typeof grecaptcha !== 'undefined'/);
+});
